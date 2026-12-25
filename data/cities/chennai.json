@@ -1,0 +1,112 @@
+{
+  "city": "Chennai",
+  "places": [
+    {
+      "id": "maa-government-museum",
+      "city": "Chennai",
+      "name": "Government Museum, Egmore",
+      "type": "museum",
+      "opening_hours": [
+        [
+          "10:30",
+          "18:30"
+        ]
+      ],
+      "closed_days": [
+        "friday"
+      ],
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": null,
+      "lon": null,
+      "source_url": "https://www.govtmuseumchennai.org/",
+      "sources": {
+        "opening_hours": "https://www.govtmuseumchennai.org/",
+        "closed_days": "https://www.govtmuseumchennai.org/"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "Also closed on Deepavali, Pongal and national holidays. Some galleries are under renovation."
+    },
+    {
+      "id": "maa-fort-museum",
+      "city": "Chennai",
+      "name": "Fort St. George Museum",
+      "type": "museum",
+      "opening_hours": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "closed_days": [
+        "friday"
+      ],
+      "entry_fee": 15,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 13.080884,
+      "lon": 80.287618,
+      "source_url": "https://www.tamilnadutourism.tn.gov.in/destinations/fort-st-george",
+      "sources": {
+        "opening_hours": "https://www.tamilnadutourism.tn.gov.in/destinations/fort-st-george",
+        "closed_days": "https://www.tamilnadutourism.tn.gov.in/destinations/fort-st-george",
+        "entry_fee": "https://www.tamilnadutourism.tn.gov.in/destinations/fort-st-george",
+        "lat_lon": "https://www.tamilnadutourism.tn.gov.in/destinations/fort-st-george"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": ""
+    },
+    {
+      "id": "maa-kapaleeshwarar",
+      "city": "Chennai",
+      "name": "Kapaleeshwarar Temple",
+      "type": "temple",
+      "opening_hours": [
+        [
+          "05:30",
+          "12:30"
+        ],
+        [
+          "16:00",
+          "21:30"
+        ]
+      ],
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": null,
+      "lon": null,
+      "source_url": "https://mylaikapaleeswarar.hrce.tn.gov.in/",
+      "sources": {
+        "opening_hours": "https://mylaikapaleeswarar.hrce.tn.gov.in/"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": ""
+    },
+    {
+      "id": "maa-marina-beach",
+      "city": "Chennai",
+      "name": "Marina Beach",
+      "type": "nature",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": true,
+      "lat": 13.050662,
+      "lon": 80.282394,
+      "source_url": "https://www.tamilnadutourism.tn.gov.in/destinations/marina-beach",
+      "sources": {
+        "lat_lon": "https://www.tamilnadutourism.tn.gov.in/destinations/marina-beach"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "No visiting hours on the official page."
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "source": "simulated",
+  "note": "Invented services, times and fares for development. Not real trains, buses or flights. Fares are not real prices.",
+  "services": [
+    {
+      "service_id": "SIM-TRAIN-CBE-MDU-1",
+      "mode": "train",
+      "from_city": "Coimbatore",
+      "to_city": "Madurai",
+      "depart": "07:00",
+      "minutes": 300,
+      "price_per_person": 250
+    },
+    {
+      "service_id": "SIM-TRAIN-CBE-MDU-2",
+      "mode": "train",
+      "from_city": "Coimbatore",
+      "to_city": "Madurai",
+      "depart": "15:00",
+      "minutes": 300,
+      "price_per_person": 250
+    },
+    {
+      "service_id": "SIM-BUS-CBE-MDU-1",
+      "mode": "bus",
+      "from_city": "Coimbatore",
+      "to_city": "Madurai",
+      "depart": "06:00",
+      "minutes": 330,
+      "price_per_person": 350
+    },
+    {
+      "service_id": "SIM-BUS-CBE-MDU-2",
+      "mode": "bus",
+      "from_city": "Coimbatore",
+      "to_city": "Madurai",
+      "depart": "13:00",
+      "minutes": 330,
+      "price_per_person": 350
+    },
+    {
+      "service_id": "SIM-BUS-CBE-MDU-3",
+      "mode": "bus",
+      "from_city": "Coimbatore",
+      "to_city": "Madurai",
+      "depart": "22:30",
+      "minutes": 330,
+      "price_per_person": 450
+    },
+    {
+      "service_id": "SIM-TRAIN-MDU-CBE-1",
+      "mode": "train",
+      "from_city": "Madurai",
+      "to_city": "Coimbatore",
+      "depart": "07:00",
+      "minutes": 300,
+      "price_per_person": 250
+    },
+    {
+      "service_id": "SIM-TRAIN-MDU-CBE-2",
+      "mode": "train",
+      "from_city": "Madurai",
+      "to_city": "Coimbatore",
+      "depart": "15:00",
+      "minutes": 300,
+      "price_per_person": 250
+    },
+    {
+      "service_id": "SIM-BUS-MDU-CBE-1",
+      "mode": "bus",
+      "from_city": "Madurai",
+      "to_city": "Coimbatore",
+      "depart": "06:00",
+      "minutes": 330,
+      "price_per_person": 350
+    },
+    {
+      "service_id": "SIM-BUS-MDU-CBE-2",
+      "mode": "bus",
+      "from_city": "Madurai",
+      "to_city": "Coimbatore",
+      "depart": "13:00",
+      "minutes": 330,
+      "price_per_person": 350
+    },
+    {
+      "service_id": "SIM-BUS-MDU-CBE-3",
+      "mode": "bus",
+      "from_city": "Madurai",
+      "to_city": "Coimbatore",
+      "depart": "22:30",
+      "minutes": 330,
+      "price_per_person": 450
+    },
+    {
+      "service_id": "SIM-TRAIN-MDU-RMM-1",
+      "mode": "train",
+      "from_city": "Madurai",
+      "to_city": "Rameswaram",
+      "depart": "06:30",
+      "minutes": 210,
+      "price_per_person": 120
+    },
+    {
+      "service_id": "SIM-TRAIN-MDU-RMM-2",
+      "mode": "train",
+      "from_city": "Madurai",
+      "to_city": "Rameswaram",
+      "depart": "17:30",
+      "minutes": 210,
+      "price_per_person": 120
+    },
+    {
+      "service_id": "SIM-BUS-MDU-RMM-1",
+      "mode": "bus",
+      "from_city": "Madurai",
+      "to_city": "Rameswaram",
+      "depart": "08:00",
+      "minutes": 240,
+      "price_per_person": 220
+    },
+    {
+      "service_id": "SIM-BUS-MDU-RMM-2",
+      "mode": "bus",
+      "from_city": "Madurai",
+      "to_city": "Rameswaram",
+      "depart": "14:00",
+      "minutes": 240,
+      "price_per_person": 220
+    },
+    {
+      "service_id": "SIM-TRAIN-RMM-MDU-1",
+      "mode": "train",
+      "from_city": "Rameswaram",
+      "to_city": "Madurai",
+      "depart": "06:30",
+      "minutes": 210,
+      "price_per_person": 120
+    },
+    {
+      "service_id": "SIM-TRAIN-RMM-MDU-2",
+      "mode": "train",
+      "from_city": "Rameswaram",
+      "to_city": "Madurai",
+      "depart": "17:30",
+      "minutes": 210,
+      "price_per_person": 120
+    },
+    {
+      "service_id": "SIM-BUS-RMM-MDU-1",
+      "mode": "bus",
+      "from_city": "Rameswaram",
+      "to_city": "Madurai",
+      "depart": "08:00",
+      "minutes": 240,
+      "price_per_person": 220
+    },
+    {
+      "service_id": "SIM-BUS-RMM-MDU-2",
+      "mode": "bus",
+      "from_city": "Rameswaram",
+      "to_city": "Madurai",
+      "depart": "14:00",
+      "minutes": 240,
+      "price_per_person": 220
+    },
+    {
+      "service_id": "SIM-TRAIN-CBE-RMM-1",
+      "mode": "train",
+      "from_city": "Coimbatore",
+      "to_city": "Rameswaram",
+      "depart": "20:00",
+      "minutes": 600,
+      "price_per_person": 400
+    },
+    {
+      "service_id": "SIM-BUS-CBE-RMM-1",
+      "mode": "bus",
+      "from_city": "Coimbatore",
+      "to_city": "Rameswaram",
+      "depart": "20:30",
+      "minutes": 570,
+      "price_per_person": 650
+    },
+    {
+      "service_id": "SIM-TRAIN-RMM-CBE-1",
+      "mode": "train",
+      "from_city": "Rameswaram",
+      "to_city": "Coimbatore",
+      "depart": "20:00",
+      "minutes": 600,
+      "price_per_person": 400
+    },
+    {
+      "service_id": "SIM-BUS-RMM-CBE-1",
+      "mode": "bus",
+      "from_city": "Rameswaram",
+      "to_city": "Coimbatore",
+      "depart": "20:30",
+      "minutes": 570,
+      "price_per_person": 650
+    },
+    {
+      "service_id": "SIM-TRAIN-MAA-MDU-1",
+      "mode": "train",
+      "from_city": "Chennai",
+      "to_city": "Madurai",
+      "depart": "06:00",
+      "minutes": 420,
+      "price_per_person": 700
+    },
+    {
+      "service_id": "SIM-TRAIN-MAA-MDU-2",
+      "mode": "train",
+      "from_city": "Chennai",
+      "to_city": "Madurai",
+      "depart": "21:30",
+      "minutes": 480,
+      "price_per_person": 500
+    },
+    {
+      "service_id": "SIM-BUS-MAA-MDU-1",
+      "mode": "bus",
+      "from_city": "Chennai",
+      "to_city": "Madurai",
+      "depart": "21:00",
+      "minutes": 540,
+      "price_per_person": 900
+    },
+    {
+      "service_id": "SIM-FLIGHT-MAA-MDU-1",
+      "mode": "flight",
+      "from_city": "Chennai",
+      "to_city": "Madurai",
+      "depart": "08:00",
+      "minutes": 80,
+      "price_per_person": 3800
+    },
+    {
+      "service_id": "SIM-FLIGHT-MAA-MDU-2",
+      "mode": "flight",
+      "from_city": "Chennai",
+      "to_city": "Madurai",
+      "depart": "18:00",
+      "minutes": 80,
+      "price_per_person": 4200
+    },
+    {
+      "service_id": "SIM-TRAIN-MDU-MAA-1",
+      "mode": "train",
+      "from_city": "Madurai",
+      "to_city": "Chennai",
+      "depart": "06:00",
+      "minutes": 420,
+      "price_per_person": 700
+    },
+    {
+      "service_id": "SIM-TRAIN-MDU-MAA-2",
+      "mode": "train",
+      "from_city": "Madurai",
+      "to_city": "Chennai",
+      "depart": "21:30",
+      "minutes": 480,
+      "price_per_person": 500
+    },
+    {
+      "service_id": "SIM-BUS-MDU-MAA-1",
+      "mode": "bus",
+      "from_city": "Madurai",
+      "to_city": "Chennai",
+      "depart": "21:00",
+      "minutes": 540,
+      "price_per_person": 900
+    },
+    {
+      "service_id": "SIM-FLIGHT-MDU-MAA-1",
+      "mode": "flight",
+      "from_city": "Madurai",
+      "to_city": "Chennai",
+      "depart": "08:00",
+      "minutes": 80,
+      "price_per_person": 3800
+    },
+    {
+      "service_id": "SIM-FLIGHT-MDU-MAA-2",
+      "mode": "flight",
+      "from_city": "Madurai",
+      "to_city": "Chennai",
+      "depart": "18:00",
+      "minutes": 80,
+      "price_per_person": 4200
+    },
+    {
+      "service_id": "SIM-TRAIN-MAA-CBE-1",
+      "mode": "train",
+      "from_city": "Chennai",
+      "to_city": "Coimbatore",
+      "depart": "06:10",
+      "minutes": 470,
+      "price_per_person": 650
+    },
+    {
+      "service_id": "SIM-TRAIN-MAA-CBE-2",
+      "mode": "train",
+      "from_city": "Chennai",
+      "to_city": "Coimbatore",
+      "depart": "22:00",
+      "minutes": 500,
+      "price_per_person": 500
+    },
+    {
+      "service_id": "SIM-BUS-MAA-CBE-1",
+      "mode": "bus",
+      "from_city": "Chennai",
+      "to_city": "Coimbatore",
+      "depart": "21:30",
+      "minutes": 570,
+      "price_per_person": 950
+    },
+    {
+      "service_id": "SIM-FLIGHT-MAA-CBE-1",
+      "mode": "flight",
+      "from_city": "Chennai",
+      "to_city": "Coimbatore",
+      "depart": "09:00",
+      "minutes": 75,
+      "price_per_person": 3600
+    },
+    {
+      "service_id": "SIM-FLIGHT-MAA-CBE-2",
+      "mode": "flight",
+      "from_city": "Chennai",
+      "to_city": "Coimbatore",
+      "depart": "19:00",
+      "minutes": 75,
+      "price_per_person": 4000
+    },
+    {
+      "service_id": "SIM-TRAIN-CBE-MAA-1",
+      "mode": "train",
+      "from_city": "Coimbatore",
+      "to_city": "Chennai",
+      "depart": "06:10",
+      "minutes": 470,
+      "price_per_person": 650
+    },
+    {
+      "service_id": "SIM-TRAIN-CBE-MAA-2",
+      "mode": "train",
+      "from_city": "Coimbatore",
+      "to_city": "Chennai",
+      "depart": "22:00",
+      "minutes": 500,
+      "price_per_person": 500
+    },
+    {
+      "service_id": "SIM-BUS-CBE-MAA-1",
+      "mode": "bus",
+      "from_city": "Coimbatore",
+      "to_city": "Chennai",
+      "depart": "21:30",
+      "minutes": 570,
+      "price_per_person": 950
+    },
+    {
+      "service_id": "SIM-FLIGHT-CBE-MAA-1",
+      "mode": "flight",
+      "from_city": "Coimbatore",
+      "to_city": "Chennai",
+      "depart": "09:00",
+      "minutes": 75,
+      "price_per_person": 3600
+    },
+    {
+      "service_id": "SIM-FLIGHT-CBE-MAA-2",
+      "mode": "flight",
+      "from_city": "Coimbatore",
+      "to_city": "Chennai",
+      "depart": "19:00",
+      "minutes": 75,
+      "price_per_person": 4000
+    },
+    {
+      "service_id": "SIM-TRAIN-MAA-RMM-1",
+      "mode": "train",
+      "from_city": "Chennai",
+      "to_city": "Rameswaram",
+      "depart": "19:00",
+      "minutes": 720,
+      "price_per_person": 550
+    },
+    {
+      "service_id": "SIM-BUS-MAA-RMM-1",
+      "mode": "bus",
+      "from_city": "Chennai",
+      "to_city": "Rameswaram",
+      "depart": "18:00",
+      "minutes": 720,
+      "price_per_person": 1000
+    },
+    {
+      "service_id": "SIM-TRAIN-RMM-MAA-1",
+      "mode": "train",
+      "from_city": "Rameswaram",
+      "to_city": "Chennai",
+      "depart": "19:00",
+      "minutes": 720,
+      "price_per_person": 550
+    },
+    {
+      "service_id": "SIM-BUS-RMM-MAA-1",
+      "mode": "bus",
+      "from_city": "Rameswaram",
+      "to_city": "Chennai",
+      "depart": "18:00",
+      "minutes": 720,
+      "price_per_person": 1000
+    }
+  ]
+}

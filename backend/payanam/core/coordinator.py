@@ -1,0 +1,135 @@
+"""Tries every combination of offers and picks the valid one with least loss."""
+from collections.abc import Callable
+from itertools import product
+from typing import Literal
+
+from pydantic import BaseModel
+
+from .changes import OfferError, apply_offers
+from .models import Item, Offer, Problem, Trip, Weights
+from .places import Place
+from .verifier import verify
+
+MAX_ROUNDS = 3
+Offers = dict[str, list[Offer]]  # agent name -> its offers
+
+
+class Loss(BaseModel):
+    activity_value_lost: float
+    hotel_levels_dropped: int
+    arrival_delay_hours: float
+    total: float
+
+
+class Candidate(BaseModel):
+    """One combination, with every number recomputed from the trip itself."""
+    offers: list[Offer]
+    trip: Trip | None = None
+    cost: float | None = None
+    cost_delta: float | None = None
+    loss: Loss | None = None
+    problems: list[Problem] = []
+    warnings: list[str] = []
+
+    @property
+    def ok(self) -> bool:
+        return not self.problems
+
+    @property
+    def offer_ids(self) -> list[str]:
+        return [o.offer_id for o in self.offers if o.changes]
+
+    @property
+    def changed_items(self) -> int:
+        return sum(len(o.changes) for o in self.offers)
+
+
+class Outcome(BaseModel):
+    status: Literal["found", "ask_user"]
+    rounds: int
+    valid: list[Candidate]  # best first, so valid[1] is the next-best option
+    rejected: list[Candidate]
+    feedback: list[Problem] = []
+
+
+def calculate_loss(before: Trip, after: Trip, w: Weights) -> Loss:
+    """Compare the plan before the disruption with the repaired plan."""
+    total_value = lost_value = delay = 0.0
+    levels = 0
+    for old in before.items:
+        if not old.active:
+            continue
+        new = after.item(old.id)
+        if old.type == "activity":
+            total_value += old.value
+            lost_value += max(0, old.value - (new.value if new.active else 0))
+        elif old.type == "hotel":
+            levels = max(levels, old.level - new.level)
+        elif new.active:
+            delay = max(delay, (new.end - old.end).total_seconds() / 3600)
+    share = lost_value / total_value if total_value else 0.0
+    total = w.activity * share + w.hotel * min(levels, 1) + w.arrival * min(delay / 10, 1)
+    return Loss(activity_value_lost=round(share, 6), hotel_levels_dropped=levels,
+                arrival_delay_hours=round(delay, 6), total=round(total, 6))
+
+
+def evaluate(before: Trip, damaged: Trip, offers: list[Offer],
+             catalogue: dict[str, Item], places: dict[str, Place]) -> Candidate:
+    try:
+        after = apply_offers(damaged, offers, catalogue)
+    except OfferError as error:
+        return Candidate(offers=offers, problems=[Problem(rule="bad_offer", message=str(error))])
+    report = verify(after, places)
+    loss = calculate_loss(before, after, before.weights)
+    if loss.hotel_levels_dropped > 1:
+        # The loss formula caps at one level, so a bigger drop would look free.
+        report.problems.append(Problem(rule="hotel_level", agent="hotel",
+                                       message="a repair may drop the hotel by one level at most"))
+    return Candidate(offers=offers, trip=after, cost=after.total,
+                     cost_delta=after.total - before.total, loss=loss,
+                     problems=report.problems, warnings=report.warnings)
+
+
+def choose(before: Trip, damaged: Trip, offers: Offers, catalogue: dict[str, Item],
+           places: dict[str, Place]) -> tuple[list[Candidate], list[Candidate]]:
+    """Return (valid combinations best first, rejected combinations)."""
+    per_agent = [
+        # Every agent may also leave things as they are. If that does not
+        # work, the verifier rejects it like any other combination.
+        [Offer(agent=agent, offer_id=f"{agent}-no-change", description="No change"), *own]
+        for agent, own in offers.items()
+    ]
+    results = [evaluate(before, damaged, list(combo), catalogue, places)
+               for combo in product(*per_agent)]
+    valid = [c for c in results if c.ok]
+    valid.sort(key=lambda c: (c.loss.total, c.changed_items, c.cost))
+    return valid, [c for c in results if not c.ok]
+
+
+def feedback_from(rejected: list[Candidate]) -> list[Problem]:
+    """What to tell the agents: the problems of the closest failed attempt."""
+    usable = [c for c in rejected if c.trip is not None] or rejected
+    if not usable:
+        return []
+    return min(usable, key=lambda c: (len(c.problems), sum(p.shortfall for p in c.problems))).problems
+
+
+def negotiate(before: Trip, damaged: Trip, catalogue: dict[str, Item], places: dict[str, Place],
+              ask_agents: Callable[[int, list[Problem]], Offers]) -> Outcome:
+    """Up to three rounds. Offers add up, so agents only send new ideas."""
+    pool: Offers = {}
+    feedback: list[Problem] = []
+    rejected: list[Candidate] = []
+    for round_number in range(1, MAX_ROUNDS + 1):
+        for agent, new in ask_agents(round_number, feedback).items():
+            known = {o.offer_id for o in pool.setdefault(agent, [])}
+            for offer in new:
+                if offer.agent != agent or offer.offer_id in known:
+                    raise ValueError(f"bad agent name or repeated offer id: {offer.offer_id}")
+                known.add(offer.offer_id)
+                pool[agent].append(offer)
+        valid, rejected = choose(before, damaged, pool, catalogue, places)
+        if valid:
+            return Outcome(status="found", rounds=round_number, valid=valid, rejected=rejected)
+        feedback = feedback_from(rejected)
+    return Outcome(status="ask_user", rounds=MAX_ROUNDS, valid=[], rejected=rejected, feedback=feedback)

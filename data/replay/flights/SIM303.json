@@ -1,0 +1,10 @@
+{
+  "flight_iata": "SIM303",
+  "status": "cancelled",
+  "departure_iata": "MAA",
+  "arrival_iata": "IXM",
+  "delay_minutes": 0,
+  "source": "simulated",
+  "recorded_at": null,
+  "note": "Hand-written example. Not an Aviationstack response."
+}

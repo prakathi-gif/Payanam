@@ -1,0 +1,93 @@
+{
+  "city": "Madurai",
+  "places": [
+    {
+      "id": "mdu-meenakshi",
+      "city": "Madurai",
+      "name": "Meenakshi Amman Temple",
+      "type": "temple",
+      "opening_hours": [
+        [
+          "05:00",
+          "12:30"
+        ],
+        [
+          "16:00",
+          "22:00"
+        ]
+      ],
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 9.919811,
+      "lon": 78.119406,
+      "source_url": "https://maduraimeenakshi.hrce.tn.gov.in/",
+      "sources": {
+        "opening_hours": "https://maduraimeenakshi.hrce.tn.gov.in/",
+        "lat_lon": "https://www.tamilnadutourism.tn.gov.in/destinations/meenakshi-amman-temple"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "Tamil Nadu Tourism says 06:00-12:30 and 16:00-21:00. The temple's own HR&CE page is used here."
+    },
+    {
+      "id": "mdu-gandhi-museum",
+      "city": "Madurai",
+      "name": "Gandhi Memorial Museum",
+      "type": "museum",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 9.929993,
+      "lon": 78.138515,
+      "source_url": "https://www.tamilnadutourism.tn.gov.in/destinations/gandhi-memorial-museum",
+      "sources": {
+        "lat_lon": "https://www.tamilnadutourism.tn.gov.in/destinations/gandhi-memorial-museum"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "No hours or fee on the official page."
+    },
+    {
+      "id": "mdu-alagar-kovil",
+      "city": "Madurai",
+      "name": "Alagar Kovil",
+      "type": "temple",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 10.072161,
+      "lon": 78.21604,
+      "source_url": "https://www.tamilnadutourism.tn.gov.in/destinations/alagar-kovil-madurai",
+      "sources": {
+        "lat_lon": "https://www.tamilnadutourism.tn.gov.in/destinations/alagar-kovil-madurai"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "No hours on the official page."
+    },
+    {
+      "id": "mdu-nayakkar-mahal",
+      "city": "Madurai",
+      "name": "Thirumalai Nayakkar Mahal",
+      "type": "history",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": null,
+      "lon": null,
+      "source_url": null,
+      "sources": {},
+      "checked_on": null,
+      "verified": false,
+      "note": "Official page did not load. No values found."
+    }
+  ]
+}

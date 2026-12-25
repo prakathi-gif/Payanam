@@ -1,0 +1,79 @@
+{
+  "city": "Rameswaram",
+  "places": [
+    {
+      "id": "rmm-ramanathaswamy",
+      "city": "Rameswaram",
+      "name": "Ramanathaswamy Temple",
+      "type": "temple",
+      "opening_hours": [
+        [
+          "04:00",
+          "13:00"
+        ],
+        [
+          "15:00",
+          "20:00"
+        ]
+      ],
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": null,
+      "lon": null,
+      "source_url": "https://rameswaramramanathar.hrce.tn.gov.in/",
+      "sources": {
+        "opening_hours": "https://rameswaramramanathar.hrce.tn.gov.in/"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "Same page also says the temple closes by 21:00. Incredible India says 05:00-13:00 and 15:00-21:00."
+    },
+    {
+      "id": "rmm-kalam-memorial",
+      "city": "Rameswaram",
+      "name": "Dr. A.P.J. Abdul Kalam Memorial",
+      "type": "history",
+      "opening_hours": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": null,
+      "lon": null,
+      "source_url": "https://incredibleindia.gov.in/en/tamil-nadu/rameswaram/dr-apj-abdul-kalam-memorial",
+      "sources": {
+        "opening_hours": "https://incredibleindia.gov.in/en/tamil-nadu/rameswaram/dr-apj-abdul-kalam-memorial"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "Hours were read from a summary of the page, not its exact words. Check with extra care."
+    },
+    {
+      "id": "rmm-dhanushkodi",
+      "city": "Rameswaram",
+      "name": "Dhanushkodi",
+      "type": "nature",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": true,
+      "lat": null,
+      "lon": null,
+      "source_url": "https://ramanathapuram.nic.in/tourism/places-of-interest/",
+      "sources": {
+        "name": "https://ramanathapuram.nic.in/tourism/places-of-interest/"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "District page gives no visiting hours. Check for access limits."
+    }
+  ]
+}

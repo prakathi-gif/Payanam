@@ -1,0 +1,126 @@
+{
+  "source": "simulated",
+  "note": "Invented hotels and prices for development.",
+  "hotels": [
+    {
+      "hotel_id": "SIM-HOTEL-CBE-1",
+      "city": "Coimbatore",
+      "name": "Simulated Budget Hotel, Coimbatore",
+      "level": 1,
+      "price_per_room_night": 1000,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-CBE-2",
+      "city": "Coimbatore",
+      "name": "Simulated Mid-range Hotel, Coimbatore",
+      "level": 2,
+      "price_per_room_night": 2200,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-CBE-3",
+      "city": "Coimbatore",
+      "name": "Simulated Comfort Hotel, Coimbatore",
+      "level": 3,
+      "price_per_room_night": 4000,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-MDU-1",
+      "city": "Madurai",
+      "name": "Simulated Budget Hotel, Madurai",
+      "level": 1,
+      "price_per_room_night": 1000,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-MDU-2",
+      "city": "Madurai",
+      "name": "Simulated Mid-range Hotel, Madurai",
+      "level": 2,
+      "price_per_room_night": 2200,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-MDU-3",
+      "city": "Madurai",
+      "name": "Simulated Comfort Hotel, Madurai",
+      "level": 3,
+      "price_per_room_night": 4000,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-RMM-1",
+      "city": "Rameswaram",
+      "name": "Simulated Budget Hotel, Rameswaram",
+      "level": 1,
+      "price_per_room_night": 1000,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-RMM-2",
+      "city": "Rameswaram",
+      "name": "Simulated Mid-range Hotel, Rameswaram",
+      "level": 2,
+      "price_per_room_night": 2200,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-RMM-3",
+      "city": "Rameswaram",
+      "name": "Simulated Comfort Hotel, Rameswaram",
+      "level": 3,
+      "price_per_room_night": 4000,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-MAA-1",
+      "city": "Chennai",
+      "name": "Simulated Budget Hotel, Chennai",
+      "level": 1,
+      "price_per_room_night": 1400,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-MAA-2",
+      "city": "Chennai",
+      "name": "Simulated Mid-range Hotel, Chennai",
+      "level": 2,
+      "price_per_room_night": 2600,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    },
+    {
+      "hotel_id": "SIM-HOTEL-MAA-3",
+      "city": "Chennai",
+      "name": "Simulated Comfort Hotel, Chennai",
+      "level": 3,
+      "price_per_room_night": 4400,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00"
+    }
+  ]
+}

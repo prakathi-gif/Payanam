@@ -1,0 +1,89 @@
+{
+  "city": "Coimbatore",
+  "places": [
+    {
+      "id": "cbe-gedee-car-museum",
+      "city": "Coimbatore",
+      "name": "GeDee Car Museum",
+      "type": "museum",
+      "opening_hours": [
+        [
+          "09:00",
+          "18:30"
+        ]
+      ],
+      "closed_days": [
+        "monday"
+      ],
+      "entry_fee": 175,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 11.006668,
+      "lon": 76.978023,
+      "source_url": "https://coimbatore.nic.in/?p=54862",
+      "sources": {
+        "opening_hours": "https://coimbatore.nic.in/?p=54862",
+        "closed_days": "https://gedeecarmuseum.com/",
+        "entry_fee": "https://coimbatore.nic.in/?p=54862",
+        "lat_lon": "https://coimbatore.nic.in/?p=54862"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "Last entry 17:00. Also closed on some national holidays. Child fee 70."
+    },
+    {
+      "id": "cbe-gass-museum",
+      "city": "Coimbatore",
+      "name": "Gass Forest Museum",
+      "type": "museum",
+      "opening_hours": [
+        [
+          "09:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "17:00"
+        ]
+      ],
+      "closed_days": [
+        "saturday",
+        "sunday"
+      ],
+      "entry_fee": 40,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": null,
+      "lon": null,
+      "source_url": "https://ifgtb.icfre.gov.in/gass_museum/working_hours.html",
+      "sources": {
+        "opening_hours": "https://ifgtb.icfre.gov.in/gass_museum/working_hours.html",
+        "closed_days": "https://ifgtb.icfre.gov.in/gass_museum/working_hours.html",
+        "entry_fee": "https://ifgtb.icfre.gov.in/gass_museum/entryfee.html"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "Also closed on central government holidays. Ages 5-18 pay 20."
+    },
+    {
+      "id": "cbe-marudhamalai",
+      "city": "Coimbatore",
+      "name": "Marudhamalai Temple",
+      "type": "temple",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": true,
+      "lat": null,
+      "lon": null,
+      "source_url": "https://coimbatore.nic.in/?p=2809",
+      "sources": {
+        "name": "https://coimbatore.nic.in/?p=2809"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "No hours found on an official page. Outdoor is our assumption (hill temple)."
+    }
+  ]
+}

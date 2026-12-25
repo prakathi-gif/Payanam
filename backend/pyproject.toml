@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "payanam"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["mcp>=2.4,<3", "pydantic>=2.9,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["payanam*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
