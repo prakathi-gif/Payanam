@@ -17,3 +17,14 @@ def no_network(monkeypatch):
 @pytest.fixture
 def anyio_backend():
     return "asyncio"
+
+
+@pytest.fixture(autouse=True)
+def rules_only(monkeypatch, tmp_path):
+    """No model and no writes to the real data folder, unless a test says so."""
+    from payanam.llm import provider
+    monkeypatch.setenv("LLM_PROVIDER", "rules")
+    monkeypatch.setenv("PAYANAM_DATA_DIR", str(tmp_path / "app"))
+    monkeypatch.setattr(provider, "CACHE", tmp_path / "llm")
+    monkeypatch.setattr(provider, "USAGE", tmp_path / "llm_usage.json")
+    monkeypatch.setattr(provider, "GROQ_SECONDS_BETWEEN_CALLS", 0)

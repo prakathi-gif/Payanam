@@ -145,7 +145,7 @@ def test_models_refuse_bad_input():
 
 def test_city_data_is_honest():
     places = load_places()
-    assert {p.city for p in places.values()} == {"Coimbatore", "Madurai", "Rameswaram", "Chennai"}
+    assert {p.city for p in places.values()} == {"Coimbatore", "Madurai", "Rameswaram", "Chennai", "Kochi"}
     for p in places.values():
         assert not p.verified, "only a person may set this, then update this test"
         for field in ("opening_hours", "closed_days", "entry_fee"):

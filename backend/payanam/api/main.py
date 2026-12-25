@@ -1,0 +1,216 @@
+"""The web API. Run it:  python -m payanam.api.main   then open http://127.0.0.1:8000
+
+It has no login, so it only listens on this computer.
+"""
+from contextlib import asynccontextmanager
+from datetime import date
+from typing import Annotated, Any, Literal
+
+import uvicorn
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from ..agents.disruption import make_disruption
+from ..config import ROOT, mode
+from ..core.models import Disruption, Trip, Weights
+from ..core.places import load_places
+from ..llm.provider import LLM
+from ..risk import risk
+from ..tools import ToolError, call_tool
+from ..workflow.service import NotWaiting, Service
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if not hasattr(app.state, "service"):
+        app.state.service = Service()
+    app.state.service.resume_unfinished()
+    yield
+
+
+app = FastAPI(title="Payanam", lifespan=lifespan)
+
+
+def service(request: Request) -> Service:
+    return request.app.state.service
+
+
+Svc = Annotated[Service, Depends(service)]
+
+
+class NewPlan(BaseModel):
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class PlanReply(BaseModel):
+    just_plan: bool = False
+    action: Literal["approve", "edit"] = "edit"
+    patch: dict[str, Any] = {}
+
+
+class Trigger(BaseModel):
+    """Either typed text, or a kind and an item from a button."""
+    text: str | None = Field(default=None, max_length=500)
+    kind: Literal["transport_cancelled", "transport_delayed", "place_closed", "bad_weather"] | None = None
+    item_id: str | None = None
+    delay_minutes: int = Field(default=0, ge=0, le=2880)
+    preview: bool = False
+
+
+class RepairReply(BaseModel):
+    action: Literal["accept", "reject", "weights", "relax", "stop"]
+    option: int | None = None  # which offer the user was looking at
+    weights: Weights | None = None
+    id: str | None = None
+
+
+def _trip(svc: Service, trip_id: str) -> Trip:
+    trip = svc.store.trip(trip_id)
+    if trip is None:
+        raise HTTPException(404, "We could not find that trip.")
+    return trip
+
+
+def _view(svc: Service, run_id: str) -> dict:
+    try:
+        return svc.view(run_id)
+    except KeyError:
+        raise HTTPException(404, "We could not find that run.") from None
+
+
+@app.get("/api/status")
+def status():
+    llm = LLM()
+    return {"mode": mode(), "llm": llm.provider, "model": None if llm.provider == "rules" else llm.model}
+
+
+@app.get("/api/places")
+def places():
+    return [p.model_dump(mode="json") for p in load_places().values()]
+
+
+@app.post("/api/plans", status_code=201)
+def new_plan(body: NewPlan, svc: Svc):
+    return {"id": svc.new_plan(body.text, wait=False)}
+
+
+@app.get("/api/runs/{run_id}")
+def get_run(run_id: str, svc: Svc):
+    return _view(svc, run_id)
+
+
+@app.get("/api/waiting-repairs")
+def waiting_repairs(svc: Svc):
+    """Real repairs that need an answer, for the Telegram bot."""
+    runs = [r for r in svc.store.recent_runs() if r["kind"] == "repair"]
+    return [{"id": r["id"]} for r in runs if (svc.view(r["id"])["waiting_for"] or {}).get("type") == "approve_repair"]
+
+
+@app.post("/api/plans/{run_id}/reply")
+def reply_plan(run_id: str, body: PlanReply, svc: Svc):
+    if _view(svc, run_id)["graph"] != "plan":
+        raise HTTPException(409, "That run is not a plan.")
+    return _answer(svc, run_id, body.model_dump())
+
+
+@app.post("/api/repairs/{run_id}/reply")
+def reply_repair(run_id: str, body: RepairReply, svc: Svc):
+    view = _view(svc, run_id)
+    waiting = view["waiting_for"] or {}
+    expected = "relax" if body.action == "relax" else "approve_repair"
+    if view["graph"] != "repair" or (body.action != "stop" and waiting.get("type") != expected):
+        raise HTTPException(409, "That answer does not fit what we asked.")
+    if body.action in ("accept", "reject") and body.option != waiting.get("option"):
+        raise HTTPException(409, "The offer has changed. Please look again before you decide.")
+    if body.action == "weights" and body.weights is None:
+        raise HTTPException(422, "Please send the weights.")
+    return _answer(svc, run_id, body.model_dump(exclude_none=True))
+
+
+def _answer(svc: Service, run_id: str, answer: dict) -> dict:
+    try:
+        svc.reply(run_id, answer, wait=False)
+    except NotWaiting as error:
+        raise HTTPException(409, str(error)) from None
+    return {"id": run_id}
+
+
+@app.get("/api/trips")
+def trips(svc: Svc):
+    return [{"id": i, "request": t.request, "version": t.version, "total": t.total, "budget": t.rules.budget,
+             "cities": list(dict.fromkeys(x.city for x in t.items if x.type == "activity")),
+             "start": min(x.start for x in t.items), "updated": u} for i, t, u in svc.store.trips()]
+
+
+@app.get("/api/trips/{trip_id}")
+def get_trip(trip_id: str, svc: Svc):
+    trip = _trip(svc, trip_id)
+    return {"id": trip_id, "trip": trip.model_dump(mode="json"), "total": trip.total}
+
+
+@app.get("/api/trips/{trip_id}/risk")
+def get_risk(trip_id: str, svc: Svc):
+    return risk(_trip(svc, trip_id))
+
+
+@app.post("/api/trips/{trip_id}/repairs", status_code=201)
+def new_repair(trip_id: str, body: Trigger, svc: Svc):
+    trip = _trip(svc, trip_id)
+    try:
+        if body.text:
+            event: Disruption | str = body.text
+        elif body.kind and body.item_id:
+            event = make_disruption(trip, body.kind, body.item_id, body.delay_minutes)
+        else:
+            raise ValueError("Please describe the problem or pick one.")
+        return {"id": svc.new_repair(trip_id, event, preview=body.preview, wait=False)}
+    except KeyError:
+        raise HTTPException(422, "That item is not in this trip.") from None
+    except ValueError as error:
+        raise HTTPException(422, str(error).splitlines()[0]) from None
+
+
+@app.post("/api/trips/{trip_id}/check")
+def check_now(trip_id: str, svc: Svc):
+    """Look for real trouble. Finds it, but never starts a repair by itself."""
+    trip, found, checked = _trip(svc, trip_id), [], []
+    seen = set()
+    for item in trip.items:
+        if not item.active:
+            continue
+        try:
+            if item.type == "activity" and item.outdoor and (item.city, item.start.date()) not in seen:
+                seen.add((item.city, item.start.date()))
+                w = call_tool("disruption", "daily_forecast", city=item.city, day=item.start.date())
+                text = "no forecast for this day" if not w["available"] else \
+                    f"{w['precipitation_sum']:g} mm rain, gusts {w['wind_gusts_10m_max']:g} km/h"
+                checked.append({"what": f"Weather in {item.city} on {item.start:%d %b}", "result": text, "source": w["source"],
+                                "attribution": w["attribution"], "warning": w.get("fallback_reason")})
+                if w.get("bad_weather"):
+                    found.append({"kind": "bad_weather", "item_id": item.id, "delay_minutes": 0,
+                                  "text": f"Bad weather in {item.city}: {text}"})
+            elif item.mode == "flight" and item.service_id.startswith("SIM-"):
+                checked.append({"what": item.name, "result": "simulated flight, so there is no live status", "source": "simulated"})
+            elif item.mode == "flight":
+                f = call_tool("disruption", "flight_status", flight_number=item.service_id.split("/")[0], day=item.start.date())
+                checked.append({"what": item.name, "result": f["status"].replace("_", " "), "source": f["source"],
+                                "attribution": f.get("attribution"), "warning": f.get("fallback_reason")})
+                if f["status"] in ("cancelled", "delayed"):
+                    found.append({"kind": f"transport_{f['status']}", "item_id": item.id,
+                                  "delay_minutes": f.get("delay_minutes") or 0, "text": f"{item.name} is {f['status']}"})
+        except ToolError as error:
+            checked.append({"what": item.name, "result": "could not be checked", "source": "none", "warning": str(error)})
+    rides = sum(i.type == "transport" and i.mode != "flight" and i.active for i in trip.items)
+    if rides:
+        checked.append({"what": f"{rides} train or bus rides", "result": "simulated, so there is no live status", "source": "simulated"})
+    return {"checked_at": date.today(), "checked": checked, "found": found}
+
+
+_built = ROOT / "frontend" / "dist"
+if _built.exists():
+    app.mount("/", StaticFiles(directory=_built, html=True), name="app")
+
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8000)

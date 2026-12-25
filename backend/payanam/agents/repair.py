@@ -21,7 +21,7 @@ def transport_fixes(before: Trip, damaged: Trip) -> Found:
     if not event.item_id:
         return {}, {}
     old = before.item(event.item_id)
-    earliest = event.known_at or old.start - KNOWN_BEFORE
+    earliest = max(old.start - KNOWN_BEFORE, event.known_at or datetime.min)
     allowed = [m for m in ("train", "bus", "flight") if m not in damaged.rules.forbidden_modes]
     rides = []
     for days in (-1, 0, 1):
@@ -41,14 +41,14 @@ def transport_fixes(before: Trip, damaged: Trip) -> Found:
         options[option_id] = new
         change = Change(item_id=old.id, action="replace", option_id=option_id)
         late = (new.end - old.end).total_seconds() / 3600
-        text = f"{new.mode} {new.start:%d %b %H:%M} to {new.end:%d %b %H:%M}, Rs {new.cost:g}"
-        offers[option_id] = Offer(agent="transport", offer_id=option_id, description=text.capitalize(),
+        text = f"{new.mode.title()} {new.start:%d %b %H:%M} to {new.end:%d %b %H:%M}, ₹{new.cost:,.0f}"
+        offers[option_id] = Offer(agent="transport", offer_id=option_id, description=text,
                                   changes=[change], cost_delta=new.cost - old.cost, arrival_delay_hours=max(0, late))
         missed = _missed(damaged, new)
         if missed:
             offers[option_id + "+miss"] = Offer(
                 agent="transport", offer_id=option_id + "+miss",
-                description=f"{text.capitalize()}, missing {_names(missed)}",
+                description=f"{text}, missing {_names(missed)}",
                 changes=[change, *(Change(item_id=i.id, action="miss") for i in missed)],
                 cost_delta=new.cost - old.cost, arrival_delay_hours=max(0, late))
     if event.kind == "transport_delayed":
@@ -74,8 +74,7 @@ def _missed(trip: Trip, ride: Item) -> list[Item]:
             continue
         if old.id in i.depends_on and i.start < ride.end + gap(ride, i):
             out.append(i)  # we arrive too late for it
-        elif i.city == ride.from_city and old.id not in i.depends_on and i.end > old.start - timedelta(days=4) \
-                and i.end + gap(i, ride) > ride.start and i.start < ride.end:
+        elif i.city == ride.from_city and old.id not in i.depends_on and i.end + gap(i, ride) > ride.start:
             out.append(i)  # we have to leave before it ends
     return out
 
@@ -119,7 +118,7 @@ def hotel_fixes(before: Trip, damaged: Trip, transport: list[Offer], catalogue: 
                     offers[key] = Offer(
                         agent="hotel", offer_id=key, cost_delta=new.cost - old.cost,
                         hotel_levels_dropped=old.level - new.level, changes=[Change(item_id=old.id, action="replace", option_id=key)],
-                        description=f"{new.name}, {nights} night{'s' * (nights > 1)}{', late check-in' if late else ''}, Rs {new.cost:g}")
+                        description=f"{new.name}, {nights} night{'s' * (nights > 1)}{', late check-in' if late else ''}, ₹{new.cost:,.0f}")
     # Keeping the level costs the traveller less than dropping it, unless money is short.
     short = any(p.rule == "budget" for p in feedback)
     ranked = sorted(offers.values(), key=lambda o: (o.cost_delta if short else 0, o.hotel_levels_dropped))

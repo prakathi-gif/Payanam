@@ -7,3 +7,26 @@
 - **SQLite, no Tavily, and Chennai from the start**, because Rameswaram has no airport and flights need a realistic route. A missing origin will be an editable assumption from `DEFAULT_ORIGIN_IATA`.
 - **City data comes only from official pages.** Anything they do not state is null. Weather replay is a real Open-Meteo recording; the sample flights are hand-written and labelled simulated.
 - **AeroDataBox replaces Aviationstack** (this overrides the build prompt). It has a published format, looks up a flight by date, reports cancellations and allows about 200 checks a month on the free plan, against 100. Its stated live coverage for India is only 38%, so we show when a flight has timetable data only. Replies may be kept for 7 days, so recordings expire and are never committed.
+
+## Sprint 2: baseline and planning
+- **Python prepares the options and the model picks from them.** Each agent needs one short call, which fits Groq's 100 calls a day, and it cannot name anything that does not exist.
+- **Plain rules stand in for the model** in replay mode, in tests and when a call fails. The interface says when no model is used.
+- **"Cheapest sensible transport"** values each daylight hour at the destination at Rs 60 per person. This is our own assumption.
+- **No separate model for Ollama was downloaded,** because the laptop has too little free memory. The provider supports one.
+- **The TripTide data was not public,** so the adapter follows the records printed in the paper.
+
+## Sprint 3: repair and safety
+- **Runs are saved after every step as plain JSON,** so a paused or crashed repair continues after a restart. A version check stops an old repair from overwriting a newer trip.
+- **Recovery touches as little as possible:** a crashed agent is retried alone, a broken rule goes to the agent that owns it, and a wrong ride redoes only what depends on it.
+- **A rejection asks every agent for new ideas once** before asking the user to loosen a rule.
+- **LangGraph is pinned to 1.3.1.** Newer versions need a file that Windows Application Control blocked on this laptop.
+
+## Sprint 4: app
+- **The page asks the server for updates twice a second** while agents work. It is simpler to explain than a live connection, and it survives a restart.
+- **Mantine** provides accessible components, so there is no custom design system.
+- **The server has no login,** so it listens only on this computer.
+
+## Sprint 5: results and finish
+- **The risk score uses our own delay assumptions,** because we found no source to cite. The interface says so.
+- **Telegram uses the same web API as the browser,** answers only one chat, and no agent can use it.
+- **Kochi has no opening hours,** because the official pages we could read do not state them.

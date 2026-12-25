@@ -59,6 +59,7 @@ class Brief(Strict):
     hotel_level: int | None = Field(default=None, ge=1, le=3)
     pace: Literal["relaxed", "packed"] | None = None
     food: str | None = None
+    not_before: date | None = None  # rides must leave on this day or later
     assumptions: dict[str, str] = {}  # field -> what we assumed, in words
     notes: list[str] = []
 
@@ -221,6 +222,7 @@ def questions(brief: Brief, today: date) -> list[dict]:
 def fill_in(brief: Brief, today: date) -> Brief:
     """Assume the rest, and write down every assumption so the user can edit it."""
     b = brief.model_copy(deep=True)
+    b.not_before = today + timedelta(days=1)  # today's rides may already have left
     said = b.assumptions
 
     def assume(field, value, words):
@@ -241,7 +243,7 @@ def fill_in(brief: Brief, today: date) -> Brief:
         said["likes"] = "A mix of popular places"
     if b.budget is None:
         guess = 4000 * b.people * b.days
-        assume("budget", guess, f"Budget of Rs {guess:,}")
+        assume("budget", guess, f"Budget of ₹{guess:,}")
     said["budget_scope"] = "The budget is for everyone and includes the return trip"
     said["transport"] = "Cheapest sensible transport" + (
         ", without " + " or ".join(b.forbidden_modes) if b.forbidden_modes else "")

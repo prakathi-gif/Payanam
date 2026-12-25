@@ -48,6 +48,7 @@ def find_slot(trip: Trip, place: Place, item_id: str, days: list[date] | None = 
               avoid: tuple[datetime, datetime] | None = None) -> Item | None:
     """The first time this visit fits: open, free, reachable and not disrupted."""
     others = [i for i in trip.items if i.active and i.type != "hotel" and i.id != item_id]
+    now = max((e.known_at for e in trip.disruptions if e.known_at), default=None)  # no visits in the past
     opens, closes = DAY if place.opening_hours else CAUTIOUS_DAY
     for arrive, leave, ride_id in stays(trip, place.city):
         day = arrive.date()
@@ -57,7 +58,7 @@ def find_slot(trip: Trip, place: Place, item_id: str, days: list[date] | None = 
             usable = (days is None or day in days) and len(same_day) < trip.per_day
             while usable and start < datetime.combine(day, closes):
                 visit = make_activity(item_id, place, start, trip, [ride_id] if ride_id else [])
-                if (start >= arrive and visit.end <= min(leave, datetime.combine(day, closes))
+                if (start >= arrive and (now is None or start >= now) and visit.end <= min(leave, datetime.combine(day, closes))
                         and place.problem_at(visit.start, visit.end) is None
                         and not (avoid and visit.start < avoid[1] and visit.end > avoid[0])
                         and not any(blocked_by(visit, e) for e in trip.disruptions)

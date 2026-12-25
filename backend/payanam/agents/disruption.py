@@ -76,7 +76,7 @@ def _read_with_rules(text: str, items) -> Reading:
     ride = best(rides)
     if re.search(r"return|home|back", low) and rides:
         ride = rides[-1]
-    if re.search(r"rain|storm|cyclone|weather|flood", low):
+    if re.search(r"\brain|storm|cyclone|weather|flood", low):
         target = best([i for i in visits if i.outdoor])
         return Reading(kind="bad_weather", item_id=target.id, delay_minutes=None) if target else unclear
     if "clos" in low and visits:

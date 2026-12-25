@@ -54,7 +54,7 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
         rides = search(last_day if going_home else arrive[i])
         if not going_home:  # leaving the evening before is fine too
             rides += [r for r in search(arrive[i] - timedelta(days=1)) if r["start"][11:] >= "18:00"]
-        legs.append(rides)
+        legs.append([r for r in rides if not b.not_before or r["start"][:10] >= b.not_before.isoformat()])
 
     def score(combo):
         # Cheapest is not sensible if it wastes the trip, so daylight hours at
@@ -70,7 +70,7 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
     good = [c for c in product(*legs) if all(
         datetime.fromisoformat(y["start"]) - datetime.fromisoformat(x["end"]) >= MIN_STAY for x, y in zip(c, c[1:]))]
     good.sort(key=score)
-    return {f"R{n}": (list(c), f"Rs {sum(r['cost'] for r in c):g}; " + "; ".join(
+    return {f"R{n}": (list(c), f"₹{sum(r['cost'] for r in c):,.0f}; " + "; ".join(
         f"{r['mode']} {r['from_city']}-{r['to_city']} {r['start'][5:16]} to {r['end'][5:16]}" for r in c))
         for n, c in enumerate(good[:6], 1)}
 
@@ -136,11 +136,11 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
     problem = obvious_problem(b)
     if problem:
         return Proposal(problem=problem)
-    who = f"{b.people} people ({b.children} children, {b.elderly} elderly), {b.days} days, budget Rs {b.budget:g}"
+    who = f"{b.people} people ({b.children} children, {b.elderly} elderly), {b.days} days, budget ₹{b.budget:,.0f}"
 
     routes = transport_options(b)
     if not routes:
-        return Proposal(problem="We found no transport that fits these dates and rules.")
+        return Proposal(problem="We found no transport that fits these dates and rules. Trips need to start tomorrow or later.")
     ids, note = pick(llm, "transport", f"Choose return routes for {who}. Cheap, but leaving time to visit.",
                      {k: text for k, (_, text) in routes.items()})
     log("transport", note)
@@ -193,7 +193,7 @@ def ways_out(b: Brief) -> list[dict]:
         ideas.append(("Allow every kind of transport", {"forbidden_modes": []}))
     if len(b.destinations) < b.days <= 2:
         ideas.append((f"Make it {b.days + 1} days", {"days": b.days + 1}))
-    ideas += [(f"Raise the budget to Rs {b.budget * m:,.0f}", {"budget": b.budget * m}) for m in (1.5, 2, 3)]
+    ideas += [(f"Raise the budget to ₹{b.budget * m:,.0f}", {"budget": b.budget * m}) for m in (1.5, 2, 3)]
     rules, works, budget_added = LLM(provider="rules"), [], False
     for label, patch in ideas:
         if len(works) == 4 or ("budget" in patch and budget_added):
