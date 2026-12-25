@@ -1,10 +1,10 @@
 {
- "recorded_at": "2026-12-25T22:48:25",
+ "recorded_at": "2026-12-25T23:15:14",
  "attribution": "Weather data by Open-Meteo.com (https://open-meteo.com/), CC BY 4.0",
  "raw": {
   "latitude": 9.314587,
   "longitude": 79.296875,
-  "generationtime_ms": 0.6347894668579102,
+  "generationtime_ms": 1.3759136199951172,
   "utc_offset_seconds": 19800,
   "timezone": "Asia/Kolkata",
   "timezone_abbreviation": "GMT+5:30",

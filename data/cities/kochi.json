@@ -1,0 +1,85 @@
+{
+  "city": "Kochi",
+  "places": [
+    {
+      "id": "cok-mattancherry-palace",
+      "city": "Kochi",
+      "name": "Mattancherry (Dutch) Palace",
+      "type": "history",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 9.9582773,
+      "lon": 76.2593508,
+      "source_url": "https://ernakulam.nic.in/en/places-of-interest/",
+      "sources": {
+        "lat_lon": "https://ernakulam.nic.in/en/places-of-interest/"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "No hours or fee found on an official page."
+    },
+    {
+      "id": "cok-paradesi-synagogue",
+      "city": "Kochi",
+      "name": "Paradesi Synagogue",
+      "type": "history",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 9.9574792,
+      "lon": 76.2593704,
+      "source_url": "https://ernakulam.nic.in/en/places-of-interest/",
+      "sources": {
+        "lat_lon": "https://ernakulam.nic.in/en/places-of-interest/"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "No hours or fee found on an official page."
+    },
+    {
+      "id": "cok-hill-palace",
+      "city": "Kochi",
+      "name": "Hill Palace Museum, Tripunithura",
+      "type": "museum",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 9.9526386,
+      "lon": 76.3639139,
+      "source_url": "https://ernakulam.nic.in/en/places-of-interest/",
+      "sources": {
+        "lat_lon": "https://ernakulam.nic.in/en/places-of-interest/"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "No hours or fee found on an official page."
+    },
+    {
+      "id": "cok-santa-cruz",
+      "city": "Kochi",
+      "name": "Santa Cruz Basilica, Fort Kochi",
+      "type": "history",
+      "opening_hours": null,
+      "closed_days": null,
+      "entry_fee": null,
+      "visit_minutes": null,
+      "outdoor": false,
+      "lat": 9.964781,
+      "lon": 76.242783,
+      "source_url": "https://ernakulam.nic.in/en/places-of-interest/",
+      "sources": {
+        "lat_lon": "https://ernakulam.nic.in/en/places-of-interest/"
+      },
+      "checked_on": "2026-12-25",
+      "verified": false,
+      "note": "No hours or fee found on an official page."
+    }
+  ]
+}

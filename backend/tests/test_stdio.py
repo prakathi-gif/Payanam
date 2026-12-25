@@ -8,7 +8,7 @@ from mcp import Client, StdioServerParameters
 
 @pytest.mark.anyio
 @pytest.mark.parametrize("name, tool, args", [
-    ("flights", "flight_status", {"flight_iata": "SIM303"}),
+    ("flights", "flight_status", {"flight_number": "SIM303", "day": "2027-01-09"}),
     ("weather", "daily_forecast", {"city": "Chennai", "day": "2026-12-27"}),
     ("travel_data", "list_places", {"city": "Rameswaram"}),
 ])

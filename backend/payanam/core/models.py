@@ -84,6 +84,7 @@ class Disruption(Strict):
     source: Source
     item_id: str | None = None  # transport disruptions
     service_id: str | None = None  # filled in by apply_disruption
+    known_at: datetime | None = None  # when we learned of it: rides before then are gone
     delay_minutes: int = Field(default=0, ge=0)
     refund_share: float = Field(default=1.0, ge=0, le=1)
     place_id: str | None = None  # place_closed
@@ -119,6 +120,9 @@ class Trip(Strict):
     weights: Weights = Weights()
     items: list[Item]
     reserve: float = Field(default=0, ge=0)  # planned safety money
+    people: int = Field(default=1, ge=1, le=20)
+    likes: list[str] = []  # place types
+    per_day: int = Field(default=3, ge=1, le=6)  # activities a day, from the pace
     version: int = 1
     disruptions: list[Disruption] = []  # kept, so later repairs respect them
     history: list[HistoryEntry] = []

@@ -42,6 +42,24 @@ Regenerate with `python -m payanam.checklist`. "Unknown" means no official sourc
   - Hours: **Unknown**. Closed: **Unknown**. Fee: **Unknown**. Coordinates: **Unknown**. Visit length: **Unknown**. Outdoor (our assumption).
   - name: https://coimbatore.nic.in/?p=2809
   - Note: No hours found on an official page. Outdoor is our assumption (hill temple).
+## Kochi
+
+- [ ] **Hill Palace Museum, Tripunithura** (`cok-hill-palace`)
+  - Hours: **Unknown**. Closed: **Unknown**. Fee: **Unknown**. Coordinates: 9.9526386, 76.3639139. Visit length: **Unknown**. Indoor (our assumption).
+  - lat_lon: https://ernakulam.nic.in/en/places-of-interest/
+  - Note: No hours or fee found on an official page.
+- [ ] **Mattancherry (Dutch) Palace** (`cok-mattancherry-palace`)
+  - Hours: **Unknown**. Closed: **Unknown**. Fee: **Unknown**. Coordinates: 9.9582773, 76.2593508. Visit length: **Unknown**. Indoor (our assumption).
+  - lat_lon: https://ernakulam.nic.in/en/places-of-interest/
+  - Note: No hours or fee found on an official page.
+- [ ] **Paradesi Synagogue** (`cok-paradesi-synagogue`)
+  - Hours: **Unknown**. Closed: **Unknown**. Fee: **Unknown**. Coordinates: 9.9574792, 76.2593704. Visit length: **Unknown**. Indoor (our assumption).
+  - lat_lon: https://ernakulam.nic.in/en/places-of-interest/
+  - Note: No hours or fee found on an official page.
+- [ ] **Santa Cruz Basilica, Fort Kochi** (`cok-santa-cruz`)
+  - Hours: **Unknown**. Closed: **Unknown**. Fee: **Unknown**. Coordinates: 9.964781, 76.242783. Visit length: **Unknown**. Indoor (our assumption).
+  - lat_lon: https://ernakulam.nic.in/en/places-of-interest/
+  - Note: No hours or fee found on an official page.
 ## Madurai
 
 - [ ] **Alagar Kovil** (`mdu-alagar-kovil`)

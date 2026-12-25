@@ -1,10 +1,10 @@
 {
-  "flight_iata": "SIM101",
+  "flight_number": "SIM101",
   "status": "scheduled",
   "departure_iata": "MAA",
   "arrival_iata": "IXM",
   "delay_minutes": 0,
   "source": "simulated",
   "recorded_at": null,
-  "note": "Hand-written example. Not an Aviationstack response."
+  "note": "Hand-written example. Not a real API response."
 }

@@ -1,4 +1,7 @@
 import json
+import os
+import time
+from datetime import date
 
 import pytest
 from mcp import Client
@@ -27,14 +30,18 @@ async def test_no_tool_can_pay_book_or_send():
 
 
 async def test_flight_replay():
-    data = await call(flights.mcp, "flight_status", flight_iata="sim202")
+    data = await call(flights.mcp, "flight_status", flight_number="sim 202", day="2027-01-09")
     assert (data["status"], data["delay_minutes"], data["source"]) == ("delayed", 150, "simulated")
-    assert (await call(flights.mcp, "flight_status", flight_iata="XX999"))["status"] == "unknown"
+    missing = await call(flights.mcp, "flight_status", flight_number="XX999", day="2027-01-09")
+    assert missing["status"] == "unknown"
 
 
-async def test_flight_code_is_checked():
+async def test_flight_input_is_checked():
     async with Client(flights.mcp) as client:
-        assert (await client.call_tool("flight_status", {"flight_iata": "../../.env"})).is_error
+        for bad in ({"flight_number": "../../.env", "day": "2027-01-09"},
+                    {"flight_number": "ZZ1", "day": "tomorrow"},
+                    {"flight_number": "ZZ1", "day": "2027-01-09", "departure_iata": "../x"}):
+            assert (await client.call_tool("flight_status", bad)).is_error
 
 
 async def test_weather_replay_is_labelled():
@@ -64,46 +71,91 @@ async def test_travel_data():
     assert "flight" not in {r["mode"] for r in to_rmm}
 
 
-# A made-up reply in the shape we expect. The real shape is still unverified.
-RAW = {"data": [{"flight_status": "active", "flight": {"iata": "ZZ1"},
-                 "departure": {"iata": "MAA", "delay": 5}, "arrival": {"iata": "IXM", "delay": 40}}]}
+DAY = date(2027, 1, 9)
 
 
-async def test_live_flight_is_saved_and_counted(monkeypatch, tmp_path):
+def reply(status="Expected", late=0, leaves="MAA", quality=("Basic", "Live")):
+    """A made-up flight in the shape of AeroDataBox's published FlightContract."""
+    def end(iata, hour, minute):
+        return {"airport": {"name": iata, "iata": iata}, "quality": list(quality),
+                "scheduledTime": {"utc": f"2027-01-09 {hour:02}:00Z", "local": f"2027-01-09 {hour:02}:00+05:30"},
+                "revisedTime": {"utc": f"2027-01-09 {hour:02}:{minute:02}Z", "local": "unused"}}
+    return {"number": "ZZ 1", "status": status, "codeshareStatus": "IsOperator", "isCargo": False,
+            "lastUpdatedUtc": "2027-01-09 01:00Z", "departure": end(leaves, 2, 0), "arrival": end("IXM", 4, late)}
+
+
+@pytest.fixture
+def live(monkeypatch, tmp_path):
     monkeypatch.setenv("MODE", "live")
-    monkeypatch.setattr(flights, "REPLAY", tmp_path / "replay")
-    monkeypatch.setattr(flights, "USAGE", tmp_path / "usage.json")
-    monkeypatch.setattr(flights, "get_json", lambda url, params: RAW)
-    live = flights.flight_status("ZZ1")
-    assert (live["source"], live["delay_minutes"]) == ("live", 40)
-    assert sum(json.loads((tmp_path / "usage.json").read_text()).values()) == 1
-    monkeypatch.setenv("MODE", "replay")
-    assert flights.flight_status("ZZ1")["source"] == "replay"
-    assert not any("test-secret-key" in f.read_text() for f in tmp_path.rglob("*.json"))
-
-
-async def test_live_failure_falls_back_and_says_so(monkeypatch, tmp_path):
-    monkeypatch.setenv("MODE", "live")
+    monkeypatch.setattr(flights, "CACHE", tmp_path / "flights")
     monkeypatch.setattr(flights, "USAGE", tmp_path / "usage.json")
     monkeypatch.setattr(weather, "CACHE", tmp_path / "weather")
+    return tmp_path
 
-    def down(url, params):
+
+async def test_live_flight_is_saved_counted_and_expires(monkeypatch, live):
+    sent = {}
+
+    def fake(url, params, headers):
+        sent.update(url=url, headers=headers)
+        return [reply(late=40)]
+    monkeypatch.setattr(flights, "get_json", fake)
+    result = flights.flight_status("ZZ1", DAY)
+    assert (result["source"], result["status"], result["delay_minutes"]) == ("live", "delayed", 40)
+    assert result["has_live_updates"] and "AeroDataBox" in result["attribution"]
+    assert sent["url"].endswith("/flights/Number/ZZ1/2027-01-09")
+    assert sent["headers"]["X-RapidAPI-Key"] == "test-secret-key" and "test-secret-key" not in sent["url"]
+    assert sum(json.loads((live / "usage.json").read_text()).values()) == flights.UNITS_PER_CALL
+    assert not any("test-secret-key" in f.read_text() for f in live.rglob("*.json"))
+
+    monkeypatch.setenv("MODE", "replay")
+    assert flights.flight_status("ZZ1", DAY)["source"] == "replay"
+    saved = next((live / "flights").iterdir())
+    old = time.time() - 8 * 86400
+    os.utime(saved, (old, old))
+    assert flights.flight_status("ZZ1", DAY)["status"] == "unknown" and not saved.exists()
+
+
+@pytest.mark.parametrize("raw, expected", [
+    (reply("Canceled"), "cancelled"), (reply("CanceledUncertain"), "possibly_cancelled"),
+    (reply("Diverted"), "diverted"), (reply("Expected", late=5), "on_time"),
+    (reply("Departed", late=15), "delayed"), (reply("Unknown"), "unknown")])
+async def test_flight_statuses(raw, expected):
+    assert flights.parse([raw], "ZZ1")["status"] == expected
+
+
+async def test_timetable_only_flight_is_not_called_on_time():
+    raw = reply(quality=("Basic",))
+    del raw["arrival"]["revisedTime"], raw["departure"]["revisedTime"]
+    result = flights.parse([raw], "ZZ1")
+    assert (result["status"], result["delay_minutes"], result["has_live_updates"]) == ("scheduled", None, False)
+
+
+async def test_several_legs_need_a_departure_airport():
+    legs = [reply(), reply("Canceled", leaves="CJB")]
+    with pytest.raises(ApiError, match="several legs"):
+        flights.parse(legs, "ZZ1")
+    assert flights.parse(legs, "ZZ1", "CJB")["status"] == "cancelled"
+
+
+async def test_live_failure_falls_back_and_says_so(monkeypatch, live):
+    def down(*args):
         raise ApiError("the API answered HTTP 500")
     monkeypatch.setattr(flights, "get_json", down)
     monkeypatch.setattr(weather, "get_json", down)
-    flight = flights.flight_status("SIM202")
+    flight = flights.flight_status("SIM202", DAY)
     assert flight["source"] == "simulated" and "500" in flight["fallback_reason"]
-    assert "500" in weather.daily_forecast("Madurai", weather.date(2030, 1, 1))["fallback_reason"]
+    assert "500" in weather.daily_forecast("Madurai", date(2030, 1, 1))["fallback_reason"]
 
 
-async def test_monthly_limit_stops_live_calls(monkeypatch, tmp_path):
-    monkeypatch.setenv("MODE", "live")
-    monkeypatch.setattr(flights, "USAGE", tmp_path / "usage.json")
-    monkeypatch.setattr(flights, "MONTHLY_LIMIT", 0)
-    assert "limit" in flights.flight_status("SIM101")["fallback_reason"]
+async def test_missing_key_and_monthly_limit_stop_live_calls(monkeypatch, live):
+    monkeypatch.setattr(flights, "MONTHLY_UNITS", 1)
+    assert "limit" in flights.flight_status("SIM101", DAY)["fallback_reason"]
+    monkeypatch.setenv("AERODATABOX_API_KEY", "")
+    assert "not set" in flights.flight_status("SIM101", DAY)["fallback_reason"]
 
 
-@pytest.mark.parametrize("raw", [{}, {"error": {"code": "x"}}, {"data": []}, {"data": [{"flight": None}]}])
+@pytest.mark.parametrize("raw", [None, [], {}, {"message": "x"}, [{"departure": None}], [reply("Teleported")]])
 async def test_unexpected_flight_reply_is_refused(raw):
     with pytest.raises(ApiError):
         flights.parse(raw, "ZZ1")

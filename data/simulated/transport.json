@@ -415,6 +415,204 @@
       "depart": "18:00",
       "minutes": 720,
       "price_per_person": 1000
+    },
+    {
+      "service_id": "SIM-TRAIN-CBE-COK-1",
+      "mode": "train",
+      "from_city": "Coimbatore",
+      "to_city": "Kochi",
+      "depart": "07:30",
+      "minutes": 210,
+      "price_per_person": 180
+    },
+    {
+      "service_id": "SIM-TRAIN-CBE-COK-2",
+      "mode": "train",
+      "from_city": "Coimbatore",
+      "to_city": "Kochi",
+      "depart": "16:00",
+      "minutes": 210,
+      "price_per_person": 180
+    },
+    {
+      "service_id": "SIM-BUS-CBE-COK-1",
+      "mode": "bus",
+      "from_city": "Coimbatore",
+      "to_city": "Kochi",
+      "depart": "06:30",
+      "minutes": 270,
+      "price_per_person": 400
+    },
+    {
+      "service_id": "SIM-BUS-CBE-COK-2",
+      "mode": "bus",
+      "from_city": "Coimbatore",
+      "to_city": "Kochi",
+      "depart": "14:30",
+      "minutes": 270,
+      "price_per_person": 400
+    },
+    {
+      "service_id": "SIM-TRAIN-COK-CBE-1",
+      "mode": "train",
+      "from_city": "Kochi",
+      "to_city": "Coimbatore",
+      "depart": "07:30",
+      "minutes": 210,
+      "price_per_person": 180
+    },
+    {
+      "service_id": "SIM-TRAIN-COK-CBE-2",
+      "mode": "train",
+      "from_city": "Kochi",
+      "to_city": "Coimbatore",
+      "depart": "16:00",
+      "minutes": 210,
+      "price_per_person": 180
+    },
+    {
+      "service_id": "SIM-BUS-COK-CBE-1",
+      "mode": "bus",
+      "from_city": "Kochi",
+      "to_city": "Coimbatore",
+      "depart": "06:30",
+      "minutes": 270,
+      "price_per_person": 400
+    },
+    {
+      "service_id": "SIM-BUS-COK-CBE-2",
+      "mode": "bus",
+      "from_city": "Kochi",
+      "to_city": "Coimbatore",
+      "depart": "14:30",
+      "minutes": 270,
+      "price_per_person": 400
+    },
+    {
+      "service_id": "SIM-TRAIN-MDU-COK-1",
+      "mode": "train",
+      "from_city": "Madurai",
+      "to_city": "Kochi",
+      "depart": "22:00",
+      "minutes": 540,
+      "price_per_person": 380
+    },
+    {
+      "service_id": "SIM-BUS-MDU-COK-1",
+      "mode": "bus",
+      "from_city": "Madurai",
+      "to_city": "Kochi",
+      "depart": "07:00",
+      "minutes": 480,
+      "price_per_person": 600
+    },
+    {
+      "service_id": "SIM-BUS-MDU-COK-2",
+      "mode": "bus",
+      "from_city": "Madurai",
+      "to_city": "Kochi",
+      "depart": "21:00",
+      "minutes": 480,
+      "price_per_person": 650
+    },
+    {
+      "service_id": "SIM-TRAIN-COK-MDU-1",
+      "mode": "train",
+      "from_city": "Kochi",
+      "to_city": "Madurai",
+      "depart": "22:00",
+      "minutes": 540,
+      "price_per_person": 380
+    },
+    {
+      "service_id": "SIM-BUS-COK-MDU-1",
+      "mode": "bus",
+      "from_city": "Kochi",
+      "to_city": "Madurai",
+      "depart": "07:00",
+      "minutes": 480,
+      "price_per_person": 600
+    },
+    {
+      "service_id": "SIM-BUS-COK-MDU-2",
+      "mode": "bus",
+      "from_city": "Kochi",
+      "to_city": "Madurai",
+      "depart": "21:00",
+      "minutes": 480,
+      "price_per_person": 650
+    },
+    {
+      "service_id": "SIM-TRAIN-MAA-COK-1",
+      "mode": "train",
+      "from_city": "Chennai",
+      "to_city": "Kochi",
+      "depart": "19:30",
+      "minutes": 690,
+      "price_per_person": 650
+    },
+    {
+      "service_id": "SIM-BUS-MAA-COK-1",
+      "mode": "bus",
+      "from_city": "Chennai",
+      "to_city": "Kochi",
+      "depart": "18:30",
+      "minutes": 780,
+      "price_per_person": 1200
+    },
+    {
+      "service_id": "SIM-FLIGHT-MAA-COK-1",
+      "mode": "flight",
+      "from_city": "Chennai",
+      "to_city": "Kochi",
+      "depart": "07:30",
+      "minutes": 85,
+      "price_per_person": 3900
+    },
+    {
+      "service_id": "SIM-FLIGHT-MAA-COK-2",
+      "mode": "flight",
+      "from_city": "Chennai",
+      "to_city": "Kochi",
+      "depart": "18:30",
+      "minutes": 85,
+      "price_per_person": 4300
+    },
+    {
+      "service_id": "SIM-TRAIN-COK-MAA-1",
+      "mode": "train",
+      "from_city": "Kochi",
+      "to_city": "Chennai",
+      "depart": "19:30",
+      "minutes": 690,
+      "price_per_person": 650
+    },
+    {
+      "service_id": "SIM-BUS-COK-MAA-1",
+      "mode": "bus",
+      "from_city": "Kochi",
+      "to_city": "Chennai",
+      "depart": "18:30",
+      "minutes": 780,
+      "price_per_person": 1200
+    },
+    {
+      "service_id": "SIM-FLIGHT-COK-MAA-1",
+      "mode": "flight",
+      "from_city": "Kochi",
+      "to_city": "Chennai",
+      "depart": "07:30",
+      "minutes": 85,
+      "price_per_person": 3900
+    },
+    {
+      "service_id": "SIM-FLIGHT-COK-MAA-2",
+      "mode": "flight",
+      "from_city": "Kochi",
+      "to_city": "Chennai",
+      "depart": "18:30",
+      "minutes": 85,
+      "price_per_person": 4300
     }
   ]
 }

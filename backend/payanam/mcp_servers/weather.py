@@ -14,7 +14,8 @@ FIELDS = ["weather_code", "temperature_2m_max", "precipitation_sum",
           "precipitation_probability_max", "wind_gusts_10m_max"]
 # Approximate city centres, good enough for a city forecast.
 CITIES = {"coimbatore": (11.02, 76.96), "madurai": (9.93, 78.12),
-          "rameswaram": (9.29, 79.31), "chennai": (13.08, 80.27)}
+          "rameswaram": (9.29, 79.31), "chennai": (13.08, 80.27),
+          "kochi": (9.97, 76.28)}
 REPLAY = DATA / "replay" / "weather"
 CACHE = DATA / "cache" / "weather"
 
@@ -61,7 +62,7 @@ def fetch(key: str) -> dict:
     lat, lon = CITIES[key]
     raw = get_json(URL, {"latitude": lat, "longitude": lon, "daily": ",".join(FIELDS),
                          "timezone": "Asia/Kolkata", "forecast_days": 16})
-    if "time" not in raw.get("daily", {}):
+    if not isinstance(raw, dict) or "time" not in raw.get("daily", {}):
         raise ApiError("the forecast has an unexpected format")
     return raw
 

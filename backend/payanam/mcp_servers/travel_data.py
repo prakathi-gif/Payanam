@@ -53,7 +53,8 @@ def search_hotels(city: str, checkin: date, nights: int, rooms: int = 1,
             "hotel_id": h["hotel_id"], "name": h["name"], "city": h["city"], "level": h["level"],
             "start": at(checkin, "checkin"), "latest_checkin": at(checkin, "latest_checkin"),
             "end": at(checkin + timedelta(days=nights), "checkout"),
-            "cost": h["price_per_room_night"] * nights * rooms, "source": "simulated"})
+            "cost": h["price_per_room_night"] * nights * rooms,
+            "late_arrival_fee": h["late_arrival_fee"], "source": "simulated"})
     return found
 
 

@@ -10,7 +10,8 @@
       "price_per_room_night": 1000,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-CBE-2",
@@ -20,7 +21,8 @@
       "price_per_room_night": 2200,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-CBE-3",
@@ -30,7 +32,8 @@
       "price_per_room_night": 4000,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-MDU-1",
@@ -40,7 +43,8 @@
       "price_per_room_night": 1000,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-MDU-2",
@@ -50,7 +54,8 @@
       "price_per_room_night": 2200,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-MDU-3",
@@ -60,7 +65,8 @@
       "price_per_room_night": 4000,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-RMM-1",
@@ -70,7 +76,8 @@
       "price_per_room_night": 1000,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-RMM-2",
@@ -80,7 +87,8 @@
       "price_per_room_night": 2200,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-RMM-3",
@@ -90,7 +98,8 @@
       "price_per_room_night": 4000,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-MAA-1",
@@ -100,7 +109,8 @@
       "price_per_room_night": 1400,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-MAA-2",
@@ -110,7 +120,8 @@
       "price_per_room_night": 2600,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     },
     {
       "hotel_id": "SIM-HOTEL-MAA-3",
@@ -120,7 +131,41 @@
       "price_per_room_night": 4400,
       "checkin": "12:00",
       "latest_checkin": "23:00",
-      "checkout": "11:00"
+      "checkout": "11:00",
+      "late_arrival_fee": 300
+    },
+    {
+      "hotel_id": "SIM-HOTEL-COK-1",
+      "city": "Kochi",
+      "name": "Simulated Budget Hotel, Kochi",
+      "level": 1,
+      "price_per_room_night": 1200,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00",
+      "late_arrival_fee": 300
+    },
+    {
+      "hotel_id": "SIM-HOTEL-COK-2",
+      "city": "Kochi",
+      "name": "Simulated Mid-range Hotel, Kochi",
+      "level": 2,
+      "price_per_room_night": 2600,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00",
+      "late_arrival_fee": 300
+    },
+    {
+      "hotel_id": "SIM-HOTEL-COK-3",
+      "city": "Kochi",
+      "name": "Simulated Comfort Hotel, Kochi",
+      "level": 3,
+      "price_per_room_night": 4500,
+      "checkin": "12:00",
+      "latest_checkin": "23:00",
+      "checkout": "11:00",
+      "late_arrival_fee": 300
     }
   ]
 }

@@ -7,7 +7,7 @@ import pytest
 def no_network(monkeypatch):
     """Tests use replay and can never reach a real API or spend quota."""
     monkeypatch.setenv("MODE", "replay")
-    monkeypatch.setenv("AVIATIONSTACK_API_KEY", "test-secret-key")
+    monkeypatch.setenv("AERODATABOX_API_KEY", "test-secret-key")
 
     def blocked(*args, **kwargs):
         raise AssertionError("a test tried to use the network")
