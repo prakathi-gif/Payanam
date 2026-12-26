@@ -25,7 +25,7 @@ export default function App() {
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main').focus() }}>Skip to content</a>
       <header className="topbar">
         <Container size="lg" py="sm">
-          <a className={`brand ${home ? 'big' : ''}`} href="#/"><img src="/logo.webp" alt="Payanam, start page" width="960" height="419" /></a>
+          <a className={`brand ${home ? 'big' : ''}`} href="#/"><img src="/logo.webp?v=3" alt="Payanam, start page" width="960" height="419" /></a>
         </Container>
       </header>
       <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
