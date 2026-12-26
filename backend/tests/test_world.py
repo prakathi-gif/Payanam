@@ -86,8 +86,23 @@ def test_a_cancelled_international_flight_is_repaired(tmp_path):
     with pytest.raises(ValueError, match="could not tell"):  # never guess another place
         service.new_repair("t", "the Colosseum is closed")
     assert fixed.version == 2 and verify(fixed, load_places()).ok
+    assert fixed.item("leg-1").start.date() >= trip.item("leg-1").start.date()
     assert fixed.item("hotel-1").start.date() == world.first_night(fixed.item("leg-1").end)  # no night without a bed
     assert fixed.item("leg-1").service_id != trip.item("leg-1").service_id and fixed.item("leg-1").mode == "flight"
+
+
+def test_the_traveller_settles_a_trade_off(tmp_path):
+    service = Service(tmp_path, lambda: LLM(provider="rules"), clock=lambda: datetime(2027, 1, 1, 9))
+    service.store.save_trip("t", plan("Chennai to Paris on 7 January 2027 for 5 days, 2 people, budget 161400, museums").trip)
+    run = service.new_repair("t", "our flight to Paris is cancelled")
+    first, second = service.view(run)["waiting_for"]["question"]["choices"]
+    assert first["gives_up"] == ["move to a simpler hotel"] and "hours later" in second["gives_up"][0]
+    service.reply(run, {"action": "choose", "option": second["option"]})
+    waiting = service.view(run)["waiting_for"]
+    assert waiting == {"type": "approve_repair", "option": second["option"]}  # asked once, not again
+    service.reply(run, {"action": "accept", "option": waiting["option"]})
+    fixed = service.store.trip("t")
+    assert fixed.item("hotel-1").level == 2 and verify(fixed, load_places()).ok
 
 
 def test_times_in_different_countries_are_compared_in_utc():

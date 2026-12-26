@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from ..agents.disruption import make_disruption
 from ..config import ROOT, mode
-from ..core.models import Disruption, Trip, Weights
+from ..core.models import STYLES, Disruption, Trip, Weights
 from ..core import world
 from ..core.places import load_places
 from ..core.trust import trust
@@ -62,7 +62,7 @@ class Trigger(BaseModel):
 
 
 class RepairReply(BaseModel):
-    action: Literal["accept", "reject", "weights", "relax", "stop"]
+    action: Literal["accept", "reject", "weights", "choose", "relax", "stop"]
     option: int | None = None  # which offer the user was looking at
     weights: Weights | None = None
     id: str | None = None
@@ -132,7 +132,9 @@ def reply_repair(run_id: str, body: RepairReply, svc: Svc):
         raise HTTPException(409, "That answer does not fit what we asked.")
     if body.action in ("accept", "reject") and body.option != waiting.get("option"):
         raise HTTPException(409, "The offer has changed. Please look again before you decide.")
-    if body.action == "weights" and body.weights is None:
+    if body.action == "choose" and body.option not in [c["option"] for c in waiting.get("question", {}).get("choices", [])]:
+        raise HTTPException(409, "That choice is no longer open. Please look again.")
+    if body.action == "weights" and body.weights is None and body.id not in STYLES:
         raise HTTPException(422, "Please send the weights.")
     return _answer(svc, run_id, body.model_dump(exclude_none=True))
 

@@ -5,6 +5,7 @@ from fakes import ScriptedLLM
 
 from payanam.agents.planning import propose, ways_out
 from payanam.agents.request import fill_in, next_weekend, questions, to_brief, understand
+from payanam.core.models import STYLES
 from payanam.core.places import load_places
 from payanam.core.trust import trust
 from payanam.core.verifier import verify
@@ -76,6 +77,14 @@ def test_the_budget_gap_is_exact(text):
     assert propose(b.model_copy(update={"budget": b.budget + gap}), RULES).trip
     assert propose(b.model_copy(update={"budget": b.budget + gap - 1}), RULES).trip is None
     assert ways_out(b, gap)[0]["patch"]["budget"] - b.budget - gap < 100
+
+
+@pytest.mark.parametrize("said, style", [("", "balanced"), ("business trip", "business"), ("backpacking", "budget"), ("with 2 kids", "family")])
+def test_travel_style_comes_from_the_request(said, style):
+    b = fill_in(brief(f"Chennai to Madurai, 2 days, 3 people, budget 20000, {said}"), TODAY)
+    trip = propose(b, RULES).trip
+    assert (trip.style, trip.weights) == (style, STYLES[style])
+    assert ("style" in b.assumptions) == (style == "balanced")
 
 
 def test_trust_reports_facts_only():

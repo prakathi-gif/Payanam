@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 from ..config import setting
-from ..core.models import Strict
+from ..core.models import Strict, Style
 from ..core import world
 from ..core.places import load_places
 from ..llm.provider import LLM, LLMUnavailable
@@ -63,6 +63,7 @@ class Brief(Strict):
     hotel_level: int | None = Field(default=None, ge=1, le=3)
     pace: Literal["relaxed", "packed"] | None = None
     food: str | None = None
+    style: Style | None = None  # what hurts most when a trip must change
     not_before: date | None = None  # rides must leave on this day or later
     assumptions: dict[str, str] = {}  # field -> what we assumed, in words
     notes: list[str] = []
@@ -240,7 +241,16 @@ def to_brief(found: Extracted, text: str, today: date, how: str) -> Brief:
         accessibility=found.accessibility, budget=positive(found.budget, 1e8), likes=list(found.likes) or None,
         must_visit=list(dict.fromkeys(must)), avoid=avoid, forbidden_modes=found.forbidden_modes,
         hotel_level={"budget": 1, "mid-range": 2, "comfort": 3}.get(found.hotel_level),
-        pace=found.pace, food=found.food, notes=notes)
+        pace=found.pace, food=found.food, style=read_style(text), notes=notes)
+
+
+def read_style(text: str) -> str | None:
+    low = text.lower()
+    if re.search(r"\b(business|work trip|conference|client)\b", low):
+        return "business"
+    if re.search(r"\b(backpack\w*|budget travell?ers?|low[- ]cost|cheapest|student trip)\b", low):
+        return "budget"
+    return "family" if re.search(r"\b(family|kids?|children|parents|grandparents|elderly|wheelchair)\b", low) else None
 
 
 def next_weekend(today: date) -> date:
@@ -291,6 +301,9 @@ def fill_in(brief: Brief, today: date) -> Brief:
         assume("origin", home, f"Starting from {home}")
     assume("hotel_level", 2, "Mid-range hotel")
     assume("pace", "relaxed", "Relaxed pace")
+    with_care = b.children or b.elderly or b.accessibility
+    assume("style", "family" if with_care else "balanced", "Family style: if something breaks, we protect your hotel and arrival time first"
+           if with_care else "Balanced style: if something breaks, visits, hotel and time all count")
     if b.likes is None:
         b.likes = []
         said["likes"] = "A mix of popular places"

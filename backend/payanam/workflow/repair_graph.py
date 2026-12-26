@@ -10,9 +10,9 @@ from langgraph.types import interrupt
 
 from ..agents import repair as fixes
 from ..core.changes import accept, apply_disruption
-from ..core.coordinator import MAX_ROUNDS, Candidate, choose, diagnose, feedback_from
+from ..core.coordinator import MAX_ROUNDS, Candidate, choose, diagnose, feedback_from, trade_off
 from ..core.graph import affected_items
-from ..core.models import AGENT_FOR, Disruption, Item, Offer, Problem, Trip, Weights
+from ..core.models import AGENT_FOR, STYLES, Disruption, Item, Offer, Problem, Trip, Weights
 from ..core.places import load_places
 from ..llm.provider import LLM, QuotaReached
 from ..tools import call_tool
@@ -41,6 +41,8 @@ class State(TypedDict, total=False):
     diagnosis: dict | None  # why nothing fits
     valid: list[dict]
     shown: int
+    question: dict | None  # a trade-off only the traveller can settle
+    asked: bool  # one such question is enough
     rechecks: int
     refused: list[list[str]]  # combinations the user said no to
     more_asked: bool  # after a no, every agent gets one more turn
@@ -88,7 +90,8 @@ class Repair:
         log = [note("graph", f"Hit: {', '.join(hit) or 'nothing'}. May be affected: {', '.join(affected) or 'nothing'}.")]
         base = {"damaged": damaged.model_dump(mode="json"), "hit": hit, "affected": hit + affected, "log": log,
                 "round": 1, "helped": False, "queue": [], "offers": {}, "catalogue": {}, "feedback": [],
-                "valid": [], "shown": 0, "rechecks": 0, "refused": [], "more_asked": False, "status": "working"}
+                "valid": [], "shown": 0, "rechecks": 0, "refused": [], "more_asked": False,
+                "question": None, "asked": False, "status": "working"}
         return base if hit else {**base, "status": "nothing_affected"}
 
     def supervise(self, state: State) -> dict:
@@ -160,7 +163,14 @@ class Repair:
         valid, rejected = self._choose(state)
         if valid:
             best = valid[0]
-            return {"valid": [c.model_dump(mode="json") for c in valid[:SHOWN]], "shown": 0, "status": "found",
+            shown, question = valid[:SHOWN], None
+            if not state.get("asked") and not state.get("refused"):
+                question = trade_off(Trip.model_validate(state["before"]), valid)
+            if question:  # keep the second choice on the list, so it can be picked
+                other = next(c for c in valid if c.offer_ids == question["choices"][1]["offer_ids"])
+                shown = shown if other in shown else [*shown[:-1], other]
+                question["choices"][0]["option"], question["choices"][1]["option"] = 0, shown.index(other)
+            return {"valid": [c.model_dump(mode="json") for c in shown], "shown": 0, "status": "found", "question": question,
                     "log": [note("coordinator", f"Best of {len(valid)} valid and {len(rejected)} rejected combinations: "
                                                 f"{' + '.join(best.offer_ids) or 'no change'}, loss {best.loss.total:g}.")]}
         if state.get("more_asked"):
@@ -202,25 +212,30 @@ class Repair:
         return {"rechecks": state["rechecks"]}
 
     def approve(self, state: State) -> dict:
-        reply = interrupt({"type": "approve_repair", "option": state["shown"]})
+        question = state.get("question")
+        reply = interrupt({"type": "approve_repair", "option": state["shown"], **({"question": question} if question else {})})
         action = reply.get("action")
         if action == "accept":
             return {"status": "accepted"}
+        if action == "choose":  # the traveller settled the trade-off
+            picked = next(c for c in question["choices"] if c["option"] == reply["option"])
+            return {"shown": picked["option"], "question": None, "asked": True, "status": "found",
+                    "log": [note("you", f"Prefer to {' and '.join(picked['gives_up']) or 'keep everything'}.")]}
         if action == "weights":  # change a preference and compare the same offers again
-            weights = Weights.model_validate(reply["weights"]).model_dump()
+            weights = (Weights.model_validate(reply["weights"]) if reply.get("weights") else STYLES[reply["id"]]).model_dump()
             again = {**state, "before": {**state["before"], "weights": weights},
                      "damaged": {**state["damaged"], "weights": weights}}
             valid, _ = self._choose(again)
-            return {"before": again["before"], "damaged": again["damaged"], "shown": 0, "status": "found",
+            return {"before": again["before"], "damaged": again["damaged"], "shown": 0, "question": None, "asked": True, "status": "found",
                     "valid": [c.model_dump(mode="json") for c in valid[:SHOWN]],
                     "log": [note("you", "Changed what matters most. Compared the offers again.")]}
         if action == "stop":
             return {"status": "stopped", "log": [note("you", "Stopped. The trip was not changed.")]}
         no = [*state["refused"], Candidate.model_validate(state["valid"][state["shown"]]).offer_ids]
         if state["shown"] + 1 < len(state["valid"]):
-            return {"shown": state["shown"] + 1, "refused": no, "status": "found", "log": [note("you", "Rejected. Showing the next best option.")]}
+            return {"shown": state["shown"] + 1, "question": None, "refused": no, "status": "found", "log": [note("you", "Rejected. Showing the next best option.")]}
         if not state["more_asked"]:
-            return {"refused": no, "more_asked": True, "helped": True, "status": "working", "feedback": [],
+            return {"refused": no, "question": None, "more_asked": True, "helped": True, "status": "working", "feedback": [],
                     "queue": ["transport", "hotel", "itinerary"],
                     "log": [note("you", "Rejected."), note("supervisor", "Asking every agent for new ideas.")]}
         return {"refused": no, "status": "ask_user", "feedback": [], "diagnosis": None, "log": [note("you", "Rejected the last option.")]}

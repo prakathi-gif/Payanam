@@ -7,7 +7,7 @@ from itertools import product
 from pydantic import BaseModel
 
 from ..core import world
-from ..core.models import FixedRules, Item, Trip, WayThere
+from ..core.models import STYLES, FixedRules, Item, Trip, WayThere
 from ..core.places import Place, load_places
 from ..core.scheduler import find_slot
 from ..core.verifier import Report, verify
@@ -108,6 +108,7 @@ def place_options(b: Brief) -> dict[str, Place]:
 
 def build(b: Brief, rides: list[dict], level: int, ranking: list[Place]) -> Trip:
     trip = Trip(request=b.text, people=b.people, likes=b.likes or [], per_day=PER_DAY[b.pace], items=[],
+                style=b.style or "balanced", weights=STYLES[b.style or "balanced"].model_copy(),
                 rules=FixedRules(budget=b.budget, must_visit=b.must_visit, forbidden_modes=b.forbidden_modes))
     for i, ride in enumerate(rides, 1):
         trip.items.append(ride_item(f"leg-{i}", ride, [f"leg-{i - 1}"] if i > 1 else []))

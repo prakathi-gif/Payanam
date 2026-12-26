@@ -93,6 +93,16 @@ class Weights(Strict):
     arrival: float = Field(default=4, ge=0)
 
 
+Style = Literal["balanced", "business", "budget", "family"]
+# What hurts each traveller most. Our own assumptions, easy to change.
+STYLES: dict[str, Weights] = {
+    "balanced": Weights(),
+    "business": Weights(activity=3, hotel=4, arrival=10),  # arriving late is worst
+    "budget": Weights(activity=6, hotel=1, arrival=3),  # a simpler hotel is fine, missing sights is not
+    "family": Weights(activity=4, hotel=6, arrival=6),  # a good bed and no late nights
+}
+
+
 class Disruption(Strict):
     kind: Literal["transport_cancelled", "transport_delayed", "place_closed", "bad_weather"]
     reason: str
@@ -145,6 +155,7 @@ class Trip(Strict):
     request: str
     rules: FixedRules
     weights: Weights = Weights()
+    style: Style = "balanced"
     items: list[Item]
     reserve: float = Field(default=0, ge=0)  # planned safety money
     people: int = Field(default=1, ge=1, le=20)

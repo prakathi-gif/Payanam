@@ -17,7 +17,7 @@ export default function RepairPage({ id }) {
   const { run, error, reload } = useRun(id)
   const [failed, setFailed] = useState(null)
   const [sending, setSending] = useState(false)
-  const [care, setCare] = useState('balanced')
+  const [care, setCare] = useState(null)
 
   if (error && !run) return <Problem onRetry={reload}>{error}</Problem>
   if (!run) return <Loading label="Loading the repair" />
@@ -28,6 +28,9 @@ export default function RepairPage({ id }) {
     await reload(); setSending(false)
   }
   const waiting = run.waiting_for
+  const weights = JSON.stringify(state.before?.weights, ['activity', 'hotel', 'arrival'])
+  const style = state.before?.style ?? 'balanced'
+  const cared = care ?? Object.keys(CARE).find((k) => JSON.stringify(CARE[k]) === weights) ?? 'mine'
   const option = waiting?.type === 'relax' ? null : state.valid?.[state.shown ?? 0]
   const done = !run.busy && DONE[state.status]
   const offers = Object.entries(state.offers ?? {}).flatMap(([agent, list]) => list.map((o) => ({ ...o, agent })))
@@ -51,8 +54,21 @@ export default function RepairPage({ id }) {
         {run.stopped_midway && <Problem>This repair stopped before it finished. Restart the server to continue it.</Problem>}
       </div>
 
+      {waiting?.type === 'approve_repair' && waiting.question && (
+        <Card title="Which would you rather do?">
+          <Text mb="sm">These two fixes are almost equally good, but each gives up something different.</Text>
+          <Group>
+            {waiting.question.choices.map((c) => (
+              <Button key={c.option} variant="default" h="auto" py={8} styles={{ label: { whiteSpace: 'normal' } }} disabled={sending} onClick={() => reply({ action: 'choose', option: c.option })}>
+                {sentence(c.gives_up)} ({rupees(c.cost)})
+              </Button>
+            ))}
+          </Group>
+        </Card>
+      )}
+
       {waiting?.type === 'approve_repair' && option && (
-        <Card title={state.shown ? `Next best fix (option ${state.shown + 1} of ${state.valid.length})` : 'Best fix'}>
+        <Card title={!state.shown ? 'Best fix' : state.refused?.length ? `Next best fix (option ${state.shown + 1} of ${state.valid.length})` : 'The fix you chose'}>
           <Stack>
             <Stack gap={4}>
               {option.offers.filter((o) => o.changes.length).map((o) => <Text key={o.offer_id} fw={600}>{o.description}</Text>)}
@@ -68,9 +84,9 @@ export default function RepairPage({ id }) {
             </Group>
             <div>
               <Text size="sm" fw={600} id="care" mb={4}>What matters most to you?</Text>
-              <SegmentedControl aria-labelledby="care" value={care} disabled={sending} orientation="horizontal" fullWidth
-                onChange={(v) => { setCare(v); reply({ action: 'weights', weights: CARE[v] }) }}
-                data={[{ value: 'balanced', label: 'Balanced' }, { value: 'visits', label: 'Visits' }, { value: 'hotel', label: 'Hotel' }, { value: 'time', label: 'Time' }]} />
+              <SegmentedControl aria-labelledby="care" value={cared} disabled={sending} orientation="horizontal" fullWidth
+                onChange={(v) => { setCare(v); reply(v === 'mine' ? { action: 'weights', id: style } : { action: 'weights', weights: CARE[v] }) }}
+                data={[style === 'balanced' ? { value: 'balanced', label: 'Balanced' } : { value: 'mine', label: `${style[0].toUpperCase()}${style.slice(1)}` }, { value: 'visits', label: 'Visits' }, { value: 'hotel', label: 'Hotel' }, { value: 'time', label: 'Time' }]} />
             </div>
           </Stack>
         </Card>
@@ -116,6 +132,8 @@ export default function RepairPage({ id }) {
     </Stack>
   )
 }
+
+const sentence = (parts) => { const s = parts.join(' and ') || 'keep everything'; return s[0].toUpperCase() + s.slice(1) }
 
 function Diagnosis({ d, feedback }) {
   return (

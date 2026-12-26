@@ -157,7 +157,7 @@ function DetailsForm({ brief, reply, sending, close }) {
   const cities = useLoad('/cities')
   const [b, setB] = useState({
     origin: brief.origin, destinations: brief.destinations, start_date: brief.start_date, days: brief.days, people: brief.people, budget: brief.budget,
-    likes: brief.likes ?? [], must_visit: brief.must_visit, forbidden_modes: brief.forbidden_modes, hotel_level: brief.hotel_level, pace: brief.pace,
+    likes: brief.likes ?? [], must_visit: brief.must_visit, forbidden_modes: brief.forbidden_modes, hotel_level: brief.hotel_level, pace: brief.pace, style: brief.style,
   })
   const set = (field) => (value) => setB({ ...b, [field]: value })
   const send = (e) => {
@@ -180,6 +180,8 @@ function DetailsForm({ brief, reply, sending, close }) {
           <Select label="Hotel" data={[{ value: '1', label: 'Budget' }, { value: '2', label: 'Mid-range' }, { value: '3', label: 'Comfort' }]}
             value={String(b.hotel_level)} onChange={(v) => set('hotel_level')(Number(v))} allowDeselect={false} />
           <Select label="Pace" data={[{ value: 'relaxed', label: 'Relaxed' }, { value: 'packed', label: 'Packed' }]} value={b.pace} onChange={set('pace')} allowDeselect={false} />
+          <Select label="Travel style" description="Decides what we protect first if something goes wrong." value={b.style} onChange={set('style')} allowDeselect={false}
+            data={[{ value: 'balanced', label: 'Balanced' }, { value: 'business', label: 'Business: arrive on time' }, { value: 'budget', label: 'Budget: keep the sights' }, { value: 'family', label: 'Family: good hotel, no late nights' }]} />
           <MultiSelect label="You like" data={TYPES} value={b.likes} onChange={set('likes')} />
           <MultiSelect label="Do not travel by" data={['train', 'bus', 'flight']} value={b.forbidden_modes} onChange={set('forbidden_modes')} />
         </SimpleGrid>

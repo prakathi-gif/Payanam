@@ -34,6 +34,8 @@
 - **Times are kept local to each city and compared in UTC,** so a flight that lands "before" it leaves is still handled correctly.
 - **The evaluation finished on the code it started with** (commit ad93d1b), so the worldwide changes could not affect the comparison.
 - **When nothing fits, the exact reason is shown.** The smallest budget gap comes from combinations where only the budget failed, so adding that amount is known to work.
+- **Travel styles set the loss weights.** Business protects arrival time, Budget protects the sights, Family protects the hotel and arrival. The numbers are our own assumptions.
+- **A trade-off question is asked only when it matters:** two valid fixes within 2 loss points that give up different things. It is asked once per repair.
 - **There is no confidence score.** Any single number would be invented, so the plan lists where each price came from instead.
 - **A live fare source can replace the estimates in one place:** the `search_transport` and `find_routes` tools in the travel-data server. The agents, Coordinator and Verifier would not change.
 - **fpdf2 and tzdata were added** for the PDF and for time zones on Windows.

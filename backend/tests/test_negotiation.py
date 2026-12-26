@@ -1,8 +1,8 @@
 import pytest
 
 from payanam.core.changes import OfferError, accept, apply_disruption, apply_offers
-from payanam.core.coordinator import choose, evaluate, negotiate
-from payanam.core.models import Change, Disruption, Offer
+from payanam.core.coordinator import choose, evaluate, negotiate, trade_off
+from payanam.core.models import STYLES, Change, Disruption, Offer
 from payanam.scenario import CANCELLED, CATALOGUE, PLACES, at, make_offers, make_trip
 
 
@@ -22,6 +22,22 @@ def test_flight_and_skipped_boat_wins():
     flight_only = next(c for c in rejected if c.offer_ids == ["T1"])
     assert flight_only.cost == 16500
     assert [(p.rule, p.shortfall) for p in flight_only.problems] == [("budget", 1500)]
+
+
+def test_a_real_trade_off_is_put_to_the_traveller():
+    asked = trade_off(make_trip(), run()[0])["choices"]
+    assert [c["offer_ids"] for c in asked] == [["T1", "I1"], ["T1", "H1"]]
+    assert asked[0]["gives_up"][0].startswith("skip ") and asked[1]["gives_up"] == ["move to a simpler hotel"]
+    assert trade_off(make_trip(), run()[0][:1]) is None  # one option is no question
+
+
+def test_travel_styles_choose_differently():
+    def winner(style):
+        trip = make_trip().model_copy(update={"weights": STYLES[style]})
+        damaged, _ = apply_disruption(trip, CANCELLED)
+        return choose(trip, damaged, make_offers(), CATALOGUE, PLACES)[0][0].offer_ids
+    assert winner("family") == ["T1", "I1"]  # keeps the hotel
+    assert winner("budget") == ["T1", "H1"]  # keeps the sights
 
 
 def test_flight_and_cheaper_hotel_wins_when_activities_matter_more():

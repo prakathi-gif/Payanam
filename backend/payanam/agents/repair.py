@@ -23,6 +23,8 @@ def transport_fixes(before: Trip, damaged: Trip) -> Found:
         return {}, {}
     old = before.item(event.item_id)
     earliest = max(old.start - KNOWN_BEFORE, local_time(event.known_at, old.from_city) if event.known_at else datetime.min)
+    if not old.depends_on:  # nobody can leave home before the day they planned to
+        earliest = max(earliest, datetime.combine(old.start.date(), time(0)))
     allowed = [m for m in ("train", "bus", "flight") if m not in damaged.rules.forbidden_modes]
     rides = []
     for days in (-1, 0, 1):

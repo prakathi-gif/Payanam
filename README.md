@@ -75,6 +75,8 @@ loss = 5 * share of visits lost + 3 * hotel level dropped + 4 * (hours late / 10
 
 6. If nothing fits, the agents hear the exact reason, such as "1,500 over budget". After 3 rounds, Payanam says why nothing fits, gives the exact budget gap if money alone would fix it, and asks you what to loosen.
 
+When two fixes are almost equally good but give up different things, Payanam asks which you prefer. Your travel style (balanced, business, budget or family) sets the weights in the loss.
+
 **Example.** The budget is 15,000 and the train is cancelled. A flight alone is 1,500 over budget. The flight without the boat tour loses 2, the flight with a simpler hotel loses 3, and a late bus loses 5. The first one wins. If visits matter twice as much, the simpler hotel wins instead.
 
 ## Results
@@ -109,6 +111,8 @@ loss = 5 * share of visits lost + 3 * hotel level dropped + 4 * (hours late / 10
 
 - Trips of up to 10 days and 5 cities. The five home cities (Chennai, Coimbatore, Kochi, Madurai and Rameswaram) have hand-collected data.
 - Flight links are from 2014, and no free source gives timetables or real fares. Departure times are examples.
+- One travel style applies to the whole group. Different wishes inside a group are not balanced.
+- Changing planes is always given 2 hours. Mobility needs are noted, but not checked.
 - Trains outside the home cities are not covered. Visas, food, local travel and insurance are not in the total.
 - A city we have not saved needs the internet the first time. 24 popular cities are included.
 - The evaluation covers trips between the home cities only, not worldwide trips.

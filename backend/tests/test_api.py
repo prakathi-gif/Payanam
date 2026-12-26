@@ -48,6 +48,8 @@ def test_full_flow_over_http(web, trip_id):
     assert [r["id"] for r in web.get("/api/waiting-repairs").json()] == [run]
     assert web.post(f"/api/repairs/{run}/reply", json={"action": "accept", "option": 3}).status_code == 409
     assert web.post(f"/api/repairs/{run}/reply", json={"action": "relax", "id": "budget"}).status_code == 409
+    assert web.post(f"/api/repairs/{run}/reply", json={"action": "choose", "option": 1}).status_code == 409
+    assert web.post(f"/api/repairs/{run}/reply", json={"action": "weights", "id": "pirate"}).status_code == 422
     assert web.post(f"/api/repairs/{run}/reply", json={"action": "weights", "weights": {"activity": 10, "hotel": 3, "arrival": 4}}).status_code == 200
     assert settle(web, run)["state"]["before"]["weights"]["activity"] == 10
     web.post(f"/api/repairs/{run}/reply", json={"action": "accept", "option": 0})

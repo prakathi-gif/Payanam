@@ -17,7 +17,7 @@ from .repair_graph import note
 from .store import Store
 
 EDITABLE = {"origin", "destinations", "start_date", "days", "people", "children", "elderly", "budget", "likes",
-            "must_visit", "avoid", "forbidden_modes", "hotel_level", "pace"}
+            "must_visit", "avoid", "forbidden_modes", "hotel_level", "pace", "style"}
 
 
 class PlanState(TypedDict, total=False):

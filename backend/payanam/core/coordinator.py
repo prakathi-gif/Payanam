@@ -114,6 +114,40 @@ def feedback_from(rejected: list[Candidate]) -> list[Problem]:
     return min(usable, key=lambda c: (len(c.problems), sum(p.shortfall for p in c.problems))).problems
 
 
+CLOSE = 2  # a loss difference this small is a matter of taste
+
+
+def _given_up(before: Trip, c: Candidate) -> list[str]:
+    """What this option costs the traveller, in words."""
+    lost = [i.name for i in before.items if i.type == "activity" and i.active and not c.trip.item(i.id).active]
+    parts = [f"skip {' and '.join(lost)}"] if lost else []
+    if not lost and c.loss.activity_value_lost > 0:
+        parts.append("swap a visit for one you care about less")
+    if c.loss.hotel_levels_dropped > 0:
+        parts.append("move to a simpler hotel")
+    if c.loss.arrival_delay_hours >= 1:
+        parts.append(f"arrive {c.loss.arrival_delay_hours:.0f} hours later")
+    return parts
+
+
+def trade_off(before: Trip, valid: list[Candidate]) -> dict | None:
+    """Two options that are nearly as good but give up different things.
+    Only then is it worth asking the traveller which one hurts less."""
+    if not valid:
+        return None
+    best = valid[0]
+
+    def differs(c: Candidate) -> bool:
+        gaps = [(c.loss.activity_value_lost - best.loss.activity_value_lost, 0.05),
+                (c.loss.hotel_levels_dropped - best.loss.hotel_levels_dropped, 1),
+                (c.loss.arrival_delay_hours - best.loss.arrival_delay_hours, 2)]
+        return any(g >= enough for g, enough in gaps) and any(-g >= enough for g, enough in gaps)
+    other = next((c for c in valid[1:] if c.loss.total - best.loss.total <= CLOSE and differs(c)), None)
+    if other is None:
+        return None
+    return {"choices": [{"offer_ids": c.offer_ids, "gives_up": _given_up(before, c), "cost": c.cost} for c in (best, other)]}
+
+
 GROUPS = {"budget": "Budget", "must_visit": "Must-visit places", "forbidden_mode": "Transport you ruled out", "opening_hours": "Opening hours",
           "hotel_level": "Hotel level", "hotel_night": "A hotel for every night"}
 
