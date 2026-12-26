@@ -64,7 +64,8 @@ async def test_travel_data():
     hotels = await call(travel_data.mcp, "search_hotels", city="Madurai", checkin="2027-01-09", nights=2, level=2)
     assert [(h["cost"], h["source"]) for h in hotels] == [(4400, "simulated")]
     temples = await call(travel_data.mcp, "list_places", city="Madurai", type="temple")
-    assert {t["id"] for t in temples} == {"mdu-meenakshi", "mdu-alagar-kovil"}
+    assert {t["id"] for t in temples[:2]} == {"mdu-meenakshi", "mdu-alagar-kovil"}  # checked by hand, so first
+    assert all(t["type"] == "temple" and t["city"] == "Madurai" for t in temples)
     # Rameswaram has no airport, so there must be no flights there.
     to_rmm = await call(travel_data.mcp, "search_transport", from_city="Chennai", to_city="Rameswaram",
                         day="2027-01-09", people=1)

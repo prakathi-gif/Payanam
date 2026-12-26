@@ -222,7 +222,7 @@ export function Timeline({ items, changed = [], hit = [], linked = [], free = []
   const show = ([day, stops]) => (
         <div key={day} id={compact ? undefined : `day-${day}`} className="one-day">
           <div className="day"><i>Day {number(day)}</i><h3>{dayName(day)}</h3></div>
-          {stops.length === 0 && <Text c="#3c5564">Free day. Nothing is planned.</Text>}
+          {stops.length === 0 && <Text c="#3c5564">Free day to rest, shop or explore on your own.</Text>}
           <ul className="stops">
             {stops.map((item) => {
               const removed = skip?.has(item.place_id)

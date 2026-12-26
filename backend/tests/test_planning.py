@@ -265,3 +265,34 @@ def test_our_guess_of_the_style_follows_the_travellers():
     b = fill_in(brief("Chennai to Madurai for 2 days, 2 people"), TODAY)
     assert b.style == "balanced"
     assert fill_in(patched(b, {"people": 3, "children": 1}, TODAY), TODAY).style == "family"
+
+
+@pytest.mark.parametrize("trip", ["Coimbatore to Madurai for 8 days", "Madurai to Chennai for 8 days", "Chennai to Kochi for 10 days",
+                                  "Chennai to Coimbatore for 7 days", "Chennai to Rameswaram for 5 days"])
+def test_a_week_in_a_home_city_has_no_empty_days(trip):
+    from payanam.core.overview import overview
+    made = propose(fill_in(brief(f"{trip}, 2 people"), TODAY), RULES).trip
+    assert verify(made, load_places()).ok and overview(made)["free_days"] == []
+    names = [i.place_id for i in made.items if i.type == "activity"]
+    assert len(names) == len(set(names))
+
+
+def test_a_short_trip_keeps_the_famous_sights():
+    trip = propose(fill_in(brief("Chennai to Madurai for 2 days, 2 people, temples"), TODAY), RULES).trip
+    assert {"Meenakshi Amman Temple", "Gandhi Memorial Museum"} <= {i.name for i in trip.items}
+
+
+def test_a_repair_keeps_the_famous_sight_when_the_day_is_full(tmp_path):
+    from datetime import datetime
+
+    from payanam.agents.disruption import make_disruption
+    from payanam.workflow.service import Service
+    svc = Service(tmp_path, lambda: RULES, clock=lambda: datetime(2026, 12, 25, 22))
+    run = svc.new_plan("Chennai to Madurai 2 days 2 people budget 15000 temples", TODAY)
+    svc.reply(run, {"just_plan": True})
+    svc.reply(run, {"action": "approve"})
+    fix = svc.new_repair(run, make_disruption(svc.store.trip(run), "transport_cancelled", "leg-1"))
+    svc.reply(fix, {"action": "accept"})
+    trip = svc.store.trip(run)
+    assert "Meenakshi Amman Temple" in {i.name for i in trip.items if i.active}
+    assert verify(trip, load_places()).ok

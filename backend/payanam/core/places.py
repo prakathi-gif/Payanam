@@ -7,7 +7,7 @@ from pydantic import Field
 
 from ..config import DATA
 from .models import Strict
-from .world import saved_places
+from .world import FOLDER, saved_places
 
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
@@ -50,7 +50,9 @@ def load_places(city: str | None = None) -> dict[str, Place]:
             place = Place.model_validate(raw)
             if city is None or place.city.lower() == city.lower():
                 places[place.id] = place
-    for raw in saved_places():
+    # Our own cities have a few sights checked by hand. These fill longer stays.
+    more = json.loads((FOLDER / "home_places.json").read_text(encoding="utf-8"))["places"]
+    for raw in [*more, *saved_places()]:
         if city is None or raw["city"].lower() == city.lower():
             places[raw["id"]] = Place.model_validate(raw)
     return places

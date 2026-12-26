@@ -1,0 +1,906 @@
+{
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q15694332",
+   "city": "Madurai",
+   "name": "Yanaimalai",
+   "type": "history",
+   "outdoor": true,
+   "lat": 9.97083,
+   "lon": 78.19194,
+   "source_url": "https://www.wikidata.org/wiki/Q15694332"
+  },
+  {
+   "id": "wd-Q6381119",
+   "city": "Madurai",
+   "name": "Kazimar Big Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.91275,
+   "lon": 78.1142,
+   "source_url": "https://www.wikidata.org/wiki/Q6381119"
+  },
+  {
+   "id": "wd-Q25551381",
+   "city": "Madurai",
+   "name": "Keeladi excavation site",
+   "type": "history",
+   "outdoor": true,
+   "lat": 9.86307,
+   "lon": 78.18209,
+   "source_url": "https://www.wikidata.org/wiki/Q25551381"
+  },
+  {
+   "id": "wd-Q7785423",
+   "city": "Madurai",
+   "name": "Subramaniya Swamy Temple, Thiruparankundram",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.8798,
+   "lon": 78.0711,
+   "source_url": "https://www.wikidata.org/wiki/Q7785423"
+  },
+  {
+   "id": "wd-Q12977948",
+   "city": "Madurai",
+   "name": "Samanar Hills",
+   "type": "history",
+   "outdoor": true,
+   "lat": 9.92278,
+   "lon": 78.0472,
+   "source_url": "https://www.wikidata.org/wiki/Q12977948"
+  },
+  {
+   "id": "wd-Q5586525",
+   "city": "Madurai",
+   "name": "Goripalayam Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.92976,
+   "lon": 78.12913,
+   "source_url": "https://www.wikidata.org/wiki/Q5586525"
+  },
+  {
+   "id": "wd-Q16933938",
+   "city": "Madurai",
+   "name": "Tamukkam Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 9.93101,
+   "lon": 78.13252,
+   "source_url": "https://www.wikidata.org/wiki/Q16933938"
+  },
+  {
+   "id": "wd-Q6430508",
+   "city": "Madurai",
+   "name": "Koodal Azhagar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.93,
+   "lon": 78.09972,
+   "source_url": "https://www.wikidata.org/wiki/Q6430508"
+  },
+  {
+   "id": "wd-Q11737306",
+   "city": "Madurai",
+   "name": "St. Mary's Cathedral, Madurai",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.9125,
+   "lon": 78.1258,
+   "source_url": "https://www.wikidata.org/wiki/Q11737306"
+  },
+  {
+   "id": "wd-Q6965437",
+   "city": "Madurai",
+   "name": "Narasingam Yoga Narasimha Perumal Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.96682,
+   "lon": 78.1889,
+   "source_url": "https://www.wikidata.org/wiki/Q6965437"
+  },
+  {
+   "id": "wd-Q24265178",
+   "city": "Madurai",
+   "name": "Sungam Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.91275,
+   "lon": 78.1142,
+   "source_url": "https://www.wikidata.org/wiki/Q24265178"
+  },
+  {
+   "id": "wd-Q7914540",
+   "city": "Madurai",
+   "name": "Vandiyur Mariamman Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.91035,
+   "lon": 78.14786,
+   "source_url": "https://www.wikidata.org/wiki/Q7914540"
+  },
+  {
+   "id": "wd-Q12984017",
+   "city": "Madurai",
+   "name": "Thiru Aappanoor",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.9305,
+   "lon": 78.1228,
+   "source_url": "https://www.wikidata.org/wiki/Q12984017"
+  },
+  {
+   "id": "wd-Q17052879",
+   "city": "Madurai",
+   "name": "Thiruparankundram Dargah",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.89,
+   "lon": 78.056,
+   "source_url": "https://www.wikidata.org/wiki/Q17052879"
+  },
+  {
+   "id": "wd-Q12984252",
+   "city": "Madurai",
+   "name": "Thirumohoor Kalamegaperumal Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.95103,
+   "lon": 78.2071,
+   "source_url": "https://www.wikidata.org/wiki/Q12984252"
+  },
+  {
+   "id": "wd-Q61064527",
+   "city": "Madurai",
+   "name": "Thirupparankundram Rock-cut Cave and Inscription",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.87417,
+   "lon": 78.07083,
+   "source_url": "https://www.wikidata.org/wiki/Q61064527"
+  },
+  {
+   "id": "wd-Q648548",
+   "city": "Chennai",
+   "name": "Guindy National Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 13.00259,
+   "lon": 80.23079,
+   "source_url": "https://www.wikidata.org/wiki/Q648548"
+  },
+  {
+   "id": "wd-Q733577",
+   "city": "Chennai",
+   "name": "San Thome Basilica",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.0336,
+   "lon": 80.27783,
+   "source_url": "https://www.wikidata.org/wiki/Q733577"
+  },
+  {
+   "id": "wd-Q4455449",
+   "city": "Chennai",
+   "name": "Edward Elliot's Beach",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 12.99953,
+   "lon": 80.27241,
+   "source_url": "https://www.wikidata.org/wiki/Q4455449"
+  },
+  {
+   "id": "wd-Q3522649",
+   "city": "Chennai",
+   "name": "Parthasarathy Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.05395,
+   "lon": 80.27675,
+   "source_url": "https://www.wikidata.org/wiki/Q3522649"
+  },
+  {
+   "id": "wd-Q4916535",
+   "city": "Chennai",
+   "name": "Birla Planetarium",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.012,
+   "lon": 80.2437,
+   "source_url": "https://www.wikidata.org/wiki/Q4916535"
+  },
+  {
+   "id": "wd-Q3535254",
+   "city": "Chennai",
+   "name": "Thousand Lights Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.055,
+   "lon": 80.255,
+   "source_url": "https://www.wikidata.org/wiki/Q3535254"
+  },
+  {
+   "id": "wd-Q3350092",
+   "city": "Chennai",
+   "name": "Vivekanandar Illam",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.0492,
+   "lon": 80.2803,
+   "source_url": "https://www.wikidata.org/wiki/Q3350092"
+  },
+  {
+   "id": "wd-Q6777963",
+   "city": "Chennai",
+   "name": "Marundeeswarar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 12.98556,
+   "lon": 80.26139,
+   "source_url": "https://www.wikidata.org/wiki/Q6777963"
+  },
+  {
+   "id": "wd-Q6715769",
+   "city": "Chennai",
+   "name": "MGR and Jayalalitha Memorial",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.06417,
+   "lon": 80.285,
+   "source_url": "https://www.wikidata.org/wiki/Q6715769"
+  },
+  {
+   "id": "wd-Q3595679",
+   "city": "Chennai",
+   "name": "St. Mary's Church, Chennai",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.0787,
+   "lon": 80.2866,
+   "source_url": "https://www.wikidata.org/wiki/Q3595679"
+  },
+  {
+   "id": "wd-Q4999328",
+   "city": "Chennai",
+   "name": "Burma Bazaar",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 13.08977,
+   "lon": 80.29004,
+   "source_url": "https://www.wikidata.org/wiki/Q4999328"
+  },
+  {
+   "id": "wd-Q5638358",
+   "city": "Chennai",
+   "name": "Hafiz Ahmad Khan Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.05313,
+   "lon": 80.27348,
+   "source_url": "https://www.wikidata.org/wiki/Q5638358"
+  },
+  {
+   "id": "wd-Q2844086",
+   "city": "Chennai",
+   "name": "Ampa Skywalk",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 13.07363,
+   "lon": 80.22142,
+   "source_url": "https://www.wikidata.org/wiki/Q2844086"
+  },
+  {
+   "id": "wd-Q23405815",
+   "city": "Chennai",
+   "name": "Triplicane Big Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.06,
+   "lon": 80.27,
+   "source_url": "https://www.wikidata.org/wiki/Q23405815"
+  },
+  {
+   "id": "wd-Q5094189",
+   "city": "Chennai",
+   "name": "Chetput Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 13.07412,
+   "lon": 80.24238,
+   "source_url": "https://www.wikidata.org/wiki/Q5094189"
+  },
+  {
+   "id": "wd-Q199785",
+   "city": "Chennai",
+   "name": "St. George's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.05214,
+   "lon": 80.2529,
+   "source_url": "https://www.wikidata.org/wiki/Q199785"
+  },
+  {
+   "id": "wd-Q7309131",
+   "city": "Chennai",
+   "name": "Chennai Rail Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.10028,
+   "lon": 80.2075,
+   "source_url": "https://www.wikidata.org/wiki/Q7309131"
+  },
+  {
+   "id": "wd-Q4504905",
+   "city": "Chennai",
+   "name": "Armenian Church, Chennai",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.0891,
+   "lon": 80.2873,
+   "source_url": "https://www.wikidata.org/wiki/Q4504905"
+  },
+  {
+   "id": "wd-Q4842845",
+   "city": "Chennai",
+   "name": "Bahram Jung Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.06273,
+   "lon": 80.26436,
+   "source_url": "https://www.wikidata.org/wiki/Q4842845"
+  },
+  {
+   "id": "wd-Q7168354",
+   "city": "Chennai",
+   "name": "Periamet Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.08468,
+   "lon": 80.27018,
+   "source_url": "https://www.wikidata.org/wiki/Q7168354"
+  },
+  {
+   "id": "wd-Q16902435",
+   "city": "Chennai",
+   "name": "Vadapalani Andavar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.0527,
+   "lon": 80.2136,
+   "source_url": "https://www.wikidata.org/wiki/Q16902435"
+  },
+  {
+   "id": "wd-Q6352668",
+   "city": "Chennai",
+   "name": "Kalikambal Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.09455,
+   "lon": 80.2891,
+   "source_url": "https://www.wikidata.org/wiki/Q6352668"
+  },
+  {
+   "id": "wd-Q7799553",
+   "city": "Chennai",
+   "name": "Thyagaraja Temple, Tiruvottiyur",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.15,
+   "lon": 80.3,
+   "source_url": "https://www.wikidata.org/wiki/Q7799553"
+  },
+  {
+   "id": "wd-Q16308303",
+   "city": "Chennai",
+   "name": "Tiruvalidhayam Tiruvallesvarar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.0974,
+   "lon": 80.1871,
+   "source_url": "https://www.wikidata.org/wiki/Q16308303"
+  },
+  {
+   "id": "wd-Q16308571",
+   "city": "Chennai",
+   "name": "Vedapureeswarar Temple, Thiruverkadu",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.07139,
+   "lon": 80.11472,
+   "source_url": "https://www.wikidata.org/wiki/Q16308571"
+  },
+  {
+   "id": "wd-Q4805940",
+   "city": "Chennai",
+   "name": "Ashtalakshmi Kovil",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 12.9925,
+   "lon": 80.2706,
+   "source_url": "https://www.wikidata.org/wiki/Q4805940"
+  },
+  {
+   "id": "wd-Q15181228",
+   "city": "Chennai",
+   "name": "Anna Nagar Ayyappan Koil, Chennai",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.085,
+   "lon": 80.21306,
+   "source_url": "https://www.wikidata.org/wiki/Q15181228"
+  },
+  {
+   "id": "wd-Q4765773",
+   "city": "Chennai",
+   "name": "Anjaneya Temple, Nanganallur",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 12.98628,
+   "lon": 80.19431,
+   "source_url": "https://www.wikidata.org/wiki/Q4765773"
+  },
+  {
+   "id": "wd-Q19899062",
+   "city": "Coimbatore",
+   "name": "Ukkadam Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 10.9817,
+   "lon": 76.9547,
+   "source_url": "https://www.wikidata.org/wiki/Q19899062"
+  },
+  {
+   "id": "wd-Q15075590",
+   "city": "Coimbatore",
+   "name": "Athar Jamad Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.99369,
+   "lon": 76.96033,
+   "source_url": "https://www.wikidata.org/wiki/Q15075590"
+  },
+  {
+   "id": "wd-Q10974239",
+   "city": "Coimbatore",
+   "name": "Singanallur Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 10.98905,
+   "lon": 77.02274,
+   "source_url": "https://www.wikidata.org/wiki/Q10974239"
+  },
+  {
+   "id": "wd-Q29021629",
+   "city": "Coimbatore",
+   "name": "Kottaimedu Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.9899,
+   "lon": 76.9647,
+   "source_url": "https://www.wikidata.org/wiki/Q29021629"
+  },
+  {
+   "id": "wd-Q7909252",
+   "city": "Coimbatore",
+   "name": "Valankulam Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 10.9917,
+   "lon": 76.9722,
+   "source_url": "https://www.wikidata.org/wiki/Q7909252"
+  },
+  {
+   "id": "wd-Q19806101",
+   "city": "Coimbatore",
+   "name": "Arulmigu Koniamman Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.99333,
+   "lon": 76.96361,
+   "source_url": "https://www.wikidata.org/wiki/Q19806101"
+  },
+  {
+   "id": "wd-Q21930126",
+   "city": "Coimbatore",
+   "name": "VOC park and zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 11.00572,
+   "lon": 76.97091,
+   "source_url": "https://www.wikidata.org/wiki/Q21930126"
+  },
+  {
+   "id": "wd-Q7171115",
+   "city": "Coimbatore",
+   "name": "Perur Pateeswarar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.97583,
+   "lon": 76.91472,
+   "source_url": "https://www.wikidata.org/wiki/Q7171115"
+  },
+  {
+   "id": "wd-Q19891391",
+   "city": "Coimbatore",
+   "name": "Eachanari Vinayagar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.9167,
+   "lon": 76.9833,
+   "source_url": "https://www.wikidata.org/wiki/Q19891391"
+  },
+  {
+   "id": "wd-Q18388999",
+   "city": "Coimbatore",
+   "name": "Loga Nayaga Shani Eswaran shrine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 11.02111,
+   "lon": 76.99694,
+   "source_url": "https://www.wikidata.org/wiki/Q18388999"
+  },
+  {
+   "id": "wd-Q19882128",
+   "city": "Coimbatore",
+   "name": "Ashtamsa Varadha Anjaneyar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 11.0211,
+   "lon": 76.9969,
+   "source_url": "https://www.wikidata.org/wiki/Q19882128"
+  },
+  {
+   "id": "wd-Q61064876",
+   "city": "Coimbatore",
+   "name": "Ayyappan Temple, Coimbatore",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 11.02081,
+   "lon": 76.97281,
+   "source_url": "https://www.wikidata.org/wiki/Q61064876"
+  },
+  {
+   "id": "wd-Q107862480",
+   "city": "Coimbatore",
+   "name": "Arulmigu Munthi Vinayagar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 11.00573,
+   "lon": 76.9784,
+   "source_url": "https://www.wikidata.org/wiki/Q107862480"
+  },
+  {
+   "id": "wd-Q15129656",
+   "city": "Coimbatore",
+   "name": "St. Michael’s Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.995,
+   "lon": 76.965,
+   "source_url": "https://www.wikidata.org/wiki/Q15129656"
+  },
+  {
+   "id": "wd-Q7781361",
+   "city": "Coimbatore",
+   "name": "Theneeswarar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.9758,
+   "lon": 76.9147,
+   "source_url": "https://www.wikidata.org/wiki/Q7781361"
+  },
+  {
+   "id": "wd-Q1854285",
+   "city": "Rameswaram",
+   "name": "Pamban Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 9.28247,
+   "lon": 79.19993,
+   "source_url": "https://www.wikidata.org/wiki/Q1854285"
+  },
+  {
+   "id": "wd-Q15239986",
+   "city": "Rameswaram",
+   "name": "Kothandaramaswamy Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.2333,
+   "lon": 79.348,
+   "source_url": "https://www.wikidata.org/wiki/Q15239986"
+  },
+  {
+   "id": "wd-Q133839285",
+   "city": "Rameswaram",
+   "name": "New Pamban Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 9.28257,
+   "lon": 79.20164,
+   "source_url": "https://www.wikidata.org/wiki/Q133839285"
+  },
+  {
+   "id": "wd-Q5620476",
+   "city": "Rameswaram",
+   "name": "Gurudwara Guru Nanak Dham",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.28831,
+   "lon": 79.31194,
+   "source_url": "https://www.wikidata.org/wiki/Q5620476"
+  },
+  {
+   "id": "wd-Q2641899",
+   "city": "Kochi",
+   "name": "Vembanad",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 9.85,
+   "lon": 76.35,
+   "source_url": "https://www.wikidata.org/wiki/Q2641899"
+  },
+  {
+   "id": "wd-Q3595372",
+   "city": "Kochi",
+   "name": "St. Francis Church",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.96593,
+   "lon": 76.24108,
+   "source_url": "https://www.wikidata.org/wiki/Q3595372"
+  },
+  {
+   "id": "wd-Q18355920",
+   "city": "Kochi",
+   "name": "Fort Emmanuel",
+   "type": "history",
+   "outdoor": true,
+   "lat": 9.96632,
+   "lon": 76.2391,
+   "source_url": "https://www.wikidata.org/wiki/Q18355920"
+  },
+  {
+   "id": "wd-Q3595669",
+   "city": "Kochi",
+   "name": "Vallarpadam Church",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.99,
+   "lon": 76.25,
+   "source_url": "https://www.wikidata.org/wiki/Q3595669"
+  },
+  {
+   "id": "wd-Q18355921",
+   "city": "Kochi",
+   "name": "Fort Kochi beach",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 9.9637,
+   "lon": 76.2375,
+   "source_url": "https://www.wikidata.org/wiki/Q18355921"
+  },
+  {
+   "id": "wd-Q3531081",
+   "city": "Kochi",
+   "name": "Chottanikkara Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.933,
+   "lon": 76.391,
+   "source_url": "https://www.wikidata.org/wiki/Q3531081"
+  },
+  {
+   "id": "wd-Q28153754",
+   "city": "Kochi",
+   "name": "Kerala Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 10.03814,
+   "lon": 76.31434,
+   "source_url": "https://www.wikidata.org/wiki/Q28153754"
+  },
+  {
+   "id": "wd-Q3595668",
+   "city": "Kochi",
+   "name": "St. Mary's Syro-Malabar Catholic Cathedral Basilica",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.983,
+   "lon": 76.275,
+   "source_url": "https://www.wikidata.org/wiki/Q3595668"
+  },
+  {
+   "id": "wd-Q4663194",
+   "city": "Kochi",
+   "name": "Abad Nucleus Mall",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 9.93944,
+   "lon": 76.33111,
+   "source_url": "https://www.wikidata.org/wiki/Q4663194"
+  },
+  {
+   "id": "wd-Q5090642",
+   "city": "Kochi",
+   "name": "Chempittapally Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.9489,
+   "lon": 76.2595,
+   "source_url": "https://www.wikidata.org/wiki/Q5090642"
+  },
+  {
+   "id": "wd-Q6644430",
+   "city": "Kochi",
+   "name": "LuLu International Shopping Mall",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 10.02556,
+   "lon": 76.30778,
+   "source_url": "https://www.wikidata.org/wiki/Q6644430"
+  },
+  {
+   "id": "wd-Q3525234",
+   "city": "Kochi",
+   "name": "Thrikkakara Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.0356,
+   "lon": 76.33,
+   "source_url": "https://www.wikidata.org/wiki/Q3525234"
+  },
+  {
+   "id": "wd-Q5071715",
+   "city": "Kochi",
+   "name": "Changampuzha Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 10.01639,
+   "lon": 76.30222,
+   "source_url": "https://www.wikidata.org/wiki/Q5071715"
+  },
+  {
+   "id": "wd-Q7585671",
+   "city": "Kochi",
+   "name": "Sree Poornathrayeesa Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.94503,
+   "lon": 76.3422,
+   "source_url": "https://www.wikidata.org/wiki/Q7585671"
+  },
+  {
+   "id": "wd-Q6025543",
+   "city": "Kochi",
+   "name": "Indo-Portuguese Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 9.9621,
+   "lon": 76.24,
+   "source_url": "https://www.wikidata.org/wiki/Q6025543"
+  },
+  {
+   "id": "wd-Q13112968",
+   "city": "Kochi",
+   "name": "Tirunettur Mahadeva Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.92834,
+   "lon": 76.31036,
+   "source_url": "https://www.wikidata.org/wiki/Q13112968"
+  },
+  {
+   "id": "wd-Q16134112",
+   "city": "Kochi",
+   "name": "Udayamperoor Perumthrikkovil Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.92036,
+   "lon": 76.3612,
+   "source_url": "https://www.wikidata.org/wiki/Q16134112"
+  },
+  {
+   "id": "wd-Q16137775",
+   "city": "Kochi",
+   "name": "Thrichattukulam Mahadeva Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.83269,
+   "lon": 76.33599,
+   "source_url": "https://www.wikidata.org/wiki/Q16137775"
+  },
+  {
+   "id": "wd-Q5335701",
+   "city": "Kochi",
+   "name": "Edappally Juma Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 10.02665,
+   "lon": 76.30597,
+   "source_url": "https://www.wikidata.org/wiki/Q5335701"
+  },
+  {
+   "id": "wd-Q5392594",
+   "city": "Kochi",
+   "name": "Ernakulam Shiva Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.96853,
+   "lon": 76.28244,
+   "source_url": "https://www.wikidata.org/wiki/Q5392594"
+  },
+  {
+   "id": "wd-Q7709802",
+   "city": "Kochi",
+   "name": "Thamaramkulangara Sree Dharma Sastha Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.95167,
+   "lon": 76.3386,
+   "source_url": "https://www.wikidata.org/wiki/Q7709802"
+  },
+  {
+   "id": "wd-Q16136176",
+   "city": "Kochi",
+   "name": "Chakkamkulangara Siva Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.94915,
+   "lon": 76.3455,
+   "source_url": "https://www.wikidata.org/wiki/Q16136176"
+  },
+  {
+   "id": "wd-Q11737339",
+   "city": "Kochi",
+   "name": "St. Francis of Assisi in Kochi",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.98361,
+   "lon": 76.2753,
+   "source_url": "https://www.wikidata.org/wiki/Q11737339"
+  },
+  {
+   "id": "wd-Q97259501",
+   "city": "Kochi",
+   "name": "Kadavumbhagam Mattancherry Synagogue",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.95312,
+   "lon": 76.26038,
+   "source_url": "https://www.wikidata.org/wiki/Q97259501"
+  },
+  {
+   "id": "wd-Q7594024",
+   "city": "Kochi",
+   "name": "St. Louis Church, Mundamveli",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.92341,
+   "lon": 76.25614,
+   "source_url": "https://www.wikidata.org/wiki/Q7594024"
+  },
+  {
+   "id": "wd-Q13110939",
+   "city": "Kochi",
+   "name": "Kannamaly Church, Ernakulam",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.87556,
+   "lon": 76.26444,
+   "source_url": "https://www.wikidata.org/wiki/Q13110939"
+  },
+  {
+   "id": "wd-Q101052191",
+   "city": "Kochi",
+   "name": "Kochi Jain temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 9.96194,
+   "lon": 76.25444,
+   "source_url": "https://www.wikidata.org/wiki/Q101052191"
+  }
+ ]
+}

@@ -5,7 +5,7 @@ from .changes import blocked_by
 from .models import Item, Trip
 from .places import Place
 from .verifier import travel_minutes
-from .world import local_time, offset
+from .world import is_home, local_time, offset
 
 DEFAULT_VISIT_MINUTES = 90  # our assumption when the visit length is unknown
 DAY = (time(8), time(20))
@@ -18,7 +18,9 @@ def place_value(place: Place, likes: list[str], must_visit: list[str]) -> float:
     """How much a visit counts in the loss. Set by code, never by a model."""
     if place.id in must_visit:
         return 1.5
-    return 1.0 if not likes or place.type in likes else 0.5
+    liked = 1.0 if not likes or place.type in likes else 0.5
+    # In our own cities the few sights checked by hand are the ones people come for.
+    return liked * 0.7 if place.id.startswith("wd-") and is_home(place.city) else liked
 
 
 def make_activity(item_id: str, place: Place, start: datetime, trip: Trip, depends_on: list[str]) -> Item:

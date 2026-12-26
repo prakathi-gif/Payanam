@@ -147,13 +147,23 @@ def itinerary_fixes(before: Trip, damaged: Trip, transport: list[Offer], catalog
         broken = _broken(trip)
         if not broken:
             continue
-        moved, dropped = [], []
+        moved, gave, dropped, names = [], [], [], {i.id: i.name for i in broken}
         work = trip.model_copy(deep=True)
         for item in broken:
             work.item(item.id).status = "dropped"
         for item in sorted(broken, key=lambda i: (i.place_id not in must, -i.value)):
             place = places.get(item.place_id)
             slot = find_slot(work, place, item.id) if place else None
+            # The days are full: a lesser visit makes room, so a famous sight is not lost.
+            lesser = sorted((i for i in work.items if place and not slot and i.type == "activity" and i.active
+                             and i.city == item.city and i.value < item.value and i.id not in names and i.place_id not in must), key=lambda i: i.value)
+            for other in lesser:
+                status, other.status = other.status, "dropped"
+                if slot := find_slot(work, place, item.id):
+                    gave.append(Change(item_id=other.id, action="drop"))
+                    names[other.id] = other.name
+                    break
+                other.status = status
             if slot:
                 slot.depends_on = item.depends_on
                 work.items[work.items.index(work.item(item.id))] = slot
@@ -161,15 +171,15 @@ def itinerary_fixes(before: Trip, damaged: Trip, transport: list[Offer], catalog
             else:
                 dropped.append(Change(item_id=item.id, action="drop"))
         tag = offer.offer_id if offer else "now"
-        name = {i.id: i.name for i in broken}
+        name = names
         said = [f"move {name[c.item_id]} to {c.new_start:%d %b %H:%M}" for c in moved] + \
-               [f"skip {name[c.item_id]}" for c in dropped]
-        _add(offers, f"fit:{tag}", moved + dropped, " and ".join(said))
+               [f"skip {name[c.item_id]}" for c in gave + dropped]
+        _add(offers, f"fit:{tag}", moved + gave + dropped, " and ".join(said))
 
         # Swap what cannot be moved for a place we are not visiting yet.
         if dropped:
-            swaps, text = list(moved), said[:len(moved)]
-            used = set(work.rules.skip) | {i.place_id for i in work.items if i.active} | {i.place_id for i in broken}
+            swaps, text = moved + gave, said[:len(moved + gave)]
+            used = set(work.rules.skip) | {i.place_id for i in work.items if i.active} | {i.place_id for i in broken} | {trip.item(c.item_id).place_id for c in gave}
             for change in dropped:
                 item = trip.item(change.item_id)
                 spare = sorted((p for p in places.values() if p.city == item.city and p.id not in used),
@@ -185,7 +195,7 @@ def itinerary_fixes(before: Trip, damaged: Trip, transport: list[Offer], catalog
                 work.items[work.items.index(work.item(item.id))] = slot
                 swaps.append(Change(item_id=item.id, action="replace", option_id=key))
                 text.append(f"visit {slot.name} instead of {item.name}")
-            if swaps != moved + dropped:
+            if swaps != moved + gave + dropped:
                 _add(offers, f"swap:{tag}", swaps, " and ".join(text))
         _add(offers, f"skip:{tag}", [Change(item_id=i.id, action="drop") for i in broken], f"skip {_names(broken)}")
 

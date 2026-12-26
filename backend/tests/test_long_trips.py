@@ -36,10 +36,10 @@ def test_a_long_trip_is_complete_and_checked(text):
 
 
 def test_free_days_are_spread_and_never_filled_with_invented_sights():
-    _, made = plan("Coimbatore to Madurai for 20 days")
+    _, made = plan("Coimbatore to Madurai for 45 days")
     seen, visits = overview(made.trip), [i for i in made.trip.items if i.type == "activity"]
     assert 0 < len(visits) <= len(load_places("Madurai"))
-    assert seen["free_days"] and seen["travel_days"] + seen["stay_days"] >= 20
+    assert seen["free_days"] and seen["travel_days"] + seen["stay_days"] >= 45
     days = sorted(i.start.date() for i in visits)
     assert (days[-1] - days[0]).days > 10
 

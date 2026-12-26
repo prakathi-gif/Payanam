@@ -132,10 +132,10 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
 
 
 def place_options(b: Brief) -> dict[str, Place]:
-    """Places we may use, must-visits and liked types first."""
+    """Places we may use: must-visits, then the best known sights of our own cities, then liked types."""
     found = [Place.model_validate(p) for c in b.destinations for p in call_tool("itinerary", "list_places", city=c)]
     found = [p for p in found if p.id not in b.skip and (p.id in b.must_visit or p.type not in b.avoid)]
-    found.sort(key=lambda p: (p.id not in b.must_visit, bool(b.likes) and p.type not in b.likes))
+    found.sort(key=lambda p: (p.id not in b.must_visit, world.is_home(p.city) and p.id.startswith("wd-"), bool(b.likes) and p.type not in b.likes))
     return {p.id: p for p in found}
 
 

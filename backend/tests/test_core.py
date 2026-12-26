@@ -146,10 +146,10 @@ def test_models_refuse_bad_input():
 def test_city_data_is_honest():
     everywhere = load_places()
     ours = {"Coimbatore", "Madurai", "Rameswaram", "Chennai", "Kochi"}
-    places = {k: p for k, p in everywhere.items() if p.city in ours}
+    places = {k: p for k, p in everywhere.items() if p.city in ours and not k.startswith("wd-")}
     assert {p.city for p in places.values()} == ours
     for p in everywhere.values():  # places from open data have no confirmed hours or fees
-        assert p.city in ours or (p.opening_hours is p.entry_fee is None and not p.verified and "wikidata.org" in p.source_url)
+        assert (p.city in ours and not p.id.startswith("wd-")) or (p.opening_hours is p.entry_fee is None and not p.verified and "wikidata.org" in p.source_url)
     for p in places.values():
         assert not p.verified, "only a person may set this, then update this test"
         for field in ("opening_hours", "closed_days", "entry_fee"):
