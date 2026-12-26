@@ -8,7 +8,7 @@
 
 A multi-agent travel planner that repairs a trip when something goes wrong.
 
-![Python 3.12+](https://img.shields.io/badge/Python-3.12+-0b6477?logo=python&logoColor=white) ![LangGraph agents](https://img.shields.io/badge/LangGraph-agents-0b6477) ![MCP 3 servers](https://img.shields.io/badge/MCP-3_servers-0b6477) ![React 19](https://img.shields.io/badge/React-19-0b6477?logo=react&logoColor=white) ![Tests 186 passed](https://img.shields.io/badge/Tests-186_passed-f5a524)
+![Python 3.12+](https://img.shields.io/badge/Python-3.12+-0b6477?logo=python&logoColor=white) ![LangGraph agents](https://img.shields.io/badge/LangGraph-agents-0b6477) ![MCP 3 servers](https://img.shields.io/badge/MCP-3_servers-0b6477) ![React 19](https://img.shields.io/badge/React-19-0b6477?logo=react&logoColor=white) ![Tests 191 passed](https://img.shields.io/badge/Tests-191_passed-f5a524)
 
 [Demo](docs/demo.mp4) | [What is unique](#what-makes-payanam-different) | [How it works](#how-it-works) | [Results](#results) | [Quick start](#quick-start)
 
@@ -16,7 +16,7 @@ A multi-agent travel planner that repairs a trip when something goes wrong.
 
 Most AI planners stop once the itinerary is made. Payanam (Tamil for "journey") plans a trip between cities anywhere in the world. When a flight is cancelled, a place closes or the weather turns, its agents negotiate, and the system finds the valid fix that costs the traveller least. You always decide, and nothing is ever booked. It builds on [TripTide](#the-research-behind-it), a research paper from ACL 2026.
 
-| 87% | 0 | 5 | 186 |
+| 87% | 0 | 5 | 191 |
 |:---:|:---:|:---:|:---:|
 | of test trips fully repaired, against 27% for one model call* | linked bookings missed, against 13* | points where the system stops and asks you | automatic tests |
 
@@ -89,6 +89,8 @@ cd frontend; npm install; npm run build; cd ..
 Open http://127.0.0.1:8000. No key is needed: by default, saved data and plain Python rules stand in for live services and the model. To use a real model, set `LLM_PROVIDER=groq` and `GROQ_API_KEY` in `.env`. Set `MODE=live` for live weather and flight status.
 
 Run the tests with `.venv\Scripts\python -m pytest backend`. They never use the network or any quota.
+
+**Put it online:** the repository includes a `Dockerfile` and a [Render](https://render.com) blueprint, `render.yaml`. With `PUBLIC=on`, each visitor gets a private cookie and can open only their own trips.
 
 ## How it works
 

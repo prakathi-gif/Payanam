@@ -33,8 +33,10 @@ class Service:
         self.lock = threading.Lock()
 
     # -- starting -----------------------------------------------------------
-    def new_plan(self, text: str, today: date | None = None, wait: bool = True) -> str:
+    def new_plan(self, text: str, today: date | None = None, wait: bool = True, owner: str | None = None) -> str:
         run_id = uuid.uuid4().hex[:12]
+        if owner:
+            self.store.set_owner(run_id, owner)
         self.store.add_run(run_id, "plan", run_id)  # the plan's id becomes the trip's id
         self._go(run_id, "plan", {"trip_id": run_id, "text": text, "today": (today or self.clock().date()).isoformat(),
                                   "status": "working"}, wait)

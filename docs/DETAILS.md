@@ -30,7 +30,7 @@
 - Many opening hours and fees are unknown, so the plan warns you about them.
 - Visits are assumed to take 90 minutes, and city travel 20 km/h.
 - There is no food, accessibility or child-specific data. Payanam says so when you ask for it.
-- There is no login. The server listens only on your own computer.
+- There is no login. By default, the server listens only on your own computer. On a public website, a cookie keeps visitors apart, so someone who clears their cookies loses access to their trips. On a free host, saved trips are also lost when the server restarts.
 - Worldwide requests have been tested with the plain rules only, not with the Groq model.
 - Langfuse tracing, the Telegram bot and live AeroDataBox checks have not been tried with real accounts.
 - The TripTide data was not public when this was built, so its adapter is untested on real records.

@@ -18,6 +18,11 @@ def setting(name: str, default: str = "") -> str:
     return default
 
 
+def public() -> bool:
+    """True on a website that strangers can open. Then everyone sees only their own trips."""
+    return setting("PUBLIC", "off").lower() == "on"
+
+
 def mode() -> str:
     value = setting("MODE", "replay").lower()
     if value not in ("live", "replay"):

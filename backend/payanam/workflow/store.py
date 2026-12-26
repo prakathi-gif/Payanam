@@ -25,6 +25,7 @@ class Store:
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS trips(id TEXT PRIMARY KEY, data TEXT NOT NULL, updated TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, kind TEXT NOT NULL, trip_id TEXT, created TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS owners(trip_id TEXT PRIMARY KEY, owner TEXT NOT NULL);
         """)
 
     def save_trip(self, trip_id: str, trip: Trip, replaces: int | None = None) -> None:
@@ -45,10 +46,20 @@ class Store:
             row = self.db.execute("SELECT data FROM trips WHERE id=?", (trip_id,)).fetchone()
         return Trip.model_validate_json(row[0]) if row else None
 
-    def trips(self) -> list[tuple[str, Trip, str]]:
+    def trips(self, owner: str | None = None) -> list[tuple[str, Trip, str]]:
+        """All trips, or only those of one visitor of the public website."""
+        mine, who = (" WHERE id IN (SELECT trip_id FROM owners WHERE owner=?)", (owner,)) if owner else ("", ())
         with self.lock:
-            rows = self.db.execute("SELECT id, data, updated FROM trips ORDER BY updated DESC").fetchall()
+            rows = self.db.execute(f"SELECT id, data, updated FROM trips{mine} ORDER BY updated DESC", who).fetchall()
         return [(i, Trip.model_validate_json(d), u) for i, d, u in rows]
+
+    def set_owner(self, trip_id: str, owner: str) -> None:
+        with self.lock, self.db:
+            self.db.execute("INSERT INTO owners VALUES(?,?)", (trip_id, owner))
+
+    def owns(self, owner: str, trip_id: str) -> bool:
+        with self.lock:
+            return self.db.execute("SELECT 1 FROM owners WHERE trip_id=? AND owner=?", (trip_id, owner)).fetchone() is not None
 
     def add_run(self, run_id: str, kind: str, trip_id: str | None) -> None:
         with self.lock, self.db:

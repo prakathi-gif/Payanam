@@ -1,7 +1,10 @@
 """The web API. Run it:  python -m payanam.api.main   then open http://127.0.0.1:8000
 
-It has no login, so it only listens on this computer.
+It has no login, so it only listens on this computer. With PUBLIC=on it accepts
+visitors, and a cookie lets each of them open only their own trips.
 """
+import re
+import secrets
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Annotated, Any, Literal
@@ -12,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from ..agents.disruption import make_disruption
-from ..config import ROOT, mode
+from ..config import ROOT, mode, public, setting
 from ..core.models import STYLES, Disruption, Trip, Weights
 from ..core import world
 from ..core.changes import accept
@@ -42,8 +45,35 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Payanam", lifespan=lifespan)
 
 
-def service(request: Request) -> Service:
-    return request.app.state.service
+MOST_AT_ONCE = 6  # runs working at the same time on the public website, so a small server stays up
+
+
+def visitor(request: Request, response: Response) -> str | None:
+    """Who is asking, on the public website. The cookie is random and says nothing about the person."""
+    if not public():
+        return None
+    who = request.cookies.get("visitor", "")
+    if not re.fullmatch(r"[\w-]{43}", who):
+        who = secrets.token_urlsafe(32)
+        response.set_cookie("visitor", who, max_age=365 * 24 * 3600, httponly=True, secure=True, samesite="lax")
+    return who
+
+
+Visitor = Annotated[str | None, Depends(visitor)]
+
+
+def service(request: Request, who: Visitor) -> Service:
+    """Every route that touches trips goes through here, so none can forget to check the owner."""
+    svc = request.app.state.service
+    if who:
+        trip_id = request.path_params.get("trip_id")
+        if run_id := request.path_params.get("run_id"):
+            trip_id = (svc.store.run(run_id) or {}).get("trip_id") or ""
+        if trip_id is not None and not svc.store.owns(who, trip_id):
+            raise HTTPException(404, "We could not find that trip.")
+        if request.method == "POST" and len(svc.busy) >= MOST_AT_ONCE:
+            raise HTTPException(503, "Many people are planning right now. Please try again in a minute.")
+    return svc
 
 
 Svc = Annotated[Service, Depends(service)]
@@ -139,8 +169,8 @@ def photo_credits():
 
 
 @app.post("/api/plans", status_code=201)
-def new_plan(body: NewPlan, svc: Svc):
-    return {"id": svc.new_plan(body.text, wait=False)}
+def new_plan(body: NewPlan, svc: Svc, who: Visitor):
+    return {"id": svc.new_plan(body.text, wait=False, owner=who)}
 
 
 @app.get("/api/runs/{run_id}")
@@ -149,8 +179,10 @@ def get_run(run_id: str, svc: Svc):
 
 
 @app.get("/api/waiting-repairs")
-def waiting_repairs(svc: Svc):
+def waiting_repairs(svc: Svc, who: Visitor):
     """Real repairs that need an answer, for the Telegram bot."""
+    if who:
+        return []  # the bot belongs to one person, so the public website has none
     runs = [r for r in svc.store.recent_runs() if r["kind"] == "repair"]
     return [{"id": r["id"]} for r in runs if (svc.view(r["id"])["waiting_for"] or {}).get("type") == "approve_repair"]
 
@@ -187,10 +219,10 @@ def _answer(svc: Service, run_id: str, answer: dict) -> dict:
 
 
 @app.get("/api/trips")
-def trips(svc: Svc):
+def trips(svc: Svc, who: Visitor):
     return [{"id": i, "request": t.request, "version": t.version, "total": t.total, "budget": t.rules.budget,
              "cities": list(dict.fromkeys(x.city for x in t.items if x.type == "activity")),
-             "start": min(x.start for x in t.items), "updated": u} for i, t, u in svc.store.trips()]
+             "start": min(x.start for x in t.items), "updated": u} for i, t, u in svc.store.trips(who)]
 
 
 @app.get("/api/trips/{trip_id}")
@@ -284,4 +316,4 @@ if _built.exists():
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="0.0.0.0" if public() else "127.0.0.1", port=int(setting("PORT") or 8000))
