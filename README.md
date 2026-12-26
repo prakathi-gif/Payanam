@@ -6,8 +6,6 @@ Payanam (Tamil for "journey") plans trips of 1 to 3 days in South India from a p
 
 > **Demo GIF:** not recorded yet. Follow [docs/DEMO.md](docs/DEMO.md) and put the file at `docs/demo.gif`.
 
-New here? The [project guide](project-guide/README.md) explains the agents in simple words.
-
 ![A cancelled train and the best fix](docs/screenshots/5-repair.png)
 
 [More screenshots](docs/screenshots/README.md)
@@ -110,6 +108,7 @@ loss = 5 * share of visits lost + 3 * hotel level dropped + 4 * (hours late / 10
 - Visits are assumed to take 90 minutes, and city travel 20 km/h.
 - There is no food, accessibility or child-specific data. Payanam says so when you ask for it.
 - There is no login. The server listens only on your own computer.
+- Langfuse tracing, the Telegram bot and live AeroDataBox checks have not been tried with real accounts.
 - The TripTide data was not public when this was built, so its adapter is untested on real records.
 
 ## Credits
