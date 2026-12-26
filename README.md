@@ -16,11 +16,11 @@ A multi-agent travel planner that repairs a trip when something goes wrong.
 
 Most AI planners stop once the itinerary is made. Payanam (Tamil for "journey") plans a trip between cities anywhere in the world. When a flight is cancelled, a place closes or the weather turns, its agents negotiate, and the system finds the valid fix that costs the traveller least. You always decide, and nothing is ever booked. It builds on [TripTide](#the-research-behind-it), a research paper from ACL 2026.
 
-| 87% | 0 | 5 | 229 |
+| 88% | 0 | 5 | 229 |
 |:---:|:---:|:---:|:---:|
-| of test trips fully repaired, against 27% for one model call* | linked bookings missed, against 13* | points where the system stops and asks you | automatic tests |
+| of test trips fully repaired, against 24% for one model call* | linked bookings missed, against 13* | points where the system stops and asks you | automatic tests |
 
-<sub>* Partial results: 13 of 15 trips under today's rules, 14 of 15 (93%) under the rules at the time. See [Results](#results).</sub>
+<sub>* Partial results: 15 of 17 trips under today's rules, 16 of 17 (94%) under the rules at the time. See [Results](#results).</sub>
 
 ![Payanam plans a trip to Paris, then repairs it after a cancelled flight](docs/demo.gif)
 
@@ -191,17 +191,17 @@ The best fix needs two agents: the flight fits only because the Itinerary agent 
 
 ## Results
 
-Partial results: 15 of 24 planned trips, each with 2 or 3 disruptions in a row, using `openai/gpt-oss-120b`. The free model limit did not allow the rest in time.
+Partial results: 17 of 24 planned trips, each with 2 or 3 disruptions in a row, using `openai/gpt-oss-120b`. The free model limit did not allow the rest in time.
 
 | Version | Trips fully repaired | Missed linked items | Budget violations | Plan kept | Loss per valid repair | Model calls per trip |
 |---|---|---|---|---|---|---|
-| A: one model call | 4 of 15 (27%) | 13 | 0 | 75% | 2.86 | 1.9 |
-| B: agents, no negotiation | 9 of 15 (60%) | 14 | 0 | 74% | 1.45 | 3.7 |
-| **C: full Payanam** | **14 of 15 (93%)** | **0** | 0 | 81% | 0.98 | 4.1 |
+| A: one model call | 4 of 17 (24%) | 13 | 0 | 74% | 3.01 | 1.8 |
+| B: agents, no negotiation | 11 of 17 (65%) | 14 | 0 | 73% | 1.48 | 3.6 |
+| **C: full Payanam** | **16 of 17 (94%)** | **0** | 0 | 79% | 1.14 | 4.2 |
 
 Lower loss is better. Keep in mind:
 
-- One of C's 14 passes would fail under a hotel rule we added later, which makes it 13 of 15 (87%).
+- One of C's 16 passes would fail under a hotel rule we added later, which makes it 15 of 17 (88%).
 - The sample is small, and we wrote the trips ourselves. They cover only our five home cities in South India.
 - C is built to minimise the same loss that we report.
 - With plain rules instead of a model, C passed all 24 trips under the older check, so the model shows no advantage on this set.

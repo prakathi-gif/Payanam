@@ -4,13 +4,13 @@ Made from the saved outputs by `python -m payanam.evaluation report`. Calls, tok
 
 ## india, model openai/gpt-oss-120b
 
-**Unfinished.** Only the 15 cases that every version has run are compared.
+**Unfinished.** Only the 17 cases that every version has run are compared.
 
 | Version | cases | pass rate | budget violations | missed linked items | plan kept | loss per valid repair | model calls | tokens | seconds | agent turns by rules |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A | 15 | 27% | 0 | 13 | 75% | 2.86 | 1.9 | 3168 | 2.1 | 0 |
-| B | 15 | 60% | 0 | 14 | 74% | 1.45 | 3.7 | 1759 | 2.3 | 0 |
-| C | 15 | 93% | 0 | 0 | 81% | 0.98 | 4.1 | 2015 | 2.5 | 0 |
+| A | 17 | 24% | 0 | 13 | 74% | 3.01 | 1.8 | 3033 | 2.0 | 0 |
+| B | 17 | 65% | 0 | 14 | 73% | 1.48 | 3.6 | 1719 | 2.3 | 0 |
+| C | 17 | 94% | 0 | 0 | 79% | 1.14 | 4.2 | 2013 | 2.6 | 0 |
 
 ## india (dry run without a model)
 
