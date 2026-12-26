@@ -1,7 +1,8 @@
-import { Accordion, Alert, Button, Checkbox, Group, List, Modal, NumberInput, Select, Stack, Tabs, Text, Textarea, Title } from '@mantine/core'
+import { Accordion, Alert, Button, Checkbox, Container, Group, List, Modal, NumberInput, Select, Stack, Tabs, Text, Textarea } from '@mantine/core'
 import { useState } from 'react'
-import { api, go, rupees, useLoad } from './api.js'
+import { api, dayName, go, rupees, useLoad } from './api.js'
 import { Budget, Card, Loading, Problem, Timeline, Tips, Trust, Ways } from './parts.jsx'
+import { citiesOf, Hero, usePhotos } from './photos.jsx'
 
 export default function TripPage({ id }) {
   const { data, error, reload } = useLoad(`/trips/${id}`)
@@ -9,10 +10,12 @@ export default function TripPage({ id }) {
   const [open, setOpen] = useState(false)
   const [check, setCheck] = useState({})
 
-  if (error) return <Problem onRetry={reload}>{error}</Problem>
-  if (!data) return <Loading label="Loading your trip" />
+  const cities = citiesOf(data?.trip.items ?? [])
+  const photos = usePhotos(cities)
+
+  if (!data) return <><Hero title="Your trip" /><Container size="lg" className="page low">{error ? <Problem onRetry={reload}>{error}</Problem> : <Loading label="Loading your trip" />}</Container></>
   const { trip } = data
-  const cities = [...new Set(trip.items.filter((i) => i.type === 'activity').map((i) => i.city))]
+  const first = trip.items.reduce((a, i) => (i.start < a ? i.start : a), trip.items[0].start)
 
   const checkNow = async () => {
     setCheck({ busy: true })
@@ -21,31 +24,39 @@ export default function TripPage({ id }) {
   const start = async (body) => { const r = await api(`/trips/${id}/repairs`, body); go(`/repair/${r.id}`) }
 
   return (
-    <Stack>
-      <Group justify="space-between" align="flex-end">
-        <div>
-          <Title order={1}>{cities.join(' and ') || 'Your trip'}</Title>
-          <Text c="gray.7">Version {trip.version}, {trip.people} {trip.people === 1 ? 'person' : 'people'}</Text>
-        </div>
-        <Group>
-          <Button component="a" href={`/api/trips/${id}/pdf`} download variant="default">Download PDF</Button>
-          <Button variant="default" onClick={checkNow} loading={check.busy}>Check now</Button>
-          <Button onClick={() => setOpen(true)}>Trigger disruption</Button>
-        </Group>
+    <>
+    <Hero title={cities.join(' and ') || 'Your trip'} photo={cities.map((c) => photos.covers[c]).find(Boolean)}>
+      <p>Leaving {dayName(first)}, {trip.people} {trip.people === 1 ? 'person' : 'people'}. Version {trip.version}</p>
+      <Group mt="lg">
+        <Button color="marigold.5" autoContrast onClick={() => setOpen(true)}>Trigger disruption</Button>
+        <Button className="plain" variant="outline" onClick={checkNow} loading={check.busy}>Check now</Button>
+        <Button className="plain" variant="outline" component="a" href={`/api/trips/${id}/pdf`} download>Download PDF</Button>
       </Group>
+    </Hero>
+    <Container size="lg" className="page">
+    <Stack>
       <div aria-live="polite">
         {check.error && <Problem onRetry={checkNow}>{check.error}</Problem>}
         {check.result && <CheckResult result={check.result} start={start} />}
       </div>
-      <Card><Budget total={data.total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
-      <Tabs defaultValue="plan" keepMounted={false}>
+      <Tabs className="tabs" variant="pills" radius="md" defaultValue="plan" keepMounted={false}>
         <Tabs.List mb="md"><Tabs.Tab value="plan">Plan</Tabs.Tab><Tabs.Tab value="risk">Weak points</Tabs.Tab><Tabs.Tab value="history">History</Tabs.Tab></Tabs.List>
-        <Tabs.Panel value="plan"><Stack><Card><Timeline items={trip.items} /></Card><Ways ways={trip.ways} /><Trust trust={data.trust} /><Tips tips={trip.tips} /></Stack></Tabs.Panel>
+        <Tabs.Panel value="plan">
+          <div className="split">
+            <Card><Timeline items={trip.items} photos={photos.places} /></Card>
+            <Stack>
+              <Card className="panel tint"><Budget total={data.total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
+              <Ways ways={trip.ways} /><Trust trust={data.trust} /><Tips tips={trip.tips} />
+            </Stack>
+          </div>
+        </Tabs.Panel>
         <Tabs.Panel value="risk"><Risk {...risk} /></Tabs.Panel>
         <Tabs.Panel value="history"><History trip={trip} /></Tabs.Panel>
       </Tabs>
       <Trigger opened={open} close={() => setOpen(false)} trip={trip} start={start} />
     </Stack>
+    </Container>
+    </>
   )
 }
 
@@ -54,7 +65,7 @@ function CheckResult({ result, start }) {
   const real = result.checked.some((c) => !['simulated', 'estimated', 'none'].includes(c.source))
   const title = result.found.length ? 'We found a problem' : real ? 'No problems found in what we could check' : 'Nothing in this trip can be checked yet'
   return (
-    <Alert color={result.found.length ? 'orange' : real ? 'teal' : 'gray'} title={title}>
+    <Alert bg="#fff" color={result.found.length ? 'orange' : real ? 'peacock' : 'gray'} title={title}>
       <List size="sm">
         {result.checked.map((c) => <List.Item key={c.what}>{c.what}: {c.result}{c.source === 'replay' && ' (saved earlier, not live)'}{c.warning && `. Live check failed: ${c.warning}`}</List.Item>)}
       </List>
@@ -130,21 +141,21 @@ function Risk({ data, error, reload }) {
     <Card title="Where this trip could break">
       <Text>In {percent(data.chance_of_trouble)} of {data.runs.toLocaleString('en-IN')} simulated trips, at least one thing went wrong.</Text>
       <List my="sm">{data.weak_points.map((w) => <List.Item key={w.item_id}>{w.name}: {percent(w.chance)}</List.Item>)}</List>
-      <Text size="sm" c="gray.7">Delay figures: {data.assumptions.toLowerCase()}. Use this to compare parts of the trip, not as a forecast.</Text>
+      <Text size="sm" c="#3c5564">Delay figures: {data.assumptions.toLowerCase()}. Use this to compare parts of the trip, not as a forecast.</Text>
     </Card>
   )
 }
 
 function History({ trip }) {
-  if (!trip.history.length) return <Card><Text c="gray.7">This is the first version. Each repair you accept is listed here.</Text></Card>
+  if (!trip.history.length) return <Card><Text c="#3c5564">This is the first version. Each repair you accept is listed here.</Text></Card>
   return (
     <Stack>
       <Text>You are on version {trip.version}.</Text>
-      <Accordion variant="contained">
+      <Accordion variant="separated" styles={{ item: { background: '#fff' } }}>
         {[...trip.history].reverse().map((h) => (
           <Accordion.Item key={h.version} value={String(h.version)}>
             <Accordion.Control>Version {h.version}, {rupees(h.items.reduce((s, i) => s + i.cost, 0))}. Replaced because: {h.reason}</Accordion.Control>
-            <Accordion.Panel><Timeline items={h.items} /></Accordion.Panel>
+            <Accordion.Panel><Timeline items={h.items} compact /></Accordion.Panel>
           </Accordion.Item>
         ))}
       </Accordion>

@@ -40,3 +40,5 @@
 - **A live fare source can replace the estimates in one place:** the `search_transport` and `find_routes` tools in the travel-data server. The agents, Coordinator and Verifier would not change.
 - **fpdf2 and tzdata were added** for the PDF and for time zones on Windows.
 - **Kochi has no opening hours,** because the official pages we could read do not state them.
+- **Photos are decoration only.** They come from Wikimedia Commons, keep their author and licence, are stored apart from the place data, and never affect a plan. Without internet the app still works, with coloured tiles instead.
+- **Two open fonts were added** (Catamaran and Mukta Malar), because both cover English and Tamil.

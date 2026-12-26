@@ -1,0 +1,74 @@
+{
+  "hero": {
+    "url": "/photos/hero.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Pamban_Bridge_and_Bay_of_Bengal.jpg",
+    "by": "IM3847",
+    "license": "CC BY-SA 4.0"
+  },
+  "places": [
+    {
+      "city": "Paris",
+      "request": "Chennai to Paris for 5 days, 2 people",
+      "url": "/photos/paris.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cour_Napol%C3%A9on_at_night_-_Louvre.jpg",
+      "by": "Benh LIEU SONG",
+      "license": "CC BY 2.5"
+    },
+    {
+      "city": "Kyoto",
+      "request": "Chennai to Kyoto for 6 days, 2 people",
+      "url": "/photos/kyoto.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+      "by": "Martin Falbisoner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "city": "Jaipur",
+      "request": "Coimbatore to Jaipur for 4 days, 2 people",
+      "url": "/photos/jaipur.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+      "by": "Chainwit.",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "city": "Bali",
+      "request": "Kochi to Bali for 5 days, 2 people",
+      "url": "/photos/bali.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Bali_-_Pura_Tanah_Lot,_20220827_1005_1141.jpg",
+      "by": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "city": "Rome",
+      "request": "Chennai to Rome for 6 days, 2 people",
+      "url": "/photos/rome.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+      "by": "FeaturedPics",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "city": "Bangkok",
+      "request": "Chennai to Bangkok for 4 days, 2 people",
+      "url": "/photos/bangkok.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:0005574-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%A3%E0%B8%A1%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A7%E0%B8%B1%E0%B8%87%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%A8%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1.jpg",
+      "by": "Preecha.MJ",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "city": "Madurai",
+      "request": "Coimbatore to Madurai for 3 days, budget 15,000",
+      "url": "/photos/madurai.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Meenakshi_Amman_West_Tower.jpg",
+      "by": "KennyOMG",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "city": "Istanbul",
+      "request": "Chennai to Istanbul for 5 days, 2 people",
+      "url": "/photos/istanbul.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg",
+      "by": "Arild Vågen",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

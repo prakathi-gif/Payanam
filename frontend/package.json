@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/catamaran": "^6.0.0",
+    "@fontsource/mukta-malar": "^6.0.0",
     "@mantine/core": "^9.9.2",
     "@mantine/hooks": "^9.9.2",
     "react": "^19.3.1",

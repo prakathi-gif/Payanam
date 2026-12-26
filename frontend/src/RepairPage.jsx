@@ -1,14 +1,15 @@
-import { Accordion, Alert, Badge, Button, Group, Loader, SegmentedControl, SimpleGrid, Stack, Text, Title } from '@mantine/core'
+import { Accordion, Alert, Badge, Button, Container, Group, SegmentedControl, SimpleGrid, Stack, Text } from '@mantine/core'
 import { useState } from 'react'
 import { api, rupees, signed, useRun } from './api.js'
 import { Card, changedIds, Loading, Log, Problem, Timeline } from './parts.jsx'
+import { citiesOf, Flying, Hero, usePhotos } from './photos.jsx'
 
 const DONE = {
-  saved: ['teal', 'Your trip is updated', 'The new plan is saved, and the old one is in the history.'],
-  previewed: ['teal', 'That was only a preview', 'Your real trip has not changed.'],
+  saved: ['peacock', 'Your trip is updated', 'The new plan is saved, and the old one is in the history.'],
+  previewed: ['peacock', 'That was only a preview', 'Your real trip has not changed.'],
   stopped: ['gray', 'Repair stopped', 'Your trip has not changed.'],
   stale: ['orange', 'Your trip changed in the meantime', 'Nothing was saved. Open the trip and start the repair again.'],
-  nothing_affected: ['teal', 'Nothing in your plan is affected', 'You do not need to change anything.'],
+  nothing_affected: ['peacock', 'Nothing in your plan is affected', 'You do not need to change anything.'],
 }
 const CARE = { balanced: { activity: 5, hotel: 3, arrival: 4 }, visits: { activity: 10, hotel: 3, arrival: 4 },
   hotel: { activity: 5, hotel: 10, arrival: 4 }, time: { activity: 5, hotel: 3, arrival: 10 } }
@@ -19,8 +20,10 @@ export default function RepairPage({ id }) {
   const [sending, setSending] = useState(false)
   const [care, setCare] = useState(null)
 
-  if (error && !run) return <Problem onRetry={reload}>{error}</Problem>
-  if (!run) return <Loading label="Loading the repair" />
+  const cities = citiesOf(run?.state.before?.items ?? [])
+  const photos = usePhotos(cities)
+
+  if (!run) return <><Hero title="Repairing your trip" /><Container size="lg" className="page low">{error ? <Problem onRetry={reload}>{error}</Problem> : <Loading label="Loading the repair" />}</Container></>
   const { state } = run
   const reply = async (body) => {
     setSending(true); setFailed(null)
@@ -37,16 +40,17 @@ export default function RepairPage({ id }) {
   const winners = option?.offers.map((o) => o.offer_id) ?? []
 
   return (
+    <>
+    <Hero title={`${run.kind === 'preview' ? 'What if: ' : ''}${state.event?.reason ?? 'Repairing your trip'}`} photo={cities.map((c) => photos.covers[c]).find(Boolean)}>
+      <Button mt="lg" className="plain" variant="outline" component="a" href={`#/trip/${run.trip_id}`}>Back to the trip</Button>
+    </Hero>
+    <Container size="lg" className="page">
     <Stack>
-      <div>
-        <Title order={1}>{run.kind === 'preview' ? 'What if: ' : ''}{state.event?.reason ?? 'Repairing your trip'}</Title>
-        <Text component="a" href={`#/trip/${run.trip_id}`} c="teal.8">Back to the trip</Text>
-      </div>
       {failed && <Problem>{failed}</Problem>}
       <div aria-live="polite">
-        {run.busy && <Group><Loader size="sm" /><Text>Agents are looking for fixes</Text></Group>}
+        {run.busy && <Flying>Agents are looking for fixes</Flying>}
         {done && (
-          <Alert color={done[0]} title={done[1]}>
+          <Alert bg="#fff" color={done[0]} title={done[1]}>
             <Text size="sm">{done[2]}</Text>
             <Button component="a" href={`#/trip/${run.trip_id}`} size="xs" mt="sm">Open the trip</Button>
           </Alert>
@@ -71,14 +75,14 @@ export default function RepairPage({ id }) {
         <Card title={!state.shown ? 'Best fix' : state.refused?.length ? `Next best fix (option ${state.shown + 1} of ${state.valid.length})` : 'The fix you chose'}>
           <Stack>
             <Stack gap={4}>
-              {option.offers.filter((o) => o.changes.length).map((o) => <Text key={o.offer_id} fw={600}>{o.description}</Text>)}
+              {option.offers.filter((o) => o.changes.length).map((o) => <Text key={o.offer_id} fw={600} size="lg">{o.description}</Text>)}
               {!option.offers.some((o) => o.changes.length) && <Text fw={600}>Keep the plan as it is. Everything still fits.</Text>}
             </Stack>
             <Text>{why(option, state.shown === 0)}</Text>
             <Text className="num">New total {rupees(option.cost)} ({signed(option.cost_delta)})</Text>
             {option.warnings.filter((w) => w.startsWith('Uses')).map((w) => <Text key={w} size="sm" c="orange.9">{w}</Text>)}
             <Group>
-              <Button onClick={() => reply({ action: 'accept', option: state.shown })} loading={sending}>{run.kind === 'preview' ? 'Finish the preview' : 'Accept this fix'}</Button>
+              <Button color="marigold.5" autoContrast onClick={() => reply({ action: 'accept', option: state.shown })} loading={sending}>{run.kind === 'preview' ? 'Finish the preview' : 'Accept this fix'}</Button>
               <Button variant="default" disabled={sending} onClick={() => reply({ action: 'reject', option: state.shown })}>Reject, show another</Button>
               <Button variant="subtle" color="dark" disabled={sending} onClick={() => reply({ action: 'stop' })}>Keep my old plan</Button>
             </Group>
@@ -109,9 +113,9 @@ export default function RepairPage({ id }) {
             {offers.map((o) => {
               const won = winners.includes(o.offer_id)
               return (
-                <li key={o.agent + o.offer_id} className={`stop ${won ? 'changed' : ''}`}>
-                  <Text size="sm" tt="capitalize">{o.agent}</Text>
-                  <Text size="sm">{o.description}{won && <Text span inherit fw={600}> (in this fix)</Text>}{['estimated', 'simulated'].includes(o.source) && <Badge ml={6} size="xs" variant="default" tt="capitalize">{o.source}</Badge>}</Text>
+                <li key={o.agent + o.offer_id} className={`offer ${won ? 'won' : ''}`}>
+                  <Text size="sm" fw={600} tt="capitalize">{o.agent}</Text>
+                  <Text size="sm" className="what">{o.description}{won && <Text span inherit fw={600}> (in this fix)</Text>}{['estimated', 'simulated'].includes(o.source) && <Badge ml={6} size="xs" variant="default" tt="capitalize">{o.source}</Badge>}</Text>
                   <Text size="sm" className="num cost" ta="right">{signed(o.cost_delta)}</Text>
                 </li>
               )
@@ -121,15 +125,17 @@ export default function RepairPage({ id }) {
       )}
 
       {state.before && (
-        <SimpleGrid cols={{ base: 1, sm: option ? 2 : 1 }}>
-          <Card title="Old plan"><Timeline items={state.before.items} hit={state.hit} linked={state.affected} /></Card>
-          {option && <Card title="New plan"><Timeline items={option.trip.items} changed={changedIds(state.before.items, option.trip.items)} /></Card>}
+        <SimpleGrid cols={{ base: 1, md: option ? 2 : 1 }}>
+          <Card title="Old plan"><Timeline compact photos={photos.places} items={state.before.items} hit={state.hit} linked={state.affected} /></Card>
+          {option && <Card title="New plan"><Timeline compact photos={photos.places} items={option.trip.items} changed={changedIds(state.before.items, option.trip.items)} /></Card>}
         </SimpleGrid>
       )}
-      <Accordion variant="contained">
+      <Accordion variant="separated" styles={{ item: { background: '#fff' } }}>
         <Accordion.Item value="log"><Accordion.Control>What each agent did</Accordion.Control><Accordion.Panel><Log entries={state.log ?? []} /></Accordion.Panel></Accordion.Item>
       </Accordion>
     </Stack>
+    </Container>
+    </>
   )
 }
 

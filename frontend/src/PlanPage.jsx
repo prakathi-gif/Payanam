@@ -1,7 +1,8 @@
-import { Accordion, Alert, Autocomplete, Button, Chip, Group, List, Loader, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text, TextInput, Title } from '@mantine/core'
+import { Accordion, Alert, Autocomplete, Button, Chip, Container, Group, List, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text, TextInput } from '@mantine/core'
 import { useEffect, useState } from 'react'
-import { api, go, useLoad, useRun } from './api.js'
+import { api, dayName, go, useLoad, useRun } from './api.js'
 import { Budget, Card, Loading, Log, Problem, Timeline, Tips, Trust, Ways } from './parts.jsx'
+import { Flying, Hero, usePhotos } from './photos.jsx'
 
 const TYPES = ['temple', 'museum', 'nature', 'history', 'shopping', 'food', 'landmark']
 
@@ -14,6 +15,8 @@ export default function PlanPage({ id }) {
   const [sending, setSending] = useState(false)
 
   const state = run?.state
+  const cities = state?.brief?.destinations ?? []
+  const photos = usePhotos(cities)
   useEffect(() => { if (state?.status === 'saved') go(`/trip/${run.trip_id}`) }, [state?.status, run?.trip_id])
 
   const reply = async (body) => {
@@ -22,15 +25,26 @@ export default function PlanPage({ id }) {
     setSending(false)
   }
 
-  if (error && !run) return <Problem onRetry={reload}>{error}</Problem>
-  if (!run) return <Loading label="Loading your plan" />
+  if (!run) return <><Hero title="Your plan" /><Container size="lg" className="page low">{error ? <Problem onRetry={reload}>{error}</Problem> : <Loading label="Loading your plan" />}</Container></>
   const waiting = run.waiting_for?.type
-  const props = { state, reply, sending }
+  const props = { state, reply, sending, photos }
+  const title = { questions: 'A few quick questions', impossible: 'This trip does not fit yet', approve_plan: `Your plan for ${cities.join(' and ')}` }[waiting]
+    ?? (cities.length ? cities.join(' and ') : 'Your trip')
   return (
+    <>
+    <Hero title={title} photo={cities.map((c) => photos.covers[c]).find(Boolean)}>
+      {waiting === 'questions' && <p>“{state.brief.text}”</p>}
+      {waiting === 'impossible' && <p>{state.problem}</p>}
+      {waiting === 'approve_plan' && <>
+        <p>{dayName(state.brief.start_date)}, {state.brief.days} {state.brief.days === 1 ? 'day' : 'days'}, {state.brief.people} {state.brief.people === 1 ? 'person' : 'people'}</p>
+        <Group mt="lg"><Button size="md" color="marigold.5" autoContrast onClick={() => reply({ action: 'approve' })} loading={sending}>Approve this plan</Button></Group>
+      </>}
+    </Hero>
+    <Container size="lg" className="page">
     <Stack>
       {(failed || state.error) && <Problem>{failed || state.error}</Problem>}
       {run.busy && (
-        <Group role="status"><Loader size="sm" /><Text>{state.brief ? 'Agents are planning your trip' : 'Reading your request'}</Text></Group>
+        <Flying>{state.brief ? 'Agents are planning your trip' : 'Reading your request'}</Flying>
       )}
       {state.status === 'failed' && <Button component="a" href="#/" variant="default" w="fit-content">Write a new request</Button>}
       {run.stopped_midway && <Problem>This plan stopped before it finished. Restart the server to continue it.</Problem>}
@@ -38,6 +52,8 @@ export default function PlanPage({ id }) {
       {waiting === 'impossible' && <Impossible choices={run.waiting_for.choices} {...props} />}
       {waiting === 'approve_plan' && <Review {...props} />}
     </Stack>
+    </Container>
+    </>
   )
 }
 
@@ -62,14 +78,10 @@ function Questions({ questions, state, reply, sending }) {
   const needsPlace = questions.some((q) => q.field === 'destinations') && !picked.destinations && !typed.trim()
   return (
     <Stack>
-      <div>
-        <Title order={1}>A few quick questions</Title>
-        <Text c="gray.7">“{state.brief.text}”</Text>
-      </div>
       {questions.map((q) => (
         <Card key={q.field}>
           <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
-            <legend><Text fw={600} mb="sm">{q.text}{q.many && ' Pick as many as you like.'}</Text></legend>
+            <legend><Text fw={600} size="lg" mb="sm">{q.text}{q.many && ' Pick as many as you like.'}</Text></legend>
             <Chip.Group multiple={!!q.many} value={picked[q.field] ?? (q.many ? [] : null)} onChange={(v) => {
               setPicked({ ...picked, [q.field]: v })
               if (q.field === 'dates') setOwn({ ...own, start_date: '' })
@@ -90,10 +102,10 @@ function Questions({ questions, state, reply, sending }) {
           </fieldset>
         </Card>
       ))}
-      <Text size="sm" c="gray.7">We assume anything you skip, and show you what we assumed.</Text>
+      <Text size="sm">We assume anything you skip, and show you what we assumed.</Text>
       <Group>
-        <Button onClick={answer} loading={sending} disabled={needsPlace}>Make my plan</Button>
-        <Button variant="default" onClick={() => reply({ just_plan: true })} disabled={sending || needsPlace}>Just plan it for me</Button>
+        <Button size="md" color="marigold.5" autoContrast onClick={answer} loading={sending} disabled={needsPlace}>Make my plan</Button>
+        <Button size="md" variant="default" onClick={() => reply({ just_plan: true })} disabled={sending || needsPlace}>Just plan it for me</Button>
       </Group>
     </Stack>
   )
@@ -102,34 +114,35 @@ function Questions({ questions, state, reply, sending }) {
 function Impossible({ choices, state, reply, sending }) {
   return (
     <Stack>
-      <Title order={1}>This trip does not fit yet</Title>
-      <Text>{state.problem}</Text>
       {choices.length > 0 ? (
         <Card title="Changes that work">
           <Group>{choices.map((c) => <Button key={c.label} variant="default" disabled={sending} onClick={() => reply({ patch: c.patch })}>{c.label}</Button>)}</Group>
         </Card>
-      ) : <Text>We tried fewer days, a cheaper hotel and a bigger budget, and none of them worked. Change the details below.</Text>}
-      <Details state={state} reply={reply} sending={sending} />
+      ) : <Card><Text>We tried fewer days, a cheaper hotel and a bigger budget, and none of them worked. Change the details below.</Text></Card>}
+      <Card title="Your details"><Details state={state} reply={reply} sending={sending} /></Card>
     </Stack>
   )
 }
 
-function Review({ state, reply, sending }) {
+function Review({ state, reply, sending, photos }) {
   const { trip, brief, warnings } = state
   const total = trip.items.reduce((s, i) => s + i.cost, 0)
   return (
     <Stack>
-      <Title order={1}>Your plan for {brief.destinations.join(' and ')}</Title>
-      <Card><Budget total={total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
       <Card title="What we assumed">
         <List size="sm" mb="md">{Object.entries(brief.assumptions).map(([k, v]) => <List.Item key={k}>{v}</List.Item>)}</List>
         <Details state={state} reply={reply} sending={sending} />
       </Card>
-      <Ways ways={trip.ways} />
-      <Card title="Day by day"><Timeline items={trip.items} /></Card>
-      <Trust trust={state.trust} />
-      <Tips tips={trip.tips} />
-      <Accordion variant="contained">
+      <div className="split">
+        <Card title="Day by day"><Timeline items={trip.items} photos={photos.places} /></Card>
+        <Stack>
+          <Card className="panel tint"><Budget total={total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
+          <Ways ways={trip.ways} />
+          <Trust trust={state.trust} />
+          <Tips tips={trip.tips} />
+        </Stack>
+      </div>
+      <Accordion variant="separated" styles={{ item: { background: '#fff' } }}>
         {warnings.length > 0 && (
           <Accordion.Item value="check">
             <Accordion.Control>{warnings.length} thing{warnings.length > 1 && 's'} to check before you go</Accordion.Control>
@@ -141,7 +154,6 @@ function Review({ state, reply, sending }) {
           <Accordion.Panel><Log entries={state.log} /></Accordion.Panel>
         </Accordion.Item>
       </Accordion>
-      <Group><Button size="md" onClick={() => reply({ action: 'approve' })} loading={sending}>Approve this plan</Button></Group>
     </Stack>
   )
 }

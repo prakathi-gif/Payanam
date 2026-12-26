@@ -7,7 +7,7 @@ from datetime import date
 from typing import Annotated, Any, Literal
 
 import uvicorn
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -15,6 +15,7 @@ from ..agents.disruption import make_disruption
 from ..config import ROOT, mode
 from ..core.models import STYLES, Disruption, Trip, Weights
 from ..core import world
+from ..core.photos import photos_of
 from ..core.places import load_places
 from ..core.trust import trust
 from ..llm.provider import LLM
@@ -97,6 +98,14 @@ def places():
 def cities():
     """Names for the search boxes. Any other city can still be typed."""
     return world.suggestions()
+
+
+@app.get("/api/photos")
+def photos(city: Annotated[list[str], Query(max_length=12)]):
+    """A cover for each city and a photo for each place, with the people to credit."""
+    found = {name: photos_of(name) for name in dict.fromkeys(city)}
+    return {"covers": {n: f["cover"] for n, f in found.items() if f["cover"]},
+            "places": {i: p for f in found.values() for i, p in f["places"].items()}}
 
 
 @app.post("/api/plans", status_code=201)

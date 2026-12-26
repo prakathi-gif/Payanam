@@ -6,6 +6,8 @@ Payanam (Tamil for "journey") plans trips of up to 10 days between cities anywhe
 
 > **Demo GIF:** not recorded yet. Follow [docs/DEMO.md](docs/DEMO.md) and put the file at `docs/demo.gif`.
 
+![The Payanam start page](docs/screenshots/1-ask.png)
+
 ![A cancelled flight to Paris and the best fix](docs/screenshots/9-world-repair.png)
 
 [More screenshots](docs/screenshots/README.md)
@@ -129,4 +131,6 @@ When two fixes are almost equally good but give up different things, Payanam ask
 - [Weather data by Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We select daily values and add our own "bad weather" flag.
 - [Flight data by AeroDataBox](https://aerodatabox.com/)
 - Cities: [GeoNames](https://www.geonames.org/), CC BY 4.0. Flight links: [OpenFlights](https://openflights.org/data), ODbL. Sights: [Wikidata](https://www.wikidata.org/), CC0. Roads: [OSRM](https://project-osrm.org/) with data from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Price levels: [World Bank](https://data.worldbank.org/), CC BY 4.0. We select and shorten this data.
+- Photos: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own free licence. The author, licence and link are shown in the app and stored in `data/world/photos.json` and `frontend/src/ideas.json`. We resize and crop them. The start page photo is the Pamban Bridge by IM3847, CC BY-SA 4.0, and the screenshots above include these photos.
+- Fonts: Catamaran and Mukta Malar, SIL Open Font License. Icons: Google Material Icons, Apache 2.0.
 - The sources for each place are listed in [docs/CITY_DATA_CHECKLIST.md](docs/CITY_DATA_CHECKLIST.md)

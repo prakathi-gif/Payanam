@@ -1,6 +1,6 @@
 # Screenshots
 
-Taken in replay mode, with simulated trains, hotels and prices, and without the AI model.
+Taken in replay mode, with simulated trains, hotels and prices, and without the AI model. Photos: Wikimedia Commons, credited in the app and in the main README.
 
 ## 1. Ask for a trip
 
