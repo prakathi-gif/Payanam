@@ -8,12 +8,29 @@ Most AI planners stop once the itinerary is made. Payanam (Tamil for "journey") 
 
 [Watch the video](docs/demo.mp4) (captions, no sound). It was recorded in replay mode, without the AI model.
 
+## What makes Payanam different
+
+| | A typical AI trip planner | Payanam |
+|---|---|---|
+| **When plans break** | Stops at the itinerary, or starts again | Repairs the saved trip and keeps as much of it as it can, again and again |
+| **Agents** | One model writes the whole answer | Transport, Hotel and Itinerary agents **negotiate** over one shared budget |
+| **Who decides** | The model picks | Python tries every combination of offers and picks the one that **costs you least** |
+| **Wrong answers** | Can invent prices or break the budget | Agents choose only from real tool results, and a **Verifier** checks every rule |
+| **Knock-on effects** | Easy to miss | A **dependency graph** finds every hotel and visit that a cancelled ride affects |
+| **When nothing fits** | Vague, or a plan that does not work | Says which rule broke, gives the exact budget gap when money would fix it, and asks what to loosen |
+| **Honesty** | Guesses look like facts | Estimates are labelled, and unknown opening hours and fees are listed for you to check |
+| **Control** | May act for you | You approve every plan and fix. Nothing is ever booked |
+
+We also tested the idea instead of only claiming it: the same trips were repaired by one model call, by agents without negotiation, and by full Payanam. See the [results](#results).
+
 ## Features
 
-- **Plan in plain words:** trips of 1 to 90 days, with up to 5 cities.
-- **Compare plans:** comfortable flights, a luxury stay, or the lowest price, with real airline and hotel names to look up.
-- **Repair, again and again:** each fix builds on the last one, and you see the old and new plan side by side.
-- **Checked by code:** plain Python checks every rule, so the model cannot break the budget or invent a price.
+- **Plan in plain words:** trips of 1 to 90 days, with up to 5 cities anywhere in the world.
+- **Compare three plans:** comfortable flights, a luxury stay, or the lowest price, with real airline and hotel names to look up.
+- **Repair a trip:** cancelled or late rides, closed places and bad weather, with the old and new plan side by side.
+- **Choose what matters:** visits, hotel or time. Reject a fix to see the next best one, or preview a "what if".
+- **Stop and continue:** progress is saved after every step, so a repair waiting for you survives a restart.
+- **Enjoy the trip:** a photo for each day, and something to eat, buy or know near each place.
 - **Take it with you:** download the day-by-day plan as a PDF.
 
 ![A cancelled flight and the best fix](docs/screenshots/repair.png)
