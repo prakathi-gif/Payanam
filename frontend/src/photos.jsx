@@ -51,51 +51,32 @@ export function Credit({ photo }) {
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// The start page: the photo changes every few seconds, a small plane crosses the sky, and the next places wait as cards.
-function Slides({ photos, onPick }) {
+// The start page: the photo changes every few seconds, and a small plane crosses the sky.
+function Slides({ photos }) {
   const [at, setAt] = useState(0)
-  const [busy, setBusy] = useState(false) // nothing moves away while you point at a card
   const n = photos.length
   useEffect(() => {
-    if (busy || still()) return undefined
+    if (still()) return undefined
     const timer = setInterval(() => { if (!document.hidden) setAt((i) => (i + 1) % n) }, 6000)
     return () => clearInterval(timer)
-  }, [busy, n, at])
-  const now = photos[at]
+  }, [n])
   return (
-    <>
-      <div className="slides">
-        {/* Only the photos near this one are loaded, so the page opens fast. */}
-        {photos.map((p, i) => [n - 1, 0, 1].includes((i - at + n) % n) && <img key={p.url} className={`hero-photo ${i === at ? 'on' : ''}`} src={p.url} alt="" />)}
-        <svg className="sky" viewBox="0 0 600 240" aria-hidden="true">
-          <path className="trail" d="M10 220 C 150 40, 380 10, 590 70" />
-          <g className="sky-plane"><path transform="rotate(90) translate(-18 -18) scale(1.5)" d={ICONS.flight} /></g>
-        </svg>
-      </div>
-      <div className="next" onMouseEnter={() => setBusy(true)} onMouseLeave={() => setBusy(false)} onFocus={() => setBusy(true)} onBlur={() => setBusy(false)}>
-        <div key={now.city} className="now"><strong>{now.city}</strong><span>{now.request}</span></div>
-        <div className="cards">
-          {photos.map((p, i) => {
-            const place = (i - at + n) % n
-            const seen = place >= 1 && place <= 3
-            return (
-              <button key={p.city} type="button" className="card" tabIndex={seen ? 0 : -1} aria-hidden={!seen} aria-label={`Plan ${p.request}`}
-                style={{ '--place': place === 0 || place === n - 1 ? 1 : Math.min(place, 4), opacity: seen ? 1 : 0, pointerEvents: seen ? 'auto' : 'none' }}
-                onClick={() => { setAt(i); onPick(p.request) }}>
-                <img src={p.small ?? p.url} alt="" loading="lazy" /><b>{p.city}</b>
-              </button>
-            )
-          })}
-        </div>
-      </div>
-    </>
+    <div className="slides">
+      {/* Only the photos near this one are loaded, so the page opens fast. */}
+      {photos.map((p, i) => [n - 1, 0, 1].includes((i - at + n) % n) && <img key={p.url} className={`hero-photo ${i === at ? 'on' : ''}`} src={p.url} alt="" />)}
+      <svg className="sky" viewBox="0 0 600 240" aria-hidden="true">
+        <path className="trail" d="M10 220 C 150 40, 380 10, 590 70" />
+        <g className="sky-plane"><path transform="rotate(90) translate(-18 -18) scale(1.5)" d={ICONS.flight} /></g>
+      </svg>
+      <span key={photos[at].city} className="now">{photos[at].city}</span>
+    </div>
   )
 }
 
-export function Hero({ photo, slides, onPick, title, children, tall, back }) {
+export function Hero({ photo, slides, title, children, tall, back }) {
   return (
     <div className={`hero ${tall ? 'tall' : ''}`}>
-      {slides ? <Slides photos={slides} onPick={onPick} /> : photo && <Photo photo={photo} width={1280} className="hero-photo settle" />}
+      {slides ? <Slides photos={slides} /> : photo && <Photo photo={photo} width={1280} className="hero-photo settle" />}
       <Container size="lg" className="hero-text">
         {back && (
           <a className="back" href={back.href ?? '#/'} onClick={back.onClick}>

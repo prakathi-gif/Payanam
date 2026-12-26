@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { api, dayName, go, rupees, useLoad } from './api.js'
 import { LookUp, PlanCards } from './Plans.jsx'
 import KeepNote from './KeepNote.jsx'
-import { Budget, Card, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
+import { Budget, Card, Days, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
 import { citiesOf, Hero, usePhotos } from './photos.jsx'
 
 export default function TripPage({ id }) {
@@ -67,9 +67,10 @@ export default function TripPage({ id }) {
           <Glance overview={data.overview} />
           <Card><Timeline items={shown.items} free={data.overview?.free_days} photos={photos.places} /></Card>
         </Stack>
-        <Stack>
+        <Stack className="side">
           <Card className="panel tint"><Budget total={plan?.total ?? data.total} budget={trip.rules.budget} reserve={shown.reserve} /></Card>
           <Ways ways={trip.ways} /><Trust trust={plan?.trust ?? data.trust} />
+          <Days items={shown.items} free={data.overview?.free_days} photos={photos.places} />
         </Stack>
       </div>
       <Trigger opened={open} close={() => setOpen(false)} trip={trip} start={start} />

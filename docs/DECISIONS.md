@@ -32,7 +32,7 @@
 - **Worldwide trips use open data with labelled estimates.** We found no free source of real timetables, fares or room prices. Routes come from OpenFlights (2014), fares from distance, and hotel ranges from World Bank price levels.
 - **A direct flight always comes first.** Routes with changes are planned only without one, but they stay available as repairs when a flight is cancelled.
 - **Times are kept local to each city and compared in UTC,** so a flight that lands "before" it leaves is still handled correctly.
-- **The evaluation finished on the code it started with** (commit ad93d1b), so the worldwide changes could not affect the comparison.
+- **The evaluation runs on the code it started with** (commit ad93d1b), so the worldwide changes could not affect the comparison.
 - **When nothing fits, the exact reason is shown.** The smallest budget gap comes from combinations where only the budget failed, so adding that amount is known to work.
 - **Travel styles set the loss weights.** Business protects arrival time, Budget protects the sights, Family protects the hotel and arrival. The numbers are our own assumptions.
 - **A trade-off question is asked only when it matters:** two valid fixes within 2 loss points that give up different things. It is asked once per repair.
@@ -50,7 +50,7 @@
 - **Choosing a plan above the budget raises the budget,** by the amount shown on its card, with 10% to spare for repairs.
 - **Names are real, prices are typical.** Hotel names come from OpenStreetMap and airlines from OpenFlights (2014). Airlines we know have closed were removed by hand. No free source gives the price of one hotel or flight, so we show a range and never a price per name.
 - **Weak points and History left the interface.** The choice of plans took their place. The versions are still saved, because repairs need them.
-- **A hotel can only be cancelled when no night is left there.** The Verifier used to allow a cheaper repair without a bed. The evaluation runs on the older code, which still has this gap.
+- **A hotel can only be cancelled when no night is left there.** The Verifier used to allow a cheaper repair without a bed. The evaluation runs on the older code, which still has this gap: it affects one of the 15 trips reported in the README.
 - **A fix that only adds pointless changes to a better one is hidden,** so "Reject, show another" gives a really different idea.
-- **Movement is gentle.** The start page photos change every six seconds and wait while you point at a card, tickets move only when you scroll, and everything stays still if the computer is set to reduce motion. There is no pause button, by choice. It is plain CSS, with no animation library.
-- **Each visit shows a fact, and something to eat and buy.** The fact is a sentence picked by code from Wikipedia, so no model can invent it. Food and shopping ideas are for the whole city, come from our own list, and are never repeated in one trip. Cities outside the list show only the fact.
+- **Movement is gentle.** The start page photos change every six seconds, tickets move only when you scroll, and everything stays still if the computer is set to reduce motion. There is no pause button, by choice. It is plain CSS, with no animation library.
+- **Each visit shows one short line.** It is a short Wikipedia sentence when the place is special, such as the oldest or largest of its kind, or else one thing to eat or buy in the city. The sentence is picked by code, so no model can invent it. Food and shopping ideas come from our own list and are never repeated in one trip. When a long stay uses up the list, the place shows its Wikipedia sentence, cut to two lines, or else a simple tip. Longer facts were tried first and made the page heavy.

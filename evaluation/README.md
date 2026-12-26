@@ -26,7 +26,7 @@ It stops when the daily Groq limit is reached and continues from the same place.
 
 Do not change the agents, prompts or cases halfway through a set. If you must, delete that set's results file and start again.
 
-The `india` results were made with commit ad93d1b, before worldwide trips were added.
+The `india` results were made with commit ad93d1b, before worldwide trips were added. That version could cancel a hotel that was still needed. This affects one repair of C (`india-4c`), which the table counts as a pass.
 
 ## How to read the results
 

@@ -1,26 +1,26 @@
 # Payanam
 
-Most AI planners make trips. Payanam repairs them when things go wrong.
+**A multi-agent travel planner that repairs a trip when something goes wrong.**
 
-Payanam (Tamil for "journey") plans trips of 1 to 90 days between cities anywhere in the world, from a plain request. It shows direct flights, or the best routes with changes when there is none, typical hotel prices with real airline and hotel names to look up, and a day-by-day plan you can download as a PDF. You choose between two main plans, business class with a normal hotel, or normal tickets with a luxury hotel and good food, or the lowest price. It is for planning only and never books anything. If a flight is cancelled, a place closes or the weather turns, its agents make offers over one shared budget, and the system picks the valid fix that costs the traveller least. You always decide.
+Most AI planners stop once the itinerary is made. Payanam (Tamil for "journey") plans a trip between cities anywhere in the world. When a flight is cancelled, a place closes or the weather turns, its agents find the valid fix that costs the traveller least. You always decide, and nothing is ever booked.
 
 ![Payanam plans a trip to Paris, then repairs it after a cancelled flight](docs/demo.gif)
 
-[Watch the demo as a video](docs/demo.mp4). It was recorded in replay mode, without the AI model, and has captions but no sound.
+[Watch the video](docs/demo.mp4) (captions, no sound). It was recorded in replay mode, without the AI model.
 
-![The Payanam start page](docs/screenshots/1-ask.png)
+## Features
 
-![A cancelled flight to Paris and the best fix](docs/screenshots/9-world-repair.png)
+- **Plan in plain words:** trips of 1 to 90 days, with up to 5 cities.
+- **Compare plans:** comfortable flights, a luxury stay, or the lowest price, with real airline and hotel names to look up.
+- **Repair, again and again:** each fix builds on the last one, and you see the old and new plan side by side.
+- **Checked by code:** plain Python checks every rule, so the model cannot break the budget or invent a price.
+- **Take it with you:** download the day-by-day plan as a PDF.
 
-[More screenshots](docs/screenshots/README.md)
+![A cancelled flight and the best fix](docs/screenshots/repair.png)
 
-## The problem
+## Quick start
 
-Most AI planners stop once the itinerary is made. One cancelled train can break the hotel check-in, the visits and the budget, and the traveller has to fix it all by hand.
-
-## Run it
-
-You need Python 3.12 or newer and Node 20 or newer. These commands are for PowerShell; on macOS or Linux use `.venv/bin/python`.
+You need Python 3.12+ and Node 20+. These commands are for PowerShell; on macOS or Linux use `.venv/bin/python`.
 
 ```powershell
 python -m venv .venv
@@ -30,20 +30,11 @@ cd frontend; npm install; npm run build; cd ..
 .venv\Scripts\python -m payanam.api.main
 ```
 
-Open http://127.0.0.1:8000. No key is needed: replay mode uses saved and simulated data, and plain Python rules stand in for the model. Run `curl http://127.0.0.1:8000/api/status` to see which mode is on.
+Open http://127.0.0.1:8000. No key is needed: by default, saved data and plain Python rules stand in for live services and the model. To use a real model, set `LLM_PROVIDER=groq` and `GROQ_API_KEY` in `.env`. Set `MODE=live` for live weather and flight status.
 
-To use a real model, set `LLM_PROVIDER=groq` and `GROQ_API_KEY` in `.env`. For live weather and flight status as well, set `MODE=live`.
+Run the tests with `.venv\Scripts\python -m pytest backend`. They never use the network or any quota.
 
-| Command (after `.venv\Scripts\python -m`) | What it does |
-|---|---|
-| `pytest backend` | Runs all tests. They never use the network or any quota |
-| `payanam.scenario` | Prints the cancelled-train example, with every combination |
-| `payanam.evaluation run india` | Shows the cost of the evaluation, or continues it |
-| `payanam.telegram_bot` | Sends repairs to your phone |
-
-The API is described at http://127.0.0.1:8000/docs while the server runs.
-
-## Architecture
+## How it works
 
 ```mermaid
 flowchart TD
@@ -63,82 +54,41 @@ flowchart TD
   R -.after every step.-> K
 ```
 
-Only the agents use a language model. The Supervisor, Coordinator and Verifier are plain Python.
+1. A dependency graph finds everything the disruption affects.
+2. Each agent offers 1 to 3 fixes, chosen from real tool results.
+3. The Coordinator tries every combination, and the Verifier rejects those that break a rule.
+4. The fix with the lowest loss wins. Loss counts lost visits, a simpler hotel and late arrival, weighted by your travel style.
+5. If nothing fits, the agents hear why and try again, up to 3 rounds. Then Payanam asks you what to loosen.
 
-## How negotiation works
-
-1. The dependency graph finds everything that depends on the broken item.
-2. The Supervisor calls the agent that owns it, then any agent that could rescue a better offer.
-3. Python prepares the possible fixes from real tool results. Each agent picks 1 to 3 of them as offers, so it cannot invent a price or a place.
-4. The Coordinator tries every combination of one offer per agent, and the Verifier rejects those that break a rule.
-5. The lowest loss wins:
-
-```
-loss = 5 * share of visits lost + 3 * hotel level dropped + 4 * (hours late / 10, at most 1)
-```
-
-6. If nothing fits, the agents hear the exact reason, such as "1,500 over budget". After 3 rounds, Payanam says why nothing fits, gives the exact budget gap if money alone would fix it, and asks you what to loosen.
-
-When two fixes are almost equally good but give up different things, Payanam asks which you prefer. Your travel style (balanced, business, budget or family) sets the weights in the loss.
-
-**Example.** The budget is 15,000 and the train is cancelled. A flight alone is 1,500 over budget. The flight without the boat tour loses 2, the flight with a simpler hotel loses 3, and a late bus loses 5. The first one wins. If visits matter twice as much, the simpler hotel wins instead.
+**Built with** Python, FastAPI, LangGraph, MCP, Pydantic, SQLite, React and Mantine. The design choices are explained in [DECISIONS.md](docs/DECISIONS.md).
 
 ## Results
 
-**The evaluation has not been run yet**, so there are no results to report. It compares A (one model call), B (agents without negotiation) and C (full Payanam). See [evaluation/README.md](evaluation/README.md). When it has run, the table is in `evaluation/RESULTS.md`.
+Partial results: 15 of 24 planned trips, each with 2 or 3 disruptions in a row, using `openai/gpt-oss-120b`. The free model limit did not allow the rest in time.
 
-## How it extends TripTide
+| Version | Trips fully repaired | Missed linked items | Budget violations | Plan kept | Loss per valid repair | Model calls per trip |
+|---|---|---|---|---|---|---|
+| A: one model call | 4 of 15 (27%) | 13 | 0 | 75% | 2.86 | 1.9 |
+| B: agents, no negotiation | 9 of 15 (60%) | 14 | 0 | 74% | 1.45 | 3.7 |
+| **C: full Payanam** | **14 of 15 (93%)** | **0** | 0 | 81% | 0.98 | 4.1 |
 
-| Limit of TripTide | What Payanam does |
-|---|---|
-| Each plan is revised once | Repairs several disruptions in a row on a saved trip |
-| Fixes can miss dependent activities | A dependency graph finds them |
-| Some fixes are cosmetic | A Python verifier rejects them |
-| Synthetic disruptions | Can also check live weather and flight status |
-| One model does the planning | Specialised agents with structured negotiation |
+Lower loss is better. Keep in mind:
 
-## What is real and what is simulated
+- One of C's 14 passes would fail under a hotel rule we added later, which makes it 13 of 15 (87%).
+- The sample is small, and we wrote the trips ourselves. They cover only our five home cities in South India.
+- C is built to minimise the same loss that we report.
+- With plain rules instead of a model, C passed all 24 trips under the older check, so the model shows no advantage on this set.
 
-| Data | Status |
-|---|---|
-| Cities, airports and sights | Real open data: GeoNames, OpenFlights and Wikidata |
-| Which airports have a direct flight | Real, but from 2014, so a route may have changed |
-| Road distance and driving time | Real: OpenStreetMap data through OSRM |
-| Flight and road times, fares, hotel price ranges | Our estimates, from distance and World Bank price levels |
-| Weather | Real: Open-Meteo, live or recorded |
-| Flight status | Live code for AeroDataBox, tested only with made-up replies so far |
-| Trains, buses, flights, hotels and prices between our five home cities | Simulated |
-| Opening hours and fees | For the five home cities, from official pages where found, not yet verified by hand. Unknown everywhere else |
-| Airline names | Real, from the 2014 list, without airlines we know have closed. They may not fly that route now |
-| Hotel names and stars | Real, from OpenStreetMap. The price is a typical range for that level, not the price of that hotel |
-| Facts about each place | Real: one sentence from its Wikipedia article |
-| What to eat and buy in a city | Our own list of well-known things for 29 cities, not checked against a source |
-| Business class, first class and food costs | Our own assumptions: 3.5 times a normal flight, 2.5 times a normal train |
+See the [full results](evaluation/RESULTS.md) and the [method](evaluation/README.md).
 
-## Limitations
+## Good to know
 
-- Trips of up to 90 days and 5 cities. Long stays can have more days than known sights, so some days are left free.  The five home cities (Chennai, Coimbatore, Kochi, Madurai and Rameswaram) have hand-collected data.
-- Flight links are from 2014, and no free source gives timetables or real fares. Departure times are examples.
-- One travel style applies to the whole group. Different wishes inside a group are not balanced.
-- Changing planes is always given 2 hours. Mobility needs are noted, but not checked.
-- Trains outside the home cities are not covered. Visas, food, local travel and insurance are not in the total.
-- A city we have not saved needs the internet the first time. 24 popular cities are included. Hotel names may be missing for smaller places.
-- The evaluation covers trips between the home cities only, not worldwide trips.
-- Many opening hours and fees are unknown, so the plan warns you about them.
-- Visits are assumed to take 90 minutes, and city travel 20 km/h.
-- There is no food, accessibility or child-specific data. Payanam says so when you ask for it.
-- There is no login. The server listens only on your own computer.
-- Worldwide requests have been tested with the plain rules only, not with the Groq model.
-- Langfuse tracing, the Telegram bot and live AeroDataBox checks have not been tried with real accounts.
-- The TripTide data was not public when this was built, so its adapter is untested on real records.
+- Flight times, fares and hotel prices are **estimates**. Trains, buses and prices between the five home cities are **simulated**.
+- Airline and hotel names are real, but flight routes are from 2014 and may have changed.
+- Worldwide trips have been tested with plain rules only, not with the model.
+
+[Data sources, all limitations and full credits](docs/DETAILS.md)
 
 ## Credits
 
-- *TripTide: A Benchmark for Adaptive Travel Planning under Disruptions*, Findings of ACL 2026. [Paper](https://aclanthology.org/2026.findings-acl.2002.pdf)
-- [Weather data by Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We select daily values and add our own "bad weather" flag.
-- [Flight data by AeroDataBox](https://aerodatabox.com/)
-- Cities: [GeoNames](https://www.geonames.org/), CC BY 4.0. Flight links and airline names: [OpenFlights](https://openflights.org/data), ODbL. Sights: [Wikidata](https://www.wikidata.org/), CC0. Hotel names and roads (through [OSRM](https://project-osrm.org/)): data from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Price levels: [World Bank](https://data.worldbank.org/), CC BY 4.0. We select and shorten this data.
-- Facts about places: [Wikipedia](https://en.wikipedia.org/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), one sentence each with a link to the article. We remove text in brackets.
-- Photos: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own free licence. The author, licence and link are on the Credits page of the app and stored in `data/world/photos.json` and `frontend/src/ideas.json`. We resize and crop them. The start page photo is the Pamban Bridge by IM3847, CC BY-SA 4.0, and the screenshots above include these photos.
-- Fonts: Catamaran and Mukta Malar, SIL Open Font License. Icons: Google Material Icons, Apache 2.0.
-- The sources for each place are listed in [docs/CITY_DATA_CHECKLIST.md](docs/CITY_DATA_CHECKLIST.md)
+Inspired by [TripTide](https://aclanthology.org/2026.findings-acl.2002.pdf) (Findings of ACL 2026). Data from GeoNames, OpenFlights, Wikidata, OpenStreetMap contributors, World Bank, [Open-Meteo](https://open-meteo.com/), [AeroDataBox](https://aerodatabox.com/) and Wikipedia. Photos from Wikimedia Commons. Licences and authors are in the [full credits](docs/DETAILS.md#credits) and on the app's Credits page.

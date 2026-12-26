@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { api, dayName, go, useLoad, useRun } from './api.js'
 import { firstChoice, LookUp, PlanCards } from './Plans.jsx'
 import KeepNote from './KeepNote.jsx'
-import { Budget, Card, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
+import { Budget, Card, Days, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
 import { Flying, Hero, usePhotos } from './photos.jsx'
 import TripDays from './TripDays.jsx'
 
@@ -149,10 +149,11 @@ function Review({ state, reply, sending, photos, plans, plan, setPicked }) {
       <Glance overview={state.overview} />
       <div className="split">
         <Card title="Day by day"><Timeline items={trip.items} free={state.overview?.free_days} photos={photos.places} /></Card>
-        <Stack>
+        <Stack className="side">
           <Card className="panel tint"><Budget total={total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
           <Ways ways={trip.ways} />
           <Trust trust={plan?.trust ?? state.trust} />
+          <Days items={trip.items} free={state.overview?.free_days} photos={photos.places} />
         </Stack>
       </div>
     </Stack>

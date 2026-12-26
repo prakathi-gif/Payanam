@@ -31,7 +31,7 @@ def best_line(intro: str) -> str | None:
     """The sentence that says why people go there, or else the first one. Never rewritten, only shortened in brackets."""
     parts = re.split(r"(?<!\bSt\.)(?<!\bDr\.)(?<!\bMt\.)(?<=[a-z0-9%\"”’)][.!])\s+(?=[A-Z])", _clean(intro))
     # A sentence that starts with "This" or "He" makes no sense alone.
-    good = [s for s in parts[:7] if 35 <= len(s) <= LONGEST and s.endswith(".")
+    good = [s for s in parts[:7] if 35 <= len(s) <= LONGEST and s.endswith(".") and "prostitut" not in s
             and not re.match(r"(This|These|That|Those|He|She|They|His|Her|However|But|Also|In addition|As a result|Although|While|After|Since then|No)\b", s)]
     for words in NOTABLE:
         for s in good:

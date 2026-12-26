@@ -2,7 +2,6 @@ import { Container } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import PlanPage from './PlanPage.jsx'
 import CreditsPage from './CreditsPage.jsx'
-import { Icon } from './photos.jsx'
 import RepairPage from './RepairPage.jsx'
 import RequestPage from './RequestPage.jsx'
 import TripPage from './TripPage.jsx'
@@ -20,12 +19,13 @@ function usePath() {
 
 export default function App() {
   const [page, id] = usePath()
+  const home = !['plan', 'trip', 'repair', 'credits'].includes(page)
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main').focus() }}>Skip to content</a>
       <header className="topbar">
         <Container size="lg" py="sm">
-          <a className="brand" href="#/"><Icon name="flight" size={26} />Payanam <span lang="ta">பயணம்</span></a>
+          <a className={`brand ${home ? 'big' : ''}`} href="#/"><img src="/logo.webp" alt="Payanam, start page" width="960" height="419" /></a>
         </Container>
       </header>
       <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
@@ -33,7 +33,7 @@ export default function App() {
         {page === 'trip' && <TripPage key={id} id={id} />}
         {page === 'repair' && <RepairPage key={id} id={id} />}
         {page === 'credits' && <CreditsPage />}
-        {!['plan', 'trip', 'repair', 'credits'].includes(page) && <RequestPage />}
+        {home && <RequestPage />}
       </main>
       <footer className="foot">
         <Container size="lg" className="foot-row">

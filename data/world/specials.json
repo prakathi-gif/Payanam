@@ -4,13 +4,21 @@
    "Petha, a soft pumpkin sweet",
    "Bedai with jalebi",
    "Mughlai curry",
-   "Dalmoth, a spicy snack"
+   "Dalmoth, a spicy snack",
+   "Gajak, a sesame sweet",
+   "Paratha",
+   "Tandoori chicken",
+   "Lassi"
   ],
   "buy": [
    "Small marble Taj Mahal models",
    "Marble inlay plates",
    "Leather shoes",
-   "Bangles"
+   "Bangles",
+   "Petha boxes",
+   "Zardozi embroidery",
+   "Small carpets",
+   "Brass items"
   ]
  },
  "Amsterdam": {
@@ -19,13 +27,21 @@
    "Dutch fries with mayonnaise",
    "Poffertjes, small pancakes",
    "Gouda cheese",
-   "Raw herring"
+   "Raw herring",
+   "Bitterballen, crispy meat balls",
+   "Dutch apple pie",
+   "Pancakes",
+   "Dutch pea soup"
   ],
   "buy": [
    "Tulip bulbs",
    "Delft blue pottery",
    "Wooden clogs",
-   "Dutch cheese"
+   "Dutch cheese",
+   "Stroopwafel tins",
+   "Small canal house models",
+   "Bicycle souvenirs",
+   "Dutch chocolate"
   ]
  },
  "Bangkok": {
@@ -34,13 +50,21 @@
    "Mango sticky rice",
    "Tom yum soup",
    "Coconut ice cream",
-   "Thai iced tea"
+   "Thai iced tea",
+   "Green curry",
+   "Boat noodles",
+   "Grilled pork skewers",
+   "Papaya salad"
   ],
   "buy": [
    "Thai silk",
    "Elephant print clothes",
    "Wooden carvings",
-   "Herbal balms"
+   "Herbal balms",
+   "Thai spices",
+   "Dried mango",
+   "Tuk-tuk models",
+   "Silver jewellery"
   ]
  },
  "Barcelona": {
@@ -49,13 +73,21 @@
    "Paella",
    "Churros with chocolate",
    "Crema catalana",
-   "Bread with tomato"
+   "Bread with tomato",
+   "Patatas bravas, spicy potatoes",
+   "Spanish omelette",
+   "Iberian ham",
+   "Fideuà, a noodle paella"
   ],
   "buy": [
    "Mosaic style ceramics",
    "Espadrilles",
    "Spanish hand fans",
-   "Turrón, a nut sweet"
+   "Turrón, a nut sweet",
+   "Olive oil",
+   "FC Barcelona shirts",
+   "Leather bags",
+   "Gaudí style souvenirs"
   ]
  },
  "Bengaluru": {
@@ -64,13 +96,21 @@
    "Filter coffee",
    "Bisi bele bath",
    "Mysore pak",
-   "Rava idli"
+   "Rava idli",
+   "Benne dosa, a butter dosa",
+   "Maddur vada",
+   "Ragi mudde",
+   "Akki roti"
   ],
   "buy": [
    "Mysore silk",
    "Sandalwood soap",
    "Channapatna wooden toys",
-   "Coffee powder"
+   "Coffee powder",
+   "Rosewood crafts",
+   "Incense sticks",
+   "Mysore pak boxes",
+   "Cotton kurtas"
   ]
  },
  "Chennai": {
@@ -79,13 +119,21 @@
    "Filter coffee",
    "Sundal on the beach",
    "Chettinad chicken",
-   "Murukku"
+   "Murukku",
+   "Masala dosa",
+   "Medu vada",
+   "Kothu parotta",
+   "Pongal"
   ],
   "buy": [
    "Kanchipuram silk sarees",
    "Temple jewellery",
    "Bronze statues",
-   "Fresh jasmine flowers"
+   "Fresh jasmine flowers",
+   "Cotton sarees",
+   "Thanjavur paintings",
+   "Brass lamps",
+   "Filter coffee powder"
   ]
  },
  "Coimbatore": {
@@ -94,13 +142,21 @@
    "Arisi paruppu sadam",
    "Kalaan, a spicy mushroom snack",
    "Ghee Mysore pak",
-   "Tender coconut water"
+   "Tender coconut water",
+   "Filter coffee",
+   "Paniyaram",
+   "Parotta with salna",
+   "Banana chips"
   ],
   "buy": [
    "Cotton sarees",
    "Kora silk cotton sarees",
    "Mysore pak boxes",
-   "Nilgiri tea"
+   "Nilgiri tea",
+   "Cotton towels",
+   "Brass lamps",
+   "Eucalyptus oil from the Nilgiris",
+   "Handloom bed sheets"
   ]
  },
  "Colombo": {
@@ -109,13 +165,21 @@
    "Hoppers with egg",
    "Rice and curry",
    "Isso wade, prawn fritters",
-   "Ceylon tea"
+   "Ceylon tea",
+   "Lamprais, rice baked in a banana leaf",
+   "Coconut sambol",
+   "Curd with treacle",
+   "Fish ambul thiyal, a sour curry"
   ],
   "buy": [
    "Ceylon tea packets",
    "Sapphires and gems",
    "Batik cloth",
-   "Cinnamon"
+   "Cinnamon",
+   "Wooden masks",
+   "Handloom cloth",
+   "Cashew nuts",
+   "Elephant souvenirs"
   ]
  },
  "Denpasar": {
@@ -124,13 +188,21 @@
    "Nasi campur",
    "Satay lilit",
    "Bebek betutu, slow cooked duck",
-   "Fresh coconut"
+   "Fresh coconut",
+   "Nasi goreng",
+   "Pisang goreng, fried banana",
+   "Gado-gado, salad with peanut sauce",
+   "Balinese coffee"
   ],
   "buy": [
    "Batik sarongs",
    "Silver bracelets",
    "Wood carvings",
-   "Woven rattan bags"
+   "Woven rattan bags",
+   "Coconut oil soap",
+   "Balinese coffee beans",
+   "Handmade kites",
+   "Sea salt"
   ]
  },
  "Dubai": {
@@ -139,13 +211,21 @@
    "Luqaimat, sweet dumplings",
    "Camel milk ice cream",
    "Dates",
-   "Arabic coffee"
+   "Arabic coffee",
+   "Kunafa, a cheese pastry",
+   "Mandi, rice with meat",
+   "Falafel",
+   "Karak tea"
   ],
   "buy": [
    "Gold jewellery",
    "Perfume oils, called attar",
    "Saffron and spices",
-   "Pashmina shawls"
+   "Pashmina shawls",
+   "Boxes of dates",
+   "Arabic coffee pots",
+   "Burj Khalifa models",
+   "Incense, called bakhoor"
   ]
  },
  "Hyderabad": {
@@ -154,13 +234,21 @@
    "Haleem",
    "Irani chai with Osmania biscuits",
    "Double ka meetha",
-   "Mirchi ka salan"
+   "Mirchi ka salan",
+   "Pathar ka gosht, stone grilled meat",
+   "Lukhmi, a meat pastry",
+   "Qubani ka meetha, an apricot sweet",
+   "Keema samosa"
   ],
   "buy": [
    "Lac bangles from Laad Bazaar",
    "Pearls",
    "Bidri metal work",
-   "Karachi Bakery fruit biscuits"
+   "Karachi Bakery fruit biscuits",
+   "Small Charminar models",
+   "Attar perfumes",
+   "Pochampally sarees",
+   "Kalamkari cloth"
   ]
  },
  "Istanbul": {
@@ -169,13 +257,21 @@
    "Baklava",
    "Simit, a sesame bread ring",
    "Döner kebab",
-   "Turkish tea"
+   "Turkish tea",
+   "Balık ekmek, a fish sandwich",
+   "Lahmacun, a thin meat flatbread",
+   "Börek, a layered pastry",
+   "Turkish coffee"
   ],
   "buy": [
    "Blue eye bead bracelets",
    "Mosaic lamps",
    "Turkish carpets",
-   "Spices"
+   "Spices",
+   "Boxes of Turkish delight",
+   "İznik style tiles",
+   "Turkish tea glasses",
+   "Cotton hammam towels"
   ]
  },
  "Jaipur": {
@@ -184,13 +280,21 @@
    "Pyaaz kachori",
    "Ghewar",
    "Laal maas, a spicy mutton curry",
-   "Kulfi"
+   "Kulfi",
+   "Mirchi vada",
+   "Gatte ki sabzi",
+   "Rajasthani thali",
+   "Lassi in a clay cup"
   ],
   "buy": [
    "Lac bangles",
    "Blue pottery",
    "Block printed cloth",
-   "Mojari shoes"
+   "Mojari shoes",
+   "Gemstone jewellery",
+   "Jaipuri quilts",
+   "Rajasthani puppets",
+   "Bandhani scarves"
   ]
  },
  "Kochi": {
@@ -199,13 +303,21 @@
    "Appam with stew",
    "Banana chips",
    "Puttu and kadala curry",
-   "Sulaimani tea"
+   "Sulaimani tea",
+   "Kerala sadya on a banana leaf",
+   "Prawn curry",
+   "Pazham pori, banana fritters",
+   "Malabar parotta"
   ],
   "buy": [
    "Pepper and cardamom",
    "Kathakali masks",
    "Kerala kasavu sarees",
-   "Coir crafts"
+   "Coir crafts",
+   "Banana chips packets",
+   "Coconut shell crafts",
+   "Small nettipattam, elephant ornaments",
+   "Kerala tea"
   ]
  },
  "Kolkata": {
@@ -214,13 +326,21 @@
    "Kathi rolls",
    "Mishti doi",
    "Puchka",
-   "Kolkata biryani"
+   "Kolkata biryani",
+   "Kosha mangsho, a mutton curry",
+   "Sandesh",
+   "Fish curry with rice",
+   "Luchi with aloo dum"
   ],
   "buy": [
    "Terracotta jewellery",
    "Bengal cotton sarees",
    "Darjeeling tea",
-   "Books from College Street"
+   "Books from College Street",
+   "Kantha embroidery",
+   "Tins of rosogolla",
+   "Clay dolls",
+   "Shantiniketan leather bags"
   ]
  },
  "Kuala Lumpur": {
@@ -229,13 +349,21 @@
    "Satay",
    "Roti canai",
    "Cendol, an iced dessert",
-   "Teh tarik, pulled tea"
+   "Teh tarik, pulled tea",
+   "Char kway teow, fried noodles",
+   "Curry laksa",
+   "Hokkien mee",
+   "Banana leaf rice"
   ],
   "buy": [
    "Batik cloth",
    "Pewter gifts",
    "Petronas Towers models",
-   "White coffee"
+   "White coffee",
+   "Songket cloth",
+   "Wau kite souvenirs",
+   "Malaysian chocolate",
+   "Pineapple biscuits"
   ]
  },
  "Kyoto": {
@@ -244,13 +372,21 @@
    "Yatsuhashi, a cinnamon sweet",
    "Yudofu, hot tofu",
    "Kaiseki, a many-course meal",
-   "Matcha tea"
+   "Matcha tea",
+   "Nishin soba, noodles with herring",
+   "Mitarashi dango, rice dumplings",
+   "Obanzai, small home dishes",
+   "Kyoto style pickles"
   ],
   "buy": [
    "Folding fans",
    "Kiyomizu pottery",
    "Matcha powder",
-   "Good luck charms from temples"
+   "Good luck charms from temples",
+   "Kimono cloth bags",
+   "Incense",
+   "Handmade paper",
+   "Japanese sweets"
   ]
  },
  "London": {
@@ -259,13 +395,21 @@
    "Afternoon tea with scones",
    "Sunday roast",
    "Pie and mash",
-   "Curry on Brick Lane"
+   "Curry on Brick Lane",
+   "Full English breakfast",
+   "Sausage rolls",
+   "Scotch egg",
+   "Sticky toffee pudding"
   ],
   "buy": [
    "English tea",
    "Red bus and phone box models",
    "Shortbread tins",
-   "Royal souvenirs"
+   "Royal souvenirs",
+   "Fudge",
+   "Football shirts",
+   "Books",
+   "Paddington Bear toys"
   ]
  },
  "Madurai": {
@@ -274,13 +418,21 @@
    "Kari dosai",
    "Paruthi paal, cotton seed milk",
    "Bun parotta",
-   "Soft idli"
+   "Soft idli",
+   "Kothu parotta",
+   "Mutton chukka",
+   "Paniyaram",
+   "Filter coffee"
   ],
   "buy": [
    "Sungudi cotton sarees",
    "Madurai malli, jasmine flowers",
    "Brass lamps",
-   "Bangles near the temple"
+   "Bangles near the temple",
+   "Wooden toys",
+   "Temple pictures",
+   "Cotton veshtis",
+   "Sandalwood paste"
   ]
  },
  "Mumbai": {
@@ -289,13 +441,21 @@
    "Pav bhaji",
    "Bhel puri",
    "Bombay sandwich",
-   "Bun maska with Irani chai"
+   "Bun maska with Irani chai",
+   "Misal pav",
+   "Sev puri",
+   "Kulfi at the beach",
+   "Bombil fry, a crispy fish"
   ],
   "buy": [
    "Fashion jewellery from Colaba Causeway",
    "Kolhapuri sandals",
    "Antiques from Chor Bazaar",
-   "Bollywood posters"
+   "Bollywood posters",
+   "Chikki from Lonavala",
+   "Cotton kurtas",
+   "Leather bags from Dharavi",
+   "Gateway of India models"
   ]
  },
  "New Delhi": {
@@ -304,13 +464,21 @@
    "Paratha",
    "Butter chicken",
    "Chaat",
-   "Kulfi falooda"
+   "Kulfi falooda",
+   "Aloo tikki",
+   "Jalebi",
+   "Seekh kebab",
+   "Dahi bhalla"
   ],
   "buy": [
    "Handicrafts from Dilli Haat",
    "Bangles and bracelets",
    "Spices",
-   "Pashmina shawls"
+   "Pashmina shawls",
+   "Jutti shoes",
+   "Silver jewellery",
+   "Old books from Daryaganj",
+   "Brass items"
   ]
  },
  "New York City": {
@@ -319,13 +487,21 @@
    "Bagels with cream cheese",
    "Hot dogs from a street cart",
    "Cheesecake",
-   "Pastrami sandwich"
+   "Pastrami sandwich",
+   "Black and white cookies",
+   "Dumplings in Chinatown",
+   "Hamburgers",
+   "New York egg cream, a cold soda"
   ],
   "buy": [
    "I love NY T-shirts",
    "Statue of Liberty models",
    "Broadway souvenirs",
-   "Yankees caps"
+   "Yankees caps",
+   "Subway map souvenirs",
+   "Snow globes",
+   "Museum shop gifts",
+   "Yellow taxi models"
   ]
  },
  "Panjim": {
@@ -334,13 +510,21 @@
    "Bebinca, a layered cake",
    "Prawn balchão",
    "Pork vindaloo",
-   "Chorizo pão"
+   "Chorizo pão",
+   "Chicken cafreal",
+   "Xacuti, a coconut curry",
+   "Ros omelette",
+   "Dodol, a coconut sweet"
   ],
   "buy": [
    "Cashew nuts",
    "Shell bracelets and crafts",
    "Azulejo painted tiles",
-   "Goan spices"
+   "Goan spices",
+   "Bebinca boxes",
+   "Straw hats",
+   "Beach clothes",
+   "Crochet work"
   ]
  },
  "Paris": {
@@ -349,13 +533,21 @@
    "Macarons",
    "Crêpes",
    "Onion soup",
-   "Fresh baguette with cheese"
+   "Fresh baguette with cheese",
+   "Éclairs",
+   "Croque monsieur",
+   "Steak with fries",
+   "Pain au chocolat"
   ],
   "buy": [
    "Eiffel Tower keyrings",
    "French perfume",
    "Art prints from the Seine book stalls",
-   "Silk scarves"
+   "Silk scarves",
+   "Boxes of macarons",
+   "French cheese",
+   "Berets",
+   "Paris posters"
   ]
  },
  "Rameswaram": {
@@ -363,13 +555,21 @@
    "Fresh seafood",
    "Fish curry meals",
    "Temple prasadam",
-   "Tender coconut water"
+   "Tender coconut water",
+   "Idiyappam",
+   "Parotta",
+   "Filter coffee",
+   "Fried fish"
   ],
   "buy": [
    "Conch shells",
    "Shell bracelets and necklaces",
    "Palm leaf crafts",
-   "Small temple pictures"
+   "Small temple pictures",
+   "Seashell lamps",
+   "Pearl style jewellery",
+   "Palm sugar",
+   "Small Pamban Bridge pictures"
   ]
  },
  "Rome": {
@@ -378,13 +578,21 @@
    "Cacio e pepe pasta",
    "Supplì, fried rice balls",
    "Pizza al taglio, sold by the slice",
-   "Maritozzo, a cream bun"
+   "Maritozzo, a cream bun",
+   "Spaghetti alla carbonara",
+   "Tiramisu",
+   "Roman style artichokes",
+   "Espresso"
   ],
   "buy": [
    "Leather goods",
    "Rosaries and religious gifts",
    "Small Colosseum models",
-   "Italian coffee"
+   "Italian coffee",
+   "Dried pasta",
+   "Olive oil",
+   "Italian ceramics",
+   "Silk ties"
   ]
  },
  "Singapore": {
@@ -393,13 +601,21 @@
    "Chilli crab",
    "Kaya toast",
    "Laksa",
-   "Ice cream sandwich from a street cart"
+   "Ice cream sandwich from a street cart",
+   "Satay",
+   "Roti prata",
+   "Hokkien prawn noodles",
+   "Chendol, an iced dessert"
   ],
   "buy": [
    "Merlion souvenirs",
    "Kaya jam",
    "Bak kwa, a sweet dried meat",
-   "Orchid jewellery"
+   "Orchid jewellery",
+   "Pineapple tarts",
+   "TWG tea",
+   "Batik scarves",
+   "Salted egg fish skin"
   ]
  },
  "Sydney": {
@@ -408,13 +624,21 @@
    "Fresh oysters and prawns",
    "Pavlova",
    "Lamingtons",
-   "Flat white coffee"
+   "Flat white coffee",
+   "Barramundi",
+   "Sausage sizzle",
+   "Avocado toast",
+   "Tim Tam biscuits"
   ],
   "buy": [
    "Opal jewellery",
    "Boomerangs and Aboriginal art",
    "Koala and kangaroo toys",
-   "Macadamia nuts"
+   "Macadamia nuts",
+   "Ugg boots",
+   "Sheepskin rugs",
+   "Australian wine",
+   "Opera House souvenirs"
   ]
  },
  "Tokyo": {
@@ -423,13 +647,21 @@
    "Ramen",
    "Taiyaki, a fish shaped cake",
    "Tempura",
-   "Monjayaki"
+   "Monjayaki",
+   "Tonkatsu, a crispy pork cutlet",
+   "Yakitori, grilled chicken skewers",
+   "Soba noodles",
+   "Melon bread"
   ],
   "buy": [
    "Anime figures",
    "Chopsticks",
    "Lucky cat figures",
-   "Japanese stationery"
+   "Japanese stationery",
+   "Japanese green tea",
+   "Hand towels, called tenugui",
+   "Kitchen knives",
+   "Tokyo Banana cakes"
   ]
  }
 }
