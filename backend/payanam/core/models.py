@@ -1,10 +1,11 @@
-"""The data every part of Payanam shares. All times are Indian local time."""
-from datetime import datetime
+"""The data every part of Payanam shares. Times are local to the city they are in."""
+from datetime import datetime, timedelta
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Source = Literal["live", "replay", "simulated"]
+Source = Literal["live", "replay", "simulated", "estimated"]
+HOME_OFFSET = 330  # Indian time, in minutes ahead of UTC
 AgentName = Literal["transport", "hotel", "itinerary"]
 ItemType = Literal["transport", "hotel", "activity"]
 Status = Literal["planned", "delayed", "cancelled", "at_risk", "dropped", "missed"]
@@ -32,8 +33,13 @@ class Item(Strict):
     status: Status = "planned"
     depends_on: list[str] = []
     source: Source
+    start_offset: int = HOME_OFFSET  # minutes ahead of UTC where it starts
+    end_offset: int = HOME_OFFSET
+    price_note: str | None = None  # a price range, when the price is an estimate
 
     # transport
+    via: list[str] = []  # cities where you change planes
+    airports: list[str] = []
     from_city: str | None = None
     mode: Literal["train", "bus", "flight"] | None = None
     service_id: str | None = None
@@ -49,7 +55,7 @@ class Item(Strict):
 
     @model_validator(mode="after")
     def check(self):
-        if self.end <= self.start:
+        if self.ends <= self.starts:
             raise ValueError(f"{self.id}: end must be after start")
         if self.type == "transport" and not (self.from_city and self.mode and self.service_id):
             raise ValueError(f"{self.id}: transport needs from_city, mode and service_id")
@@ -60,6 +66,15 @@ class Item(Strict):
         if self.price is None:
             self.price = self.cost
         return self
+
+    @property
+    def starts(self) -> datetime:
+        """In UTC, so times in different countries can be compared."""
+        return self.start - timedelta(minutes=self.start_offset)
+
+    @property
+    def ends(self) -> datetime:
+        return self.end - timedelta(minutes=self.end_offset)
 
     @property
     def active(self) -> bool:
@@ -114,6 +129,18 @@ class HistoryEntry(Strict):
     items: list[Item]
 
 
+class WayThere(Strict):
+    """One possible route between two cities, for the traveller to compare."""
+    from_city: str
+    to_city: str
+    mode: Literal["flight", "bus"]
+    via: list[str] = []
+    airports: list[str] = []
+    minutes: int
+    price_low: float
+    price_high: float
+
+
 class Trip(Strict):
     request: str
     rules: FixedRules
@@ -126,6 +153,8 @@ class Trip(Strict):
     version: int = 1
     disruptions: list[Disruption] = []  # kept, so later repairs respect them
     history: list[HistoryEntry] = []
+    ways: list[WayThere] = []  # what we compared for each journey
+    tips: list[str] = []  # things to check before leaving
 
     @model_validator(mode="after")
     def unique_ids(self):
@@ -133,6 +162,11 @@ class Trip(Strict):
         if len(ids) != len(set(ids)):
             raise ValueError("item ids must be unique")
         return self
+
+    def shown_start(self, item: Item) -> datetime:
+        """A hotel opens in the afternoon, but the traveller may get there later."""
+        rides = [i for i in self.items if i.id in item.depends_on and i.active] if item.type == "hotel" else []
+        return max([item.start, *(r.end for r in rides)])
 
     @property
     def total(self) -> float:

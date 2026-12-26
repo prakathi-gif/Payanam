@@ -1,0 +1,407 @@
+{
+ "city": "Rome",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q10285",
+   "city": "Rome",
+   "name": "Colosseum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.89028,
+   "lon": 12.49222,
+   "source_url": "https://www.wikidata.org/wiki/Q10285"
+  },
+  {
+   "id": "wd-Q12512",
+   "city": "Rome",
+   "name": "St. Peter's Basilica",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.90222,
+   "lon": 12.45342,
+   "source_url": "https://www.wikidata.org/wiki/Q12512"
+  },
+  {
+   "id": "wd-Q2943",
+   "city": "Rome",
+   "name": "Sistine Chapel",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.90296,
+   "lon": 12.45443,
+   "source_url": "https://www.wikidata.org/wiki/Q2943"
+  },
+  {
+   "id": "wd-Q99309",
+   "city": "Rome",
+   "name": "Pantheon",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.89861,
+   "lon": 12.47694,
+   "source_url": "https://www.wikidata.org/wiki/Q99309"
+  },
+  {
+   "id": "wd-Q180212",
+   "city": "Rome",
+   "name": "Roman Forum",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.8922,
+   "lon": 12.4852,
+   "source_url": "https://www.wikidata.org/wiki/Q180212"
+  },
+  {
+   "id": "wd-Q185382",
+   "city": "Rome",
+   "name": "Trevi Fountain",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.90093,
+   "lon": 12.48331,
+   "source_url": "https://www.wikidata.org/wiki/Q185382"
+  },
+  {
+   "id": "wd-Q83425",
+   "city": "Rome",
+   "name": "Saint Peter's Square",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.90218,
+   "lon": 12.45724,
+   "source_url": "https://www.wikidata.org/wiki/Q83425"
+  },
+  {
+   "id": "wd-Q182955",
+   "city": "Rome",
+   "name": "Vatican Museums",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.90639,
+   "lon": 12.45444,
+   "source_url": "https://www.wikidata.org/wiki/Q182955"
+  },
+  {
+   "id": "wd-Q200642",
+   "city": "Rome",
+   "name": "Palatine Hill",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.88833,
+   "lon": 12.48694,
+   "source_url": "https://www.wikidata.org/wiki/Q200642"
+  },
+  {
+   "id": "wd-Q84090",
+   "city": "Rome",
+   "name": "Archbasilica of Saint John Lateran",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.88591,
+   "lon": 12.50616,
+   "source_url": "https://www.wikidata.org/wiki/Q84090"
+  },
+  {
+   "id": "wd-Q231699",
+   "city": "Rome",
+   "name": "Basilica of Saint Paul Outside the Walls",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.85861,
+   "lon": 12.47722,
+   "source_url": "https://www.wikidata.org/wiki/Q231699"
+  },
+  {
+   "id": "wd-Q486382",
+   "city": "Rome",
+   "name": "Castel Sant'Angelo",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.90304,
+   "lon": 12.46631,
+   "source_url": "https://www.wikidata.org/wiki/Q486382"
+  },
+  {
+   "id": "wd-Q186282",
+   "city": "Rome",
+   "name": "Santa Maria Maggiore",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.8975,
+   "lon": 12.49861,
+   "source_url": "https://www.wikidata.org/wiki/Q186282"
+  },
+  {
+   "id": "wd-Q192784",
+   "city": "Rome",
+   "name": "Trajan's Column",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.89583,
+   "lon": 12.48417,
+   "source_url": "https://www.wikidata.org/wiki/Q192784"
+  },
+  {
+   "id": "wd-Q207808",
+   "city": "Rome",
+   "name": "Circus Maximus",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.8859,
+   "lon": 12.4857,
+   "source_url": "https://www.wikidata.org/wiki/Q207808"
+  },
+  {
+   "id": "wd-Q5786",
+   "city": "Rome",
+   "name": "Arch of Constantine",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.88983,
+   "lon": 12.49061,
+   "source_url": "https://www.wikidata.org/wiki/Q5786"
+  },
+  {
+   "id": "wd-Q625149",
+   "city": "Rome",
+   "name": "Aurelian Walls",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.87329,
+   "lon": 12.49896,
+   "source_url": "https://www.wikidata.org/wiki/Q625149"
+  },
+  {
+   "id": "wd-Q463400",
+   "city": "Rome",
+   "name": "Piazza Navona",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.89871,
+   "lon": 12.47316,
+   "source_url": "https://www.wikidata.org/wiki/Q463400"
+  },
+  {
+   "id": "wd-Q841506",
+   "city": "Rome",
+   "name": "Galleria Borghese",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.91421,
+   "lon": 12.49214,
+   "source_url": "https://www.wikidata.org/wiki/Q841506"
+  },
+  {
+   "id": "wd-Q211295",
+   "city": "Rome",
+   "name": "Trajan's Forum",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.89542,
+   "lon": 12.48587,
+   "source_url": "https://www.wikidata.org/wiki/Q211295"
+  },
+  {
+   "id": "wd-Q333906",
+   "city": "Rome",
+   "name": "Capitoline Museums",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.89306,
+   "lon": 12.48278,
+   "source_url": "https://www.wikidata.org/wiki/Q333906"
+  },
+  {
+   "id": "wd-Q502098",
+   "city": "Rome",
+   "name": "Baths of Caracalla",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.88026,
+   "lon": 12.49276,
+   "source_url": "https://www.wikidata.org/wiki/Q502098"
+  },
+  {
+   "id": "wd-Q723887",
+   "city": "Rome",
+   "name": "Arch of Titus",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.89072,
+   "lon": 12.48859,
+   "source_url": "https://www.wikidata.org/wiki/Q723887"
+  },
+  {
+   "id": "wd-Q506234",
+   "city": "Rome",
+   "name": "Altare della Patria",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.89472,
+   "lon": 12.48306,
+   "source_url": "https://www.wikidata.org/wiki/Q506234"
+  },
+  {
+   "id": "wd-Q719794",
+   "city": "Rome",
+   "name": "Church of the Gesù",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.89583,
+   "lon": 12.47972,
+   "source_url": "https://www.wikidata.org/wiki/Q719794"
+  },
+  {
+   "id": "wd-Q542070",
+   "city": "Rome",
+   "name": "San Pietro in Vincoli",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.89387,
+   "lon": 12.49307,
+   "source_url": "https://www.wikidata.org/wiki/Q542070"
+  },
+  {
+   "id": "wd-Q623612",
+   "city": "Rome",
+   "name": "Ara Pacis",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.90639,
+   "lon": 12.47556,
+   "source_url": "https://www.wikidata.org/wiki/Q623612"
+  },
+  {
+   "id": "wd-Q848072",
+   "city": "Rome",
+   "name": "Spanish Steps",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.90611,
+   "lon": 12.48278,
+   "source_url": "https://www.wikidata.org/wiki/Q848072"
+  },
+  {
+   "id": "wd-Q15124814",
+   "city": "Rome",
+   "name": "Piazza di Spagna",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.90595,
+   "lon": 12.48206,
+   "source_url": "https://www.wikidata.org/wiki/Q15124814"
+  },
+  {
+   "id": "wd-Q770847",
+   "city": "Rome",
+   "name": "Mausoleum of Augustus",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.90611,
+   "lon": 12.47639,
+   "source_url": "https://www.wikidata.org/wiki/Q770847"
+  },
+  {
+   "id": "wd-Q753791",
+   "city": "Rome",
+   "name": "Temple of Vesta",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.89171,
+   "lon": 12.48621,
+   "source_url": "https://www.wikidata.org/wiki/Q753791"
+  },
+  {
+   "id": "wd-Q824997",
+   "city": "Rome",
+   "name": "Piazza del Popolo",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.91071,
+   "lon": 12.47632,
+   "source_url": "https://www.wikidata.org/wiki/Q824997"
+  },
+  {
+   "id": "wd-Q848394",
+   "city": "Rome",
+   "name": "Lateran Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.88667,
+   "lon": 12.50528,
+   "source_url": "https://www.wikidata.org/wiki/Q848394"
+  },
+  {
+   "id": "wd-Q281330",
+   "city": "Rome",
+   "name": "Servian Wall",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.90167,
+   "lon": 12.50167,
+   "source_url": "https://www.wikidata.org/wiki/Q281330"
+  },
+  {
+   "id": "wd-Q848386",
+   "city": "Rome",
+   "name": "Palazzo Farnese",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.89469,
+   "lon": 12.47081,
+   "source_url": "https://www.wikidata.org/wiki/Q848386"
+  },
+  {
+   "id": "wd-Q162353",
+   "city": "Rome",
+   "name": "Arch of Septimius Severus (Roman Forum)",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.89278,
+   "lon": 12.48472,
+   "source_url": "https://www.wikidata.org/wiki/Q162353"
+  },
+  {
+   "id": "wd-Q874832",
+   "city": "Rome",
+   "name": "Piazza Venezia",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.89639,
+   "lon": 12.4825,
+   "source_url": "https://www.wikidata.org/wiki/Q874832"
+  },
+  {
+   "id": "wd-Q746102",
+   "city": "Rome",
+   "name": "Cloaca Maxima",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.88889,
+   "lon": 12.48028,
+   "source_url": "https://www.wikidata.org/wiki/Q746102"
+  },
+  {
+   "id": "wd-Q1127325",
+   "city": "Rome",
+   "name": "Ponte Milvio",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.93556,
+   "lon": 12.46694,
+   "source_url": "https://www.wikidata.org/wiki/Q1127325"
+  },
+  {
+   "id": "wd-Q823685",
+   "city": "Rome",
+   "name": "Santa Maria sopra Minerva",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.89806,
+   "lon": 12.47833,
+   "source_url": "https://www.wikidata.org/wiki/Q823685"
+  }
+ ]
+}

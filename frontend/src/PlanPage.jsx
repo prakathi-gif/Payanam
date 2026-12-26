@@ -1,10 +1,9 @@
-import { Accordion, Alert, Button, Chip, Group, List, Loader, MultiSelect, NumberInput, Select, SimpleGrid, Stack, Text, TextInput, Title } from '@mantine/core'
+import { Accordion, Alert, Autocomplete, Button, Chip, Group, List, Loader, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text, TextInput, Title } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { api, go, useLoad, useRun } from './api.js'
-import { Budget, Card, Loading, Log, Problem, Timeline } from './parts.jsx'
+import { Budget, Card, Loading, Log, Problem, Timeline, Tips, Ways } from './parts.jsx'
 
-const CITIES = ['Coimbatore', 'Madurai', 'Rameswaram', 'Chennai', 'Kochi']
-const TYPES = ['temple', 'museum', 'nature', 'history', 'shopping', 'food']
+const TYPES = ['temple', 'museum', 'nature', 'history', 'shopping', 'food', 'landmark']
 
 export default function PlanPage({ id }) {
   const { run, error, reload } = useRun(id)
@@ -41,6 +40,8 @@ export default function PlanPage({ id }) {
 
 function Questions({ questions, state, reply, sending }) {
   const [picked, setPicked] = useState({})
+  const [typed, setTyped] = useState('')
+  const cities = useLoad('/cities')
   const answer = () => {
     const patch = {}
     for (const q of questions) {
@@ -49,9 +50,10 @@ function Questions({ questions, state, reply, sending }) {
         for (const [k, v] of Object.entries(p)) patch[k] = Array.isArray(v) && patch[k] ? [...patch[k], ...v] : v
       }
     }
+    if (typed.trim()) patch.destinations = [typed.trim()]
     reply({ patch })
   }
-  const needsPlace = questions.some((q) => q.field === 'destinations') && !picked.destinations
+  const needsPlace = questions.some((q) => q.field === 'destinations') && !picked.destinations && !typed.trim()
   return (
     <Stack>
       <div>
@@ -65,6 +67,7 @@ function Questions({ questions, state, reply, sending }) {
             <Chip.Group multiple={!!q.many} value={picked[q.field] ?? (q.many ? [] : null)} onChange={(v) => setPicked({ ...picked, [q.field]: v })}>
               <Group gap="xs">{q.options.map((o) => <Chip key={o.label} value={o.label} size="md">{o.label}</Chip>)}</Group>
             </Chip.Group>
+            {q.any_city && <Autocomplete mt="md" label="Or type any city or country" data={cities.data ?? []} limit={8} value={typed} onChange={setTyped} />}
           </fieldset>
         </Card>
       ))}
@@ -103,7 +106,9 @@ function Review({ state, reply, sending }) {
         <List size="sm" mb="md">{Object.entries(brief.assumptions).map(([k, v]) => <List.Item key={k}>{v}</List.Item>)}</List>
         <Details state={state} reply={reply} sending={sending} />
       </Card>
+      <Ways ways={trip.ways} />
       <Card title="Day by day"><Timeline items={trip.items} /></Card>
+      <Tips tips={trip.tips} />
       <Accordion variant="contained">
         {warnings.length > 0 && (
           <Accordion.Item value="check">
@@ -129,6 +134,7 @@ function Details({ state, reply, sending }) {
 
 function DetailsForm({ brief, reply, sending, close }) {
   const places = useLoad('/places')
+  const cities = useLoad('/cities')
   const [b, setB] = useState({
     origin: brief.origin, destinations: brief.destinations, start_date: brief.start_date, days: brief.days, people: brief.people, budget: brief.budget,
     likes: brief.likes ?? [], must_visit: brief.must_visit, forbidden_modes: brief.forbidden_modes, hotel_level: brief.hotel_level, pace: brief.pace,
@@ -144,10 +150,11 @@ function DetailsForm({ brief, reply, sending, close }) {
     <form onSubmit={send}>
       <Stack>
         <SimpleGrid cols={{ base: 1, sm: 2 }}>
-          <Select label="Start from" data={CITIES} value={b.origin} onChange={set('origin')} allowDeselect={false} />
-          <MultiSelect label="Visit" data={CITIES} value={b.destinations} onChange={set('destinations')} />
+          <Autocomplete label="Start from" data={cities.data ?? []} limit={8} value={b.origin ?? ''} onChange={set('origin')} required />
+          <TagsInput label="Visit" description="Any city in the world. Press Enter after each one." data={cities.data ?? []} limit={8} maxTags={5} acceptValueOnBlur
+            value={b.destinations} onChange={set('destinations')} />
           <TextInput label="First day" type="date" value={b.start_date ?? ''} onChange={(e) => set('start_date')(e.currentTarget.value)} required />
-          <NumberInput label="Days" min={1} max={3} value={b.days} onChange={set('days')} required />
+          <NumberInput label="Days" min={1} max={10} value={b.days} onChange={set('days')} required />
           <NumberInput label="People" min={1} max={20} value={b.people} onChange={set('people')} required />
           <NumberInput label="Budget for everyone" prefix="₹" thousandSeparator="," min={1} value={b.budget} onChange={set('budget')} required />
           <Select label="Hotel" data={[{ value: '1', label: 'Budget' }, { value: '2', label: 'Mid-range' }, { value: '3', label: 'Comfort' }]}

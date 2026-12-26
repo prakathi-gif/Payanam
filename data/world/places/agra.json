@@ -1,0 +1,87 @@
+{
+ "city": "Agra",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q9141",
+   "city": "Agra",
+   "name": "Taj Mahal",
+   "type": "history",
+   "outdoor": true,
+   "lat": 27.175,
+   "lon": 78.04194,
+   "source_url": "https://www.wikidata.org/wiki/Q9141"
+  },
+  {
+   "id": "wd-Q171857",
+   "city": "Agra",
+   "name": "Agra Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 27.17958,
+   "lon": 78.0213,
+   "source_url": "https://www.wikidata.org/wiki/Q171857"
+  },
+  {
+   "id": "wd-Q416646",
+   "city": "Agra",
+   "name": "Akbar's Tomb",
+   "type": "history",
+   "outdoor": true,
+   "lat": 27.22056,
+   "lon": 77.95056,
+   "source_url": "https://www.wikidata.org/wiki/Q416646"
+  },
+  {
+   "id": "wd-Q1318766",
+   "city": "Agra",
+   "name": "Tomb of I'timād-ud-Daulah",
+   "type": "history",
+   "outdoor": true,
+   "lat": 27.1925,
+   "lon": 78.03139,
+   "source_url": "https://www.wikidata.org/wiki/Q1318766"
+  },
+  {
+   "id": "wd-Q6127147",
+   "city": "Agra",
+   "name": "Jama Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 27.18194,
+   "lon": 78.01611,
+   "source_url": "https://www.wikidata.org/wiki/Q6127147"
+  },
+  {
+   "id": "wd-Q7818627",
+   "city": "Agra",
+   "name": "Tomb of Mariam-uz-Zamani",
+   "type": "history",
+   "outdoor": true,
+   "lat": 27.2153,
+   "lon": 77.9428,
+   "source_url": "https://www.wikidata.org/wiki/Q7818627"
+  },
+  {
+   "id": "wd-Q4179295",
+   "city": "Agra",
+   "name": "Moti Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 27.18034,
+   "lon": 78.02169,
+   "source_url": "https://www.wikidata.org/wiki/Q4179295"
+  },
+  {
+   "id": "wd-Q6958835",
+   "city": "Agra",
+   "name": "Nagina Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 27.17938,
+   "lon": 78.02258,
+   "source_url": "https://www.wikidata.org/wiki/Q6958835"
+  }
+ ]
+}

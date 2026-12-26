@@ -6,6 +6,7 @@ from ..core.models import Change, Item, Offer, Problem, Trip
 from ..core.places import Place
 from ..core.scheduler import find_slot, make_activity
 from ..core.verifier import travel_minutes
+from ..core.world import first_night, is_home, local_time
 from ..llm.provider import LLM
 from ..tools import call_tool
 from .base import pick
@@ -21,7 +22,7 @@ def transport_fixes(before: Trip, damaged: Trip) -> Found:
     if not event.item_id:
         return {}, {}
     old = before.item(event.item_id)
-    earliest = max(old.start - KNOWN_BEFORE, event.known_at or datetime.min)
+    earliest = max(old.start - KNOWN_BEFORE, local_time(event.known_at, old.from_city) if event.known_at else datetime.min)
     allowed = [m for m in ("train", "bus", "flight") if m not in damaged.rules.forbidden_modes]
     rides = []
     for days in (-1, 0, 1):
@@ -41,7 +42,7 @@ def transport_fixes(before: Trip, damaged: Trip) -> Found:
         options[option_id] = new
         change = Change(item_id=old.id, action="replace", option_id=option_id)
         late = (new.end - old.end).total_seconds() / 3600
-        text = f"{new.mode.title()} {new.start:%d %b %H:%M} to {new.end:%d %b %H:%M}, ₹{new.cost:,.0f}"
+        text = f"{new.mode.title()}{' via ' + ' and '.join(new.via) if new.via else ''} {new.start:%d %b %H:%M} to {new.end:%d %b %H:%M}, ₹{new.cost:,.0f}"
         offers[option_id] = Offer(agent="transport", offer_id=option_id, description=text,
                                   changes=[change], cost_delta=new.cost - old.cost, arrival_delay_hours=max(0, late))
         missed = _missed(damaged, new)
@@ -94,6 +95,8 @@ def hotel_fixes(before: Trip, damaged: Trip, transport: list[Offer], catalogue: 
             checkin = max(old.start.date(), arrive.date())
             if arrive > (old.latest_checkin or arrive) and arrive.time() < time(6):
                 checkin = max(old.start.date(), arrive.date() - timedelta(days=1))  # night already paid for
+            if not is_home(old.city):  # the night we arrive, which may be earlier than planned
+                checkin = first_night(arrive)
             nights = (old.end.date() - checkin).days
             if nights < 1:
                 key = f"{old.id}-cancel"

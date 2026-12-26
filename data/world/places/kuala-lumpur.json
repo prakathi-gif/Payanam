@@ -1,0 +1,307 @@
+{
+ "city": "Kuala Lumpur",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q83063",
+   "city": "Kuala Lumpur",
+   "name": "Petronas Towers",
+   "type": "landmark",
+   "outdoor": false,
+   "lat": 3.15778,
+   "lon": 101.71167,
+   "source_url": "https://www.wikidata.org/wiki/Q83063"
+  },
+  {
+   "id": "wd-Q687629",
+   "city": "Kuala Lumpur",
+   "name": "Batu Caves",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 3.2374,
+   "lon": 101.68391,
+   "source_url": "https://www.wikidata.org/wiki/Q687629"
+  },
+  {
+   "id": "wd-Q1356818",
+   "city": "Kuala Lumpur",
+   "name": "National Mosque of Malaysia",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.14194,
+   "lon": 101.69167,
+   "source_url": "https://www.wikidata.org/wiki/Q1356818"
+  },
+  {
+   "id": "wd-Q1143296",
+   "city": "Kuala Lumpur",
+   "name": "Sultan Abdul Samad Jamek Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.14891,
+   "lon": 101.69596,
+   "source_url": "https://www.wikidata.org/wiki/Q1143296"
+  },
+  {
+   "id": "wd-Q917630",
+   "city": "Kuala Lumpur",
+   "name": "National Museum of Malaysia",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 3.13758,
+   "lon": 101.68739,
+   "source_url": "https://www.wikidata.org/wiki/Q917630"
+  },
+  {
+   "id": "wd-Q3043065",
+   "city": "Kuala Lumpur",
+   "name": "Independence Square",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 3.14882,
+   "lon": 101.69367,
+   "source_url": "https://www.wikidata.org/wiki/Q3043065"
+  },
+  {
+   "id": "wd-Q3330187",
+   "city": "Kuala Lumpur",
+   "name": "Islamic Arts Museum Malaysia",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 3.14292,
+   "lon": 101.689,
+   "source_url": "https://www.wikidata.org/wiki/Q3330187"
+  },
+  {
+   "id": "wd-Q2474998",
+   "city": "Kuala Lumpur",
+   "name": "Federal Territory Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.17194,
+   "lon": 101.67111,
+   "source_url": "https://www.wikidata.org/wiki/Q2474998"
+  },
+  {
+   "id": "wd-Q820738",
+   "city": "Kuala Lumpur",
+   "name": "Berjaya Times Square",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 3.14218,
+   "lon": 101.71061,
+   "source_url": "https://www.wikidata.org/wiki/Q820738"
+  },
+  {
+   "id": "wd-Q2660049",
+   "city": "Kuala Lumpur",
+   "name": "Kuala Lumpur Bird Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 3.14243,
+   "lon": 101.68847,
+   "source_url": "https://www.wikidata.org/wiki/Q2660049"
+  },
+  {
+   "id": "wd-Q1306924",
+   "city": "Kuala Lumpur",
+   "name": "Suria KLCC",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 3.15672,
+   "lon": 101.712,
+   "source_url": "https://www.wikidata.org/wiki/Q1306924"
+  },
+  {
+   "id": "wd-Q29168",
+   "city": "Kuala Lumpur",
+   "name": "Aquaria KLCC",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 3.15339,
+   "lon": 101.71308,
+   "source_url": "https://www.wikidata.org/wiki/Q29168"
+  },
+  {
+   "id": "wd-Q1142942",
+   "city": "Kuala Lumpur",
+   "name": "National Zoo of Malaysia",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 3.20972,
+   "lon": 101.75778,
+   "source_url": "https://www.wikidata.org/wiki/Q1142942"
+  },
+  {
+   "id": "wd-Q6679799",
+   "city": "Kuala Lumpur",
+   "name": "Batu Caves Murugan Statue",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 3.2374,
+   "lon": 101.68391,
+   "source_url": "https://www.wikidata.org/wiki/Q6679799"
+  },
+  {
+   "id": "wd-Q3396984",
+   "city": "Kuala Lumpur",
+   "name": "As Syakirin Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.15722,
+   "lon": 101.71611,
+   "source_url": "https://www.wikidata.org/wiki/Q3396984"
+  },
+  {
+   "id": "wd-Q724745",
+   "city": "Kuala Lumpur",
+   "name": "National Monument",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 3.14886,
+   "lon": 101.68383,
+   "source_url": "https://www.wikidata.org/wiki/Q724745"
+  },
+  {
+   "id": "wd-Q924297",
+   "city": "Kuala Lumpur",
+   "name": "Planetarium Negara",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 3.13947,
+   "lon": 101.68937,
+   "source_url": "https://www.wikidata.org/wiki/Q924297"
+  },
+  {
+   "id": "wd-Q1041262",
+   "city": "Kuala Lumpur",
+   "name": "Central Market",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 3.14583,
+   "lon": 101.69556,
+   "source_url": "https://www.wikidata.org/wiki/Q1041262"
+  },
+  {
+   "id": "wd-Q6332465",
+   "city": "Kuala Lumpur",
+   "name": "KLCC Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 3.15565,
+   "lon": 101.715,
+   "source_url": "https://www.wikidata.org/wiki/Q6332465"
+  },
+  {
+   "id": "wd-Q12061078",
+   "city": "Kuala Lumpur",
+   "name": "Perdana Botanical Gardens",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 3.143,
+   "lon": 101.685,
+   "source_url": "https://www.wikidata.org/wiki/Q12061078"
+  },
+  {
+   "id": "wd-Q2639733",
+   "city": "Kuala Lumpur",
+   "name": "Thean Hou Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.12185,
+   "lon": 101.68764,
+   "source_url": "https://www.wikidata.org/wiki/Q2639733"
+  },
+  {
+   "id": "wd-Q4702183",
+   "city": "Kuala Lumpur",
+   "name": "Al-Amaniah Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.23633,
+   "lon": 101.6745,
+   "source_url": "https://www.wikidata.org/wiki/Q4702183"
+  },
+  {
+   "id": "wd-Q5552448",
+   "city": "Kuala Lumpur",
+   "name": "St. John's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.14983,
+   "lon": 101.69937,
+   "source_url": "https://www.wikidata.org/wiki/Q5552448"
+  },
+  {
+   "id": "wd-Q7155871",
+   "city": "Kuala Lumpur",
+   "name": "Pavilion Kuala Lumpur",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 3.1485,
+   "lon": 101.71318,
+   "source_url": "https://www.wikidata.org/wiki/Q7155871"
+  },
+  {
+   "id": "wd-Q576601",
+   "city": "Kuala Lumpur",
+   "name": "Istana Budaya",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 3.13333,
+   "lon": 101.7,
+   "source_url": "https://www.wikidata.org/wiki/Q576601"
+  },
+  {
+   "id": "wd-Q27962665",
+   "city": "Kuala Lumpur",
+   "name": "Al-Rahman Kuala Lumpur Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.11858,
+   "lon": 101.66272,
+   "source_url": "https://www.wikidata.org/wiki/Q27962665"
+  },
+  {
+   "id": "wd-Q4703464",
+   "city": "Kuala Lumpur",
+   "name": "Al Akram Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.16667,
+   "lon": 101.7295,
+   "source_url": "https://www.wikidata.org/wiki/Q4703464"
+  },
+  {
+   "id": "wd-Q3407638",
+   "city": "Kuala Lumpur",
+   "name": "Saidina Abu Bakar As Siddiq Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.12958,
+   "lon": 101.67181,
+   "source_url": "https://www.wikidata.org/wiki/Q3407638"
+  },
+  {
+   "id": "wd-Q8050516",
+   "city": "Kuala Lumpur",
+   "name": "Al-Bukhary Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.13972,
+   "lon": 101.70481,
+   "source_url": "https://www.wikidata.org/wiki/Q8050516"
+  },
+  {
+   "id": "wd-Q7586152",
+   "city": "Kuala Lumpur",
+   "name": "Sri Mahamariamman Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 3.14333,
+   "lon": 101.696,
+   "source_url": "https://www.wikidata.org/wiki/Q7586152"
+  }
+ ]
+}

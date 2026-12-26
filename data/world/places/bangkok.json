@@ -1,0 +1,407 @@
+{
+ "city": "Bangkok",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q873769",
+   "city": "Bangkok",
+   "name": "Grand Palace",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.75014,
+   "lon": 100.49203,
+   "source_url": "https://www.wikidata.org/wiki/Q873769"
+  },
+  {
+   "id": "wd-Q724970",
+   "city": "Bangkok",
+   "name": "Wat Arun",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.74369,
+   "lon": 100.48892,
+   "source_url": "https://www.wikidata.org/wiki/Q724970"
+  },
+  {
+   "id": "wd-Q1045876",
+   "city": "Bangkok",
+   "name": "Wat Phra Kaew",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.75139,
+   "lon": 100.49278,
+   "source_url": "https://www.wikidata.org/wiki/Q1045876"
+  },
+  {
+   "id": "wd-Q1059910",
+   "city": "Bangkok",
+   "name": "Wat Pho",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.74639,
+   "lon": 100.49361,
+   "source_url": "https://www.wikidata.org/wiki/Q1059910"
+  },
+  {
+   "id": "wd-Q2165719",
+   "city": "Bangkok",
+   "name": "Wat Benchamabophit",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.76611,
+   "lon": 100.51417,
+   "source_url": "https://www.wikidata.org/wiki/Q2165719"
+  },
+  {
+   "id": "wd-Q1255815",
+   "city": "Bangkok",
+   "name": "Bangkok National Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.75783,
+   "lon": 100.49231,
+   "source_url": "https://www.wikidata.org/wiki/Q1255815"
+  },
+  {
+   "id": "wd-Q977437",
+   "city": "Bangkok",
+   "name": "Lumphini Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 13.73111,
+   "lon": 100.54167,
+   "source_url": "https://www.wikidata.org/wiki/Q977437"
+  },
+  {
+   "id": "wd-Q972334",
+   "city": "Bangkok",
+   "name": "Siam Paragon",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 13.74639,
+   "lon": 100.535,
+   "source_url": "https://www.wikidata.org/wiki/Q972334"
+  },
+  {
+   "id": "wd-Q1092231",
+   "city": "Bangkok",
+   "name": "Rama VIII Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.76917,
+   "lon": 100.49681,
+   "source_url": "https://www.wikidata.org/wiki/Q1092231"
+  },
+  {
+   "id": "wd-Q1068311",
+   "city": "Bangkok",
+   "name": "Chatuchak Weekend Market",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 13.80083,
+   "lon": 100.55139,
+   "source_url": "https://www.wikidata.org/wiki/Q1068311"
+  },
+  {
+   "id": "wd-Q1186076",
+   "city": "Bangkok",
+   "name": "Democracy Monument",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.75667,
+   "lon": 100.50167,
+   "source_url": "https://www.wikidata.org/wiki/Q1186076"
+  },
+  {
+   "id": "wd-Q2089016",
+   "city": "Bangkok",
+   "name": "Dusit Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 13.77405,
+   "lon": 100.51246,
+   "source_url": "https://www.wikidata.org/wiki/Q2089016"
+  },
+  {
+   "id": "wd-Q1235886",
+   "city": "Bangkok",
+   "name": "Erawan Shrine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.74436,
+   "lon": 100.54044,
+   "source_url": "https://www.wikidata.org/wiki/Q1235886"
+  },
+  {
+   "id": "wd-Q1813523",
+   "city": "Bangkok",
+   "name": "Rama IX Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.68237,
+   "lon": 100.51791,
+   "source_url": "https://www.wikidata.org/wiki/Q1813523"
+  },
+  {
+   "id": "wd-Q1479428",
+   "city": "Bangkok",
+   "name": "Vimanmek Mansion",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.77389,
+   "lon": 100.51278,
+   "source_url": "https://www.wikidata.org/wiki/Q1479428"
+  },
+  {
+   "id": "wd-Q767544",
+   "city": "Bangkok",
+   "name": "Sanam Luang",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.755,
+   "lon": 100.49306,
+   "source_url": "https://www.wikidata.org/wiki/Q767544"
+  },
+  {
+   "id": "wd-Q2166761",
+   "city": "Bangkok",
+   "name": "Wat Suthat",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.75105,
+   "lon": 100.50107,
+   "source_url": "https://www.wikidata.org/wiki/Q2166761"
+  },
+  {
+   "id": "wd-Q2063818",
+   "city": "Bangkok",
+   "name": "Wat Saket",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.75383,
+   "lon": 100.50679,
+   "source_url": "https://www.wikidata.org/wiki/Q2063818"
+  },
+  {
+   "id": "wd-Q855090",
+   "city": "Bangkok",
+   "name": "Bhumibol Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.66071,
+   "lon": 100.53935,
+   "source_url": "https://www.wikidata.org/wiki/Q855090"
+  },
+  {
+   "id": "wd-Q61053357",
+   "city": "Bangkok",
+   "name": "Chitralada Royal Villa",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 13.76934,
+   "lon": 100.52067,
+   "source_url": "https://www.wikidata.org/wiki/Q61053357"
+  },
+  {
+   "id": "wd-Q2495658",
+   "city": "Bangkok",
+   "name": "Assumption Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.7231,
+   "lon": 100.5152,
+   "source_url": "https://www.wikidata.org/wiki/Q2495658"
+  },
+  {
+   "id": "wd-Q2063737",
+   "city": "Bangkok",
+   "name": "Victory Monument",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.76492,
+   "lon": 100.53829,
+   "source_url": "https://www.wikidata.org/wiki/Q2063737"
+  },
+  {
+   "id": "wd-Q1267646",
+   "city": "Bangkok",
+   "name": "Dusit Zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 13.7725,
+   "lon": 100.51639,
+   "source_url": "https://www.wikidata.org/wiki/Q1267646"
+  },
+  {
+   "id": "wd-Q949446",
+   "city": "Bangkok",
+   "name": "Krungthep Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.70107,
+   "lon": 100.49166,
+   "source_url": "https://www.wikidata.org/wiki/Q949446"
+  },
+  {
+   "id": "wd-Q1477699",
+   "city": "Bangkok",
+   "name": "Wat Bowonniwet Vihara",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.76035,
+   "lon": 100.49985,
+   "source_url": "https://www.wikidata.org/wiki/Q1477699"
+  },
+  {
+   "id": "wd-Q1926372",
+   "city": "Bangkok",
+   "name": "MBK Center",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 13.74556,
+   "lon": 100.53,
+   "source_url": "https://www.wikidata.org/wiki/Q1926372"
+  },
+  {
+   "id": "wd-Q1130188",
+   "city": "Bangkok",
+   "name": "Bangkok Art and Culture Centre",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.7467,
+   "lon": 100.53022,
+   "source_url": "https://www.wikidata.org/wiki/Q1130188"
+  },
+  {
+   "id": "wd-Q4921712",
+   "city": "Bangkok",
+   "name": "Wat Paknam Phasi Charoen",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.72196,
+   "lon": 100.47048,
+   "source_url": "https://www.wikidata.org/wiki/Q4921712"
+  },
+  {
+   "id": "wd-Q1545430",
+   "city": "Bangkok",
+   "name": "Wat Intharawihan",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.76687,
+   "lon": 100.50286,
+   "source_url": "https://www.wikidata.org/wiki/Q1545430"
+  },
+  {
+   "id": "wd-Q3270302",
+   "city": "Bangkok",
+   "name": "CentralWorld",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 13.74694,
+   "lon": 100.53972,
+   "source_url": "https://www.wikidata.org/wiki/Q3270302"
+  },
+  {
+   "id": "wd-Q648038",
+   "city": "Bangkok",
+   "name": "Pratunam Market",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 13.75083,
+   "lon": 100.54139,
+   "source_url": "https://www.wikidata.org/wiki/Q648038"
+  },
+  {
+   "id": "wd-Q1111480",
+   "city": "Bangkok",
+   "name": "Wat Yan Nawa",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.71733,
+   "lon": 100.51356,
+   "source_url": "https://www.wikidata.org/wiki/Q1111480"
+  },
+  {
+   "id": "wd-Q1477677",
+   "city": "Bangkok",
+   "name": "Wat Mahathat Yuwaratrangsarit",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.75536,
+   "lon": 100.49,
+   "source_url": "https://www.wikidata.org/wiki/Q1477677"
+  },
+  {
+   "id": "wd-Q1723648",
+   "city": "Bangkok",
+   "name": "Kanchanaphisek Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.63333,
+   "lon": 100.53833,
+   "source_url": "https://www.wikidata.org/wiki/Q1723648"
+  },
+  {
+   "id": "wd-Q1968373",
+   "city": "Bangkok",
+   "name": "National Art Gallery",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.75895,
+   "lon": 100.49384,
+   "source_url": "https://www.wikidata.org/wiki/Q1968373"
+  },
+  {
+   "id": "wd-Q1936390",
+   "city": "Bangkok",
+   "name": "Chatuchak Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 13.80806,
+   "lon": 100.55556,
+   "source_url": "https://www.wikidata.org/wiki/Q1936390"
+  },
+  {
+   "id": "wd-Q1519969",
+   "city": "Bangkok",
+   "name": "Memorial Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.73911,
+   "lon": 100.49819,
+   "source_url": "https://www.wikidata.org/wiki/Q1519969"
+  },
+  {
+   "id": "wd-Q1279344",
+   "city": "Bangkok",
+   "name": "Giant Swing",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 13.75183,
+   "lon": 100.50127,
+   "source_url": "https://www.wikidata.org/wiki/Q1279344"
+  },
+  {
+   "id": "wd-Q6761807",
+   "city": "Bangkok",
+   "name": "Sri Maha Mariamman Temple, Bangkok",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 13.7242,
+   "lon": 100.5229,
+   "source_url": "https://www.wikidata.org/wiki/Q6761807"
+  },
+  {
+   "id": "wd-Q2916351",
+   "city": "Bangkok",
+   "name": "Jim Thompson House",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 13.74917,
+   "lon": 100.52833,
+   "source_url": "https://www.wikidata.org/wiki/Q2916351"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 """Writes docs/CITY_DATA_CHECKLIST.md from the city data."""
 from .config import ROOT
 from .core.places import load_places
+from .core.world import is_home
 
 
 def main() -> None:
@@ -8,7 +9,7 @@ def main() -> None:
              "Open each link and compare. Fix the JSON in `data/cities/`, then set `verified` to true.",
              "Regenerate with `python -m payanam.checklist`. \"Unknown\" means no official source was found.", ""]
     city = None
-    for p in sorted(load_places().values(), key=lambda p: (p.city, p.name)):
+    for p in sorted((p for p in load_places().values() if is_home(p.city)), key=lambda p: (p.city, p.name)):
         if p.city != city:
             city = p.city
             lines += [f"## {city}", ""]

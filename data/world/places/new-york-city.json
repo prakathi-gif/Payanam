@@ -1,0 +1,407 @@
+{
+ "city": "New York City",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q9202",
+   "city": "New York City",
+   "name": "Statue of Liberty",
+   "type": "history",
+   "outdoor": true,
+   "lat": 40.68921,
+   "lon": -74.04443,
+   "source_url": "https://www.wikidata.org/wiki/Q9202"
+  },
+  {
+   "id": "wd-Q9188",
+   "city": "New York City",
+   "name": "Empire State Building",
+   "type": "landmark",
+   "outdoor": false,
+   "lat": 40.74833,
+   "lon": -73.98556,
+   "source_url": "https://www.wikidata.org/wiki/Q9188"
+  },
+  {
+   "id": "wd-Q160236",
+   "city": "New York City",
+   "name": "Metropolitan Museum of Art",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.77944,
+   "lon": -73.96333,
+   "source_url": "https://www.wikidata.org/wiki/Q160236"
+  },
+  {
+   "id": "wd-Q160409",
+   "city": "New York City",
+   "name": "Central Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.7825,
+   "lon": -73.96611,
+   "source_url": "https://www.wikidata.org/wiki/Q160409"
+  },
+  {
+   "id": "wd-Q125006",
+   "city": "New York City",
+   "name": "Brooklyn Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.70567,
+   "lon": -73.99633,
+   "source_url": "https://www.wikidata.org/wiki/Q125006"
+  },
+  {
+   "id": "wd-Q11274",
+   "city": "New York City",
+   "name": "Chrysler Building",
+   "type": "landmark",
+   "outdoor": false,
+   "lat": 40.75143,
+   "lon": -73.97572,
+   "source_url": "https://www.wikidata.org/wiki/Q11274"
+  },
+  {
+   "id": "wd-Q11245",
+   "city": "New York City",
+   "name": "One World Trade Center",
+   "type": "landmark",
+   "outdoor": false,
+   "lat": 40.713,
+   "lon": -74.0135,
+   "source_url": "https://www.wikidata.org/wiki/Q11245"
+  },
+  {
+   "id": "wd-Q11259",
+   "city": "New York City",
+   "name": "Times Square",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.7575,
+   "lon": -73.98583,
+   "source_url": "https://www.wikidata.org/wiki/Q11259"
+  },
+  {
+   "id": "wd-Q188740",
+   "city": "New York City",
+   "name": "Museum of Modern Art",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.76144,
+   "lon": -73.97761,
+   "source_url": "https://www.wikidata.org/wiki/Q188740"
+  },
+  {
+   "id": "wd-Q201469",
+   "city": "New York City",
+   "name": "Solomon R. Guggenheim Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.78306,
+   "lon": -73.95889,
+   "source_url": "https://www.wikidata.org/wiki/Q201469"
+  },
+  {
+   "id": "wd-Q217717",
+   "city": "New York City",
+   "name": "American Museum of Natural History",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.78083,
+   "lon": -73.97444,
+   "source_url": "https://www.wikidata.org/wiki/Q217717"
+  },
+  {
+   "id": "wd-Q125673",
+   "city": "New York City",
+   "name": "Verrazzano-Narrows Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.60639,
+   "lon": -74.04556,
+   "source_url": "https://www.wikidata.org/wiki/Q125673"
+  },
+  {
+   "id": "wd-Q109858",
+   "city": "New York City",
+   "name": "Fifth Avenue",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 40.77408,
+   "lon": -73.96586,
+   "source_url": "https://www.wikidata.org/wiki/Q109858"
+  },
+  {
+   "id": "wd-Q125821",
+   "city": "New York City",
+   "name": "George Washington Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.85167,
+   "lon": -73.9525,
+   "source_url": "https://www.wikidata.org/wiki/Q125821"
+  },
+  {
+   "id": "wd-Q628201",
+   "city": "New York City",
+   "name": "Coney Island",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.575,
+   "lon": -73.9825,
+   "source_url": "https://www.wikidata.org/wiki/Q628201"
+  },
+  {
+   "id": "wd-Q632682",
+   "city": "New York City",
+   "name": "Brooklyn Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.67121,
+   "lon": -73.96363,
+   "source_url": "https://www.wikidata.org/wiki/Q632682"
+  },
+  {
+   "id": "wd-Q11277",
+   "city": "New York City",
+   "name": "Rockefeller Center",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 40.75861,
+   "lon": -73.97919,
+   "source_url": "https://www.wikidata.org/wiki/Q11277"
+  },
+  {
+   "id": "wd-Q125050",
+   "city": "New York City",
+   "name": "Manhattan Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.70722,
+   "lon": -73.99083,
+   "source_url": "https://www.wikidata.org/wiki/Q125050"
+  },
+  {
+   "id": "wd-Q624556",
+   "city": "New York City",
+   "name": "St. Patrick's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 40.75861,
+   "lon": -73.97639,
+   "source_url": "https://www.wikidata.org/wiki/Q624556"
+  },
+  {
+   "id": "wd-Q739792",
+   "city": "New York City",
+   "name": "Bronx Zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.85028,
+   "lon": -73.87833,
+   "source_url": "https://www.wikidata.org/wiki/Q739792"
+  },
+  {
+   "id": "wd-Q1136137",
+   "city": "New York City",
+   "name": "National September 11 Memorial & Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.71139,
+   "lon": -74.01361,
+   "source_url": "https://www.wikidata.org/wiki/Q1136137"
+  },
+  {
+   "id": "wd-Q125068",
+   "city": "New York City",
+   "name": "Williamsburg Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.713,
+   "lon": -73.97,
+   "source_url": "https://www.wikidata.org/wiki/Q125068"
+  },
+  {
+   "id": "wd-Q745296",
+   "city": "New York City",
+   "name": "Flushing Meadows–Corona Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.74375,
+   "lon": -73.84479,
+   "source_url": "https://www.wikidata.org/wiki/Q745296"
+  },
+  {
+   "id": "wd-Q109849",
+   "city": "New York City",
+   "name": "Madison Avenue",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.7775,
+   "lon": -73.96139,
+   "source_url": "https://www.wikidata.org/wiki/Q109849"
+  },
+  {
+   "id": "wd-Q13689",
+   "city": "New York City",
+   "name": "The Battery",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.70361,
+   "lon": -74.01611,
+   "source_url": "https://www.wikidata.org/wiki/Q13689"
+  },
+  {
+   "id": "wd-Q125157",
+   "city": "New York City",
+   "name": "Queensboro Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.75694,
+   "lon": -73.95472,
+   "source_url": "https://www.wikidata.org/wiki/Q125157"
+  },
+  {
+   "id": "wd-Q1049632",
+   "city": "New York City",
+   "name": "Prospect Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.66143,
+   "lon": -73.97035,
+   "source_url": "https://www.wikidata.org/wiki/Q1049632"
+  },
+  {
+   "id": "wd-Q866896",
+   "city": "New York City",
+   "name": "Trinity Church",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 40.70801,
+   "lon": -74.01221,
+   "source_url": "https://www.wikidata.org/wiki/Q866896"
+  },
+  {
+   "id": "wd-Q110000",
+   "city": "New York City",
+   "name": "Madison Square and Madison Square Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.74222,
+   "lon": -73.98806,
+   "source_url": "https://www.wikidata.org/wiki/Q110000"
+  },
+  {
+   "id": "wd-Q639791",
+   "city": "New York City",
+   "name": "Whitney Museum of American Art",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.7396,
+   "lon": -74.0089,
+   "source_url": "https://www.wikidata.org/wiki/Q639791"
+  },
+  {
+   "id": "wd-Q109711",
+   "city": "New York City",
+   "name": "Park Avenue",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.7786,
+   "lon": -73.9584,
+   "source_url": "https://www.wikidata.org/wiki/Q109711"
+  },
+  {
+   "id": "wd-Q717956",
+   "city": "New York City",
+   "name": "Unisphere",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.74639,
+   "lon": -73.845,
+   "source_url": "https://www.wikidata.org/wiki/Q717956"
+  },
+  {
+   "id": "wd-Q682827",
+   "city": "New York City",
+   "name": "The Frick Collection",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.77111,
+   "lon": -73.96722,
+   "source_url": "https://www.wikidata.org/wiki/Q682827"
+  },
+  {
+   "id": "wd-Q909592",
+   "city": "New York City",
+   "name": "Washington Square Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.73083,
+   "lon": -73.99778,
+   "source_url": "https://www.wikidata.org/wiki/Q909592"
+  },
+  {
+   "id": "wd-Q110007",
+   "city": "New York City",
+   "name": "Union Square",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 40.73556,
+   "lon": -73.99056,
+   "source_url": "https://www.wikidata.org/wiki/Q110007"
+  },
+  {
+   "id": "wd-Q1351288",
+   "city": "New York City",
+   "name": "USS Intrepid",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.7648,
+   "lon": -74.001,
+   "source_url": "https://www.wikidata.org/wiki/Q1351288"
+  },
+  {
+   "id": "wd-Q1478423",
+   "city": "New York City",
+   "name": "The Morgan Library & Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 40.7488,
+   "lon": -73.98156,
+   "source_url": "https://www.wikidata.org/wiki/Q1478423"
+  },
+  {
+   "id": "wd-Q109739",
+   "city": "New York City",
+   "name": "Lexington Avenue",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.77322,
+   "lon": -73.96021,
+   "source_url": "https://www.wikidata.org/wiki/Q109739"
+  },
+  {
+   "id": "wd-Q109873",
+   "city": "New York City",
+   "name": "Sixth Avenue",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 40.74278,
+   "lon": -73.99278,
+   "source_url": "https://www.wikidata.org/wiki/Q109873"
+  },
+  {
+   "id": "wd-Q865655",
+   "city": "New York City",
+   "name": "Cathedral of St. John the Divine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 40.8036,
+   "lon": -73.9617,
+   "source_url": "https://www.wikidata.org/wiki/Q865655"
+  }
+ ]
+}

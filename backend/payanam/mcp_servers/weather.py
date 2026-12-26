@@ -6,6 +6,7 @@ from typing import Any
 from mcp.server import MCPServer
 
 from ..config import DATA, mode
+from ..core import world
 from .http import ApiError, get_json
 
 URL = "https://api.open-meteo.com/v1/forecast"
@@ -30,8 +31,8 @@ mcp = MCPServer("weather")
 def daily_forecast(city: str, day: date) -> dict[str, Any]:
     """Forecast for one city on one day, and whether outdoor plans are at risk."""
     key = city.strip().lower()
-    if key not in CITIES:
-        raise ValueError(f"unknown city, choose from {', '.join(sorted(CITIES))}")
+    if key not in CITIES and world.find(key) is None:
+        raise ValueError("unknown city")
     reason = None
     if mode() == "live":
         try:
@@ -59,9 +60,9 @@ def _live(key: str) -> dict:
 
 
 def fetch(key: str) -> dict:
-    lat, lon = CITIES[key]
+    lat, lon = CITIES.get(key) or (world.find(key).lat, world.find(key).lon)
     raw = get_json(URL, {"latitude": lat, "longitude": lon, "daily": ",".join(FIELDS),
-                         "timezone": "Asia/Kolkata", "forecast_days": 16})
+                         "timezone": "auto", "forecast_days": 16})
     if not isinstance(raw, dict) or "time" not in raw.get("daily", {}):
         raise ApiError("the forecast has an unexpected format")
     return raw

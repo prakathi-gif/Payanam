@@ -1,0 +1,407 @@
+{
+ "city": "Tokyo",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q1030463",
+   "city": "Tokyo",
+   "name": "Mode Gakuen Cocoon Tower",
+   "type": "landmark",
+   "outdoor": false,
+   "lat": 35.69167,
+   "lon": 139.69694,
+   "source_url": "https://www.wikidata.org/wiki/Q1030463"
+  },
+  {
+   "id": "wd-Q57965",
+   "city": "Tokyo",
+   "name": "Tokyo Skytree",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 35.71006,
+   "lon": 139.81072,
+   "source_url": "https://www.wikidata.org/wiki/Q57965"
+  },
+  {
+   "id": "wd-Q183536",
+   "city": "Tokyo",
+   "name": "Tokyo Tower",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 35.65861,
+   "lon": 139.74556,
+   "source_url": "https://www.wikidata.org/wiki/Q183536"
+  },
+  {
+   "id": "wd-Q653433",
+   "city": "Tokyo",
+   "name": "Tokyo National Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.71889,
+   "lon": 139.77639,
+   "source_url": "https://www.wikidata.org/wiki/Q653433"
+  },
+  {
+   "id": "wd-Q242803",
+   "city": "Tokyo",
+   "name": "Yasukuni Shrine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.69396,
+   "lon": 139.74269,
+   "source_url": "https://www.wikidata.org/wiki/Q242803"
+  },
+  {
+   "id": "wd-Q500681",
+   "city": "Tokyo",
+   "name": "Tokyo Imperial Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 35.6825,
+   "lon": 139.7521,
+   "source_url": "https://www.wikidata.org/wiki/Q500681"
+  },
+  {
+   "id": "wd-Q843997",
+   "city": "Tokyo",
+   "name": "Tokyo Disneyland",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.63278,
+   "lon": 139.88056,
+   "source_url": "https://www.wikidata.org/wiki/Q843997"
+  },
+  {
+   "id": "wd-Q746216",
+   "city": "Tokyo",
+   "name": "Ueno Imperial Grant Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.71222,
+   "lon": 139.77111,
+   "source_url": "https://www.wikidata.org/wiki/Q746216"
+  },
+  {
+   "id": "wd-Q1362629",
+   "city": "Tokyo",
+   "name": "National Museum of Western Art",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.71536,
+   "lon": 139.77585,
+   "source_url": "https://www.wikidata.org/wiki/Q1362629"
+  },
+  {
+   "id": "wd-Q287165",
+   "city": "Tokyo",
+   "name": "Meiji Jingū",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.67611,
+   "lon": 139.69917,
+   "source_url": "https://www.wikidata.org/wiki/Q287165"
+  },
+  {
+   "id": "wd-Q605492",
+   "city": "Tokyo",
+   "name": "Tokyo Disney Resort",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.62972,
+   "lon": 139.88278,
+   "source_url": "https://www.wikidata.org/wiki/Q605492"
+  },
+  {
+   "id": "wd-Q615183",
+   "city": "Tokyo",
+   "name": "Sensō-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.71456,
+   "lon": 139.79664,
+   "source_url": "https://www.wikidata.org/wiki/Q615183"
+  },
+  {
+   "id": "wd-Q1710283",
+   "city": "Tokyo",
+   "name": "Tokyo Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.66814,
+   "lon": 139.6765,
+   "source_url": "https://www.wikidata.org/wiki/Q1710283"
+  },
+  {
+   "id": "wd-Q1046736",
+   "city": "Tokyo",
+   "name": "Rainbow Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 35.63639,
+   "lon": 139.76361,
+   "source_url": "https://www.wikidata.org/wiki/Q1046736"
+  },
+  {
+   "id": "wd-Q947907",
+   "city": "Tokyo",
+   "name": "Ghibli Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.69623,
+   "lon": 139.57043,
+   "source_url": "https://www.wikidata.org/wiki/Q947907"
+  },
+  {
+   "id": "wd-Q1193480",
+   "city": "Tokyo",
+   "name": "St. Mary's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.71417,
+   "lon": 139.72667,
+   "source_url": "https://www.wikidata.org/wiki/Q1193480"
+  },
+  {
+   "id": "wd-Q1362638",
+   "city": "Tokyo",
+   "name": "National Art Center, Tokyo",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.66528,
+   "lon": 139.72634,
+   "source_url": "https://www.wikidata.org/wiki/Q1362638"
+  },
+  {
+   "id": "wd-Q1338856",
+   "city": "Tokyo",
+   "name": "National Diet Building",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 35.67571,
+   "lon": 139.74481,
+   "source_url": "https://www.wikidata.org/wiki/Q1338856"
+  },
+  {
+   "id": "wd-Q1204253",
+   "city": "Tokyo",
+   "name": "Yoyogi Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.67198,
+   "lon": 139.69769,
+   "source_url": "https://www.wikidata.org/wiki/Q1204253"
+  },
+  {
+   "id": "wd-Q162722",
+   "city": "Tokyo",
+   "name": "Ueno Zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.7175,
+   "lon": 139.77139,
+   "source_url": "https://www.wikidata.org/wiki/Q162722"
+  },
+  {
+   "id": "wd-Q555255",
+   "city": "Tokyo",
+   "name": "Akasaka Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 35.68,
+   "lon": 139.72861,
+   "source_url": "https://www.wikidata.org/wiki/Q555255"
+  },
+  {
+   "id": "wd-Q510109",
+   "city": "Tokyo",
+   "name": "Daigo Fukuryū Maru",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.651,
+   "lon": 139.8263,
+   "source_url": "https://www.wikidata.org/wiki/Q510109"
+  },
+  {
+   "id": "wd-Q74940",
+   "city": "Tokyo",
+   "name": "National Museum of Nature and Science",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.71632,
+   "lon": 139.77654,
+   "source_url": "https://www.wikidata.org/wiki/Q74940"
+  },
+  {
+   "id": "wd-Q776863",
+   "city": "Tokyo",
+   "name": "Shinjuku Gyoen",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.68717,
+   "lon": 139.71064,
+   "source_url": "https://www.wikidata.org/wiki/Q776863"
+  },
+  {
+   "id": "wd-Q1359908",
+   "city": "Tokyo",
+   "name": "The National Museum of Modern Art",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.69055,
+   "lon": 139.75464,
+   "source_url": "https://www.wikidata.org/wiki/Q1359908"
+  },
+  {
+   "id": "wd-Q1359892",
+   "city": "Tokyo",
+   "name": "Tokyo International Forum",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.67694,
+   "lon": 139.76417,
+   "source_url": "https://www.wikidata.org/wiki/Q1359892"
+  },
+  {
+   "id": "wd-Q2090752",
+   "city": "Tokyo",
+   "name": "NTT Docomo Yoyogi Building",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 35.68436,
+   "lon": 139.70325,
+   "source_url": "https://www.wikidata.org/wiki/Q2090752"
+  },
+  {
+   "id": "wd-Q1202341",
+   "city": "Tokyo",
+   "name": "Tokyo DisneySea",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.62667,
+   "lon": 139.88806,
+   "source_url": "https://www.wikidata.org/wiki/Q1202341"
+  },
+  {
+   "id": "wd-Q1200884",
+   "city": "Tokyo",
+   "name": "Inokashira Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.69829,
+   "lon": 139.57147,
+   "source_url": "https://www.wikidata.org/wiki/Q1200884"
+  },
+  {
+   "id": "wd-Q1038727",
+   "city": "Tokyo",
+   "name": "Kasai Rinkai Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.64286,
+   "lon": 139.86257,
+   "source_url": "https://www.wikidata.org/wiki/Q1038727"
+  },
+  {
+   "id": "wd-Q1033333",
+   "city": "Tokyo",
+   "name": "Hamarikyu Gardens",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.66,
+   "lon": 139.762,
+   "source_url": "https://www.wikidata.org/wiki/Q1033333"
+  },
+  {
+   "id": "wd-Q1205090",
+   "city": "Tokyo",
+   "name": "Omotesandō",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 35.66513,
+   "lon": 139.71248,
+   "source_url": "https://www.wikidata.org/wiki/Q1205090"
+  },
+  {
+   "id": "wd-Q864957",
+   "city": "Tokyo",
+   "name": "Tokyo Metropolitan Art Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.7172,
+   "lon": 139.773,
+   "source_url": "https://www.wikidata.org/wiki/Q864957"
+  },
+  {
+   "id": "wd-Q11431452",
+   "city": "Tokyo",
+   "name": "Yumenoshima Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 35.65075,
+   "lon": 139.82556,
+   "source_url": "https://www.wikidata.org/wiki/Q11431452"
+  },
+  {
+   "id": "wd-Q1191042",
+   "city": "Tokyo",
+   "name": "Edo-Tokyo Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.69639,
+   "lon": 139.79608,
+   "source_url": "https://www.wikidata.org/wiki/Q1191042"
+  },
+  {
+   "id": "wd-Q656957",
+   "city": "Tokyo",
+   "name": "Miraikan",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.61917,
+   "lon": 139.77667,
+   "source_url": "https://www.wikidata.org/wiki/Q656957"
+  },
+  {
+   "id": "wd-Q913808",
+   "city": "Tokyo",
+   "name": "Artizon Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.67889,
+   "lon": 139.77194,
+   "source_url": "https://www.wikidata.org/wiki/Q913808"
+  },
+  {
+   "id": "wd-Q1051229",
+   "city": "Tokyo",
+   "name": "Edo-Tokyo Open Air Architectural Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.71582,
+   "lon": 139.51261,
+   "source_url": "https://www.wikidata.org/wiki/Q1051229"
+  },
+  {
+   "id": "wd-Q670049",
+   "city": "Tokyo",
+   "name": "Asakusa Shrine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.71514,
+   "lon": 139.79744,
+   "source_url": "https://www.wikidata.org/wiki/Q670049"
+  },
+  {
+   "id": "wd-Q865607",
+   "city": "Tokyo",
+   "name": "Currency Museum of the Bank of Japan",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.68537,
+   "lon": 139.7718,
+   "source_url": "https://www.wikidata.org/wiki/Q865607"
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+{
+ "city": "Paris",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q243",
+   "city": "Paris",
+   "name": "Eiffel Tower",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.8583,
+   "lon": 2.29448,
+   "source_url": "https://www.wikidata.org/wiki/Q243"
+  },
+  {
+   "id": "wd-Q19675",
+   "city": "Paris",
+   "name": "Louvre",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.86111,
+   "lon": 2.33583,
+   "source_url": "https://www.wikidata.org/wiki/Q19675"
+  },
+  {
+   "id": "wd-Q2981",
+   "city": "Paris",
+   "name": "Notre-Dame de Paris",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 48.853,
+   "lon": 2.3498,
+   "source_url": "https://www.wikidata.org/wiki/Q2981"
+  },
+  {
+   "id": "wd-Q23402",
+   "city": "Paris",
+   "name": "Musée d'Orsay",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.85997,
+   "lon": 2.32653,
+   "source_url": "https://www.wikidata.org/wiki/Q23402"
+  },
+  {
+   "id": "wd-Q550",
+   "city": "Paris",
+   "name": "Avenue des Champs-Élysées",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.86967,
+   "lon": 2.30786,
+   "source_url": "https://www.wikidata.org/wiki/Q550"
+  },
+  {
+   "id": "wd-Q64436",
+   "city": "Paris",
+   "name": "Arc de Triomphe",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.87378,
+   "lon": 2.29504,
+   "source_url": "https://www.wikidata.org/wiki/Q64436"
+  },
+  {
+   "id": "wd-Q187840",
+   "city": "Paris",
+   "name": "Palais Garnier",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.87194,
+   "lon": 2.33167,
+   "source_url": "https://www.wikidata.org/wiki/Q187840"
+  },
+  {
+   "id": "wd-Q189503",
+   "city": "Paris",
+   "name": "Place de la Concorde",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.86563,
+   "lon": 2.32124,
+   "source_url": "https://www.wikidata.org/wiki/Q189503"
+  },
+  {
+   "id": "wd-Q188856",
+   "city": "Paris",
+   "name": "Panthéon",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 48.8462,
+   "lon": 2.34611,
+   "source_url": "https://www.wikidata.org/wiki/Q188856"
+  },
+  {
+   "id": "wd-Q28785",
+   "city": "Paris",
+   "name": "Sacré-Cœur",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 48.88665,
+   "lon": 2.34295,
+   "source_url": "https://www.wikidata.org/wiki/Q28785"
+  },
+  {
+   "id": "wd-Q184407",
+   "city": "Paris",
+   "name": "Basilica of Saint-Denis",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 48.93556,
+   "lon": 2.35972,
+   "source_url": "https://www.wikidata.org/wiki/Q184407"
+  },
+  {
+   "id": "wd-Q217925",
+   "city": "Paris",
+   "name": "Champ de Mars",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 48.85613,
+   "lon": 2.29803,
+   "source_url": "https://www.wikidata.org/wiki/Q217925"
+  },
+  {
+   "id": "wd-Q329852",
+   "city": "Paris",
+   "name": "Luxembourg Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.84833,
+   "lon": 2.3375,
+   "source_url": "https://www.wikidata.org/wiki/Q329852"
+  },
+  {
+   "id": "wd-Q1538826",
+   "city": "Paris",
+   "name": "Musée des Arts et Métiers",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.86611,
+   "lon": 2.35528,
+   "source_url": "https://www.wikidata.org/wiki/Q1538826"
+  },
+  {
+   "id": "wd-Q309458",
+   "city": "Paris",
+   "name": "Jardin du Luxembourg",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 48.84694,
+   "lon": 2.33722,
+   "source_url": "https://www.wikidata.org/wiki/Q309458"
+  },
+  {
+   "id": "wd-Q216357",
+   "city": "Paris",
+   "name": "Grande Arche",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.8928,
+   "lon": 2.23583,
+   "source_url": "https://www.wikidata.org/wiki/Q216357"
+  },
+  {
+   "id": "wd-Q329948",
+   "city": "Paris",
+   "name": "Palais-Royal",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.86333,
+   "lon": 2.33694,
+   "source_url": "https://www.wikidata.org/wiki/Q329948"
+  },
+  {
+   "id": "wd-Q209626",
+   "city": "Paris",
+   "name": "Bois de Boulogne",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 48.86472,
+   "lon": 2.25083,
+   "source_url": "https://www.wikidata.org/wiki/Q209626"
+  },
+  {
+   "id": "wd-Q820892",
+   "city": "Paris",
+   "name": "Petit Palais",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.86603,
+   "lon": 2.31456,
+   "source_url": "https://www.wikidata.org/wiki/Q820892"
+  },
+  {
+   "id": "wd-Q28924",
+   "city": "Paris",
+   "name": "Catacombs of Paris",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.83397,
+   "lon": 2.33245,
+   "source_url": "https://www.wikidata.org/wiki/Q28924"
+  },
+  {
+   "id": "wd-Q392564",
+   "city": "Paris",
+   "name": "Grand Mosque of Paris",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 48.84194,
+   "lon": 2.355,
+   "source_url": "https://www.wikidata.org/wiki/Q392564"
+  },
+  {
+   "id": "wd-Q271639",
+   "city": "Paris",
+   "name": "Bois de Vincennes",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 48.82806,
+   "lon": 2.43306,
+   "source_url": "https://www.wikidata.org/wiki/Q271639"
+  },
+  {
+   "id": "wd-Q330564",
+   "city": "Paris",
+   "name": "La Madeleine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 48.87,
+   "lon": 2.32444,
+   "source_url": "https://www.wikidata.org/wiki/Q330564"
+  },
+  {
+   "id": "wd-Q270273",
+   "city": "Paris",
+   "name": "Lutetia",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.85472,
+   "lon": 2.3475,
+   "source_url": "https://www.wikidata.org/wiki/Q270273"
+  },
+  {
+   "id": "wd-Q390418",
+   "city": "Paris",
+   "name": "Pont Alexandre III",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.86361,
+   "lon": 2.31361,
+   "source_url": "https://www.wikidata.org/wiki/Q390418"
+  },
+  {
+   "id": "wd-Q335277",
+   "city": "Paris",
+   "name": "Pont Neuf",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.8575,
+   "lon": 2.34167,
+   "source_url": "https://www.wikidata.org/wiki/Q335277"
+  },
+  {
+   "id": "wd-Q936633",
+   "city": "Paris",
+   "name": "Palais Bourbon",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.86207,
+   "lon": 2.31868,
+   "source_url": "https://www.wikidata.org/wiki/Q936633"
+  },
+  {
+   "id": "wd-Q778784",
+   "city": "Paris",
+   "name": "Place de la Bastille",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.85314,
+   "lon": 2.36911,
+   "source_url": "https://www.wikidata.org/wiki/Q778784"
+  },
+  {
+   "id": "wd-Q643520",
+   "city": "Paris",
+   "name": "Place Vendôme",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.8675,
+   "lon": 2.32944,
+   "source_url": "https://www.wikidata.org/wiki/Q643520"
+  },
+  {
+   "id": "wd-Q390243",
+   "city": "Paris",
+   "name": "Place Charles-de-Gaulle",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.87389,
+   "lon": 2.29472,
+   "source_url": "https://www.wikidata.org/wiki/Q390243"
+  },
+  {
+   "id": "wd-Q273593",
+   "city": "Paris",
+   "name": "Beaux-Arts de Paris",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.85681,
+   "lon": 2.33328,
+   "source_url": "https://www.wikidata.org/wiki/Q273593"
+  },
+  {
+   "id": "wd-Q663673",
+   "city": "Paris",
+   "name": "Château de Vincennes",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.84278,
+   "lon": 2.43583,
+   "source_url": "https://www.wikidata.org/wiki/Q663673"
+  },
+  {
+   "id": "wd-Q638423",
+   "city": "Paris",
+   "name": "Opéra Bastille",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 48.85194,
+   "lon": 2.37056,
+   "source_url": "https://www.wikidata.org/wiki/Q638423"
+  },
+  {
+   "id": "wd-Q838691",
+   "city": "Paris",
+   "name": "Muséum national d'histoire naturelle",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.84222,
+   "lon": 2.35611,
+   "source_url": "https://www.wikidata.org/wiki/Q838691"
+  },
+  {
+   "id": "wd-Q857276",
+   "city": "Paris",
+   "name": "Musée d'art moderne de Paris",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.8643,
+   "lon": 2.2978,
+   "source_url": "https://www.wikidata.org/wiki/Q857276"
+  },
+  {
+   "id": "wd-Q631104",
+   "city": "Paris",
+   "name": "Arc de triomphe du Carrousel",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.86167,
+   "lon": 2.33278,
+   "source_url": "https://www.wikidata.org/wiki/Q631104"
+  },
+  {
+   "id": "wd-Q898629",
+   "city": "Paris",
+   "name": "Place des Vosges",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 48.85556,
+   "lon": 2.36556,
+   "source_url": "https://www.wikidata.org/wiki/Q898629"
+  },
+  {
+   "id": "wd-Q334186",
+   "city": "Paris",
+   "name": "Royal abbey of Saint-Germain-des-Prés",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 48.85389,
+   "lon": 2.33444,
+   "source_url": "https://www.wikidata.org/wiki/Q334186"
+  },
+  {
+   "id": "wd-Q1327886",
+   "city": "Paris",
+   "name": "Musée Marmottan Monet",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 48.85928,
+   "lon": 2.26738,
+   "source_url": "https://www.wikidata.org/wiki/Q1327886"
+  },
+  {
+   "id": "wd-Q1075988",
+   "city": "Paris",
+   "name": "Louvre Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 48.86103,
+   "lon": 2.33589,
+   "source_url": "https://www.wikidata.org/wiki/Q1075988"
+  }
+ ]
+}

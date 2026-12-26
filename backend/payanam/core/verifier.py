@@ -8,6 +8,7 @@ from .changes import blocked_by
 from .graph import in_cycle
 from .models import AGENT_FOR, Item, Problem, Trip
 from .places import Place
+from .world import first_night
 
 # Assumptions for local travel, not measurements.
 CITY_SPEED_KMH = 20
@@ -97,13 +98,15 @@ def _dependencies(trip, fail):
                 # fine until check-in shuts.
                 if parent.end > (item.latest_checkin or item.end):
                     fail("dependency", f"{parent_id} arrives after check-in closes at {item.id}", item)
+                elif item.source == "estimated" and first_night(parent.end) < item.start.date():
+                    fail("hotel_night", f"no hotel for the night of {first_night(parent.end):%d %b}", item)
             elif parent.end > item.start:
                 fail("dependency", f"{item.id} starts before {parent_id} ends", item)
 
 
 def _schedule(trip, fail):
     timed = sorted((i for i in trip.items if i.active and i.type != "hotel"),
-                   key=lambda i: (i.start, i.end))
+                   key=lambda i: (i.starts, i.ends))
     if not timed:
         return
     first_ride = next((i for i in timed if i.type == "transport"), None)
@@ -116,13 +119,13 @@ def _schedule(trip, fail):
         if previous:
             # Activities are easier to shift than a train, so blame those first.
             blame = previous if item.type == "transport" and previous.type == "activity" else item
-            gap = item.start - previous.end
+            gap = item.starts - previous.ends
             if gap < timedelta(0):
                 fail("overlap", f"{item.id} overlaps {previous.id}", blame)
             elif gap < timedelta(minutes=travel_minutes(previous, item)):
                 fail("travel_time", f"not enough time from {previous.id} to {item.id}", blame)
         here = item.city
-        if previous is None or item.end > previous.end:
+        if previous is None or item.ends > previous.ends:
             previous = item
 
 

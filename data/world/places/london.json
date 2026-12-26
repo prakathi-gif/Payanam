@@ -1,0 +1,407 @@
+{
+ "city": "London",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q6373",
+   "city": "London",
+   "name": "British Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.51944,
+   "lon": -0.12694,
+   "source_url": "https://www.wikidata.org/wiki/Q6373"
+  },
+  {
+   "id": "wd-Q42182",
+   "city": "London",
+   "name": "Buckingham Palace",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.501,
+   "lon": -0.142,
+   "source_url": "https://www.wikidata.org/wiki/Q42182"
+  },
+  {
+   "id": "wd-Q5933",
+   "city": "London",
+   "name": "Westminster Abbey",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 51.4994,
+   "lon": -0.12737,
+   "source_url": "https://www.wikidata.org/wiki/Q5933"
+  },
+  {
+   "id": "wd-Q62378",
+   "city": "London",
+   "name": "Tower of London",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.5082,
+   "lon": -0.0762,
+   "source_url": "https://www.wikidata.org/wiki/Q62378"
+  },
+  {
+   "id": "wd-Q41225",
+   "city": "London",
+   "name": "Big Ben",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.50067,
+   "lon": -0.12457,
+   "source_url": "https://www.wikidata.org/wiki/Q41225"
+  },
+  {
+   "id": "wd-Q83125",
+   "city": "London",
+   "name": "Tower Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.50556,
+   "lon": -0.07528,
+   "source_url": "https://www.wikidata.org/wiki/Q83125"
+  },
+  {
+   "id": "wd-Q62408",
+   "city": "London",
+   "name": "Palace of Westminster",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.49944,
+   "lon": -0.12417,
+   "source_url": "https://www.wikidata.org/wiki/Q62408"
+  },
+  {
+   "id": "wd-Q130206",
+   "city": "London",
+   "name": "London Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.50806,
+   "lon": -0.08778,
+   "source_url": "https://www.wikidata.org/wiki/Q130206"
+  },
+  {
+   "id": "wd-Q160659",
+   "city": "London",
+   "name": "London Eye",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.50333,
+   "lon": -0.11972,
+   "source_url": "https://www.wikidata.org/wiki/Q160659"
+  },
+  {
+   "id": "wd-Q173882",
+   "city": "London",
+   "name": "St Paul's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 51.51378,
+   "lon": -0.09831,
+   "source_url": "https://www.wikidata.org/wiki/Q173882"
+  },
+  {
+   "id": "wd-Q129143",
+   "city": "London",
+   "name": "Trafalgar Square",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.50806,
+   "lon": -0.12806,
+   "source_url": "https://www.wikidata.org/wiki/Q129143"
+  },
+  {
+   "id": "wd-Q180788",
+   "city": "London",
+   "name": "National Gallery",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.50889,
+   "lon": -0.12833,
+   "source_url": "https://www.wikidata.org/wiki/Q180788"
+  },
+  {
+   "id": "wd-Q186309",
+   "city": "London",
+   "name": "Madame Tussauds",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.52279,
+   "lon": -0.15517,
+   "source_url": "https://www.wikidata.org/wiki/Q186309"
+  },
+  {
+   "id": "wd-Q189960",
+   "city": "London",
+   "name": "Westminster",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 51.4995,
+   "lon": -0.1333,
+   "source_url": "https://www.wikidata.org/wiki/Q189960"
+  },
+  {
+   "id": "wd-Q123738",
+   "city": "London",
+   "name": "Hyde Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 51.50861,
+   "lon": -0.16361,
+   "source_url": "https://www.wikidata.org/wiki/Q123738"
+  },
+  {
+   "id": "wd-Q213322",
+   "city": "London",
+   "name": "Victoria and Albert Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.49685,
+   "lon": -0.17162,
+   "source_url": "https://www.wikidata.org/wiki/Q213322"
+  },
+  {
+   "id": "wd-Q193375",
+   "city": "London",
+   "name": "Tate Modern",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.50778,
+   "lon": -0.09944,
+   "source_url": "https://www.wikidata.org/wiki/Q193375"
+  },
+  {
+   "id": "wd-Q192988",
+   "city": "London",
+   "name": "Royal Observatory",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.47783,
+   "lon": -0.00139,
+   "source_url": "https://www.wikidata.org/wiki/Q192988"
+  },
+  {
+   "id": "wd-Q18536",
+   "city": "London",
+   "name": "The Shard",
+   "type": "landmark",
+   "outdoor": false,
+   "lat": 51.50444,
+   "lon": -0.08667,
+   "source_url": "https://www.wikidata.org/wiki/Q18536"
+  },
+  {
+   "id": "wd-Q55018",
+   "city": "London",
+   "name": "Royal Opera House",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.51306,
+   "lon": -0.12278,
+   "source_url": "https://www.wikidata.org/wiki/Q55018"
+  },
+  {
+   "id": "wd-Q309388",
+   "city": "London",
+   "name": "Natural History Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.49611,
+   "lon": -0.17611,
+   "source_url": "https://www.wikidata.org/wiki/Q309388"
+  },
+  {
+   "id": "wd-Q207385",
+   "city": "London",
+   "name": "Kensington Palace",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.50528,
+   "lon": -0.18833,
+   "source_url": "https://www.wikidata.org/wiki/Q207385"
+  },
+  {
+   "id": "wd-Q205666",
+   "city": "London",
+   "name": "Hampton Court Palace",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.4034,
+   "lon": -0.3375,
+   "source_url": "https://www.wikidata.org/wiki/Q205666"
+  },
+  {
+   "id": "wd-Q188617",
+   "city": "London",
+   "name": "Kew Gardens",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 51.47889,
+   "lon": -0.29361,
+   "source_url": "https://www.wikidata.org/wiki/Q188617"
+  },
+  {
+   "id": "wd-Q272162",
+   "city": "London",
+   "name": "St James's Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 51.50472,
+   "lon": -0.13778,
+   "source_url": "https://www.wikidata.org/wiki/Q272162"
+  },
+  {
+   "id": "wd-Q456960",
+   "city": "London",
+   "name": "Westminster Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.50083,
+   "lon": -0.12194,
+   "source_url": "https://www.wikidata.org/wiki/Q456960"
+  },
+  {
+   "id": "wd-Q674773",
+   "city": "London",
+   "name": "Science Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.4975,
+   "lon": -0.17472,
+   "source_url": "https://www.wikidata.org/wiki/Q674773"
+  },
+  {
+   "id": "wd-Q44057",
+   "city": "London",
+   "name": "Millennium Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.51017,
+   "lon": -0.09844,
+   "source_url": "https://www.wikidata.org/wiki/Q44057"
+  },
+  {
+   "id": "wd-Q238587",
+   "city": "London",
+   "name": "National Portrait Gallery",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.50944,
+   "lon": -0.12806,
+   "source_url": "https://www.wikidata.org/wiki/Q238587"
+  },
+  {
+   "id": "wd-Q332474",
+   "city": "London",
+   "name": "Harrods",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 51.49959,
+   "lon": -0.16352,
+   "source_url": "https://www.wikidata.org/wiki/Q332474"
+  },
+  {
+   "id": "wd-Q739364",
+   "city": "London",
+   "name": "Westminster Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 51.49583,
+   "lon": -0.13947,
+   "source_url": "https://www.wikidata.org/wiki/Q739364"
+  },
+  {
+   "id": "wd-Q209714",
+   "city": "London",
+   "name": "Oxford Street",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 51.51528,
+   "lon": -0.14194,
+   "source_url": "https://www.wikidata.org/wiki/Q209714"
+  },
+  {
+   "id": "wd-Q216185",
+   "city": "London",
+   "name": "Charing Cross",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.5073,
+   "lon": -0.12755,
+   "source_url": "https://www.wikidata.org/wiki/Q216185"
+  },
+  {
+   "id": "wd-Q216914",
+   "city": "London",
+   "name": "St James's Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 51.5025,
+   "lon": -0.135,
+   "source_url": "https://www.wikidata.org/wiki/Q216914"
+  },
+  {
+   "id": "wd-Q270263",
+   "city": "London",
+   "name": "London Zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 51.53556,
+   "lon": -0.15583,
+   "source_url": "https://www.wikidata.org/wiki/Q270263"
+  },
+  {
+   "id": "wd-Q171255",
+   "city": "London",
+   "name": "Cutty Sark",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.48278,
+   "lon": -0.00972,
+   "source_url": "https://www.wikidata.org/wiki/Q171255"
+  },
+  {
+   "id": "wd-Q739341",
+   "city": "London",
+   "name": "Regent's Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 51.53222,
+   "lon": -0.15667,
+   "source_url": "https://www.wikidata.org/wiki/Q739341"
+  },
+  {
+   "id": "wd-Q270920",
+   "city": "London",
+   "name": "Royal Academy of Arts",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 51.50917,
+   "lon": -0.13944,
+   "source_url": "https://www.wikidata.org/wiki/Q270920"
+  },
+  {
+   "id": "wd-Q848912",
+   "city": "London",
+   "name": "Leicester Square",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.51028,
+   "lon": -0.13028,
+   "source_url": "https://www.wikidata.org/wiki/Q848912"
+  },
+  {
+   "id": "wd-Q501003",
+   "city": "London",
+   "name": "Waterloo Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 51.50861,
+   "lon": -0.11694,
+   "source_url": "https://www.wikidata.org/wiki/Q501003"
+  }
+ ]
+}

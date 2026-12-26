@@ -1,0 +1,87 @@
+{
+ "city": "Denpasar",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q515253",
+   "city": "Denpasar",
+   "name": "Tanah Lot",
+   "type": "temple",
+   "outdoor": false,
+   "lat": -8.62114,
+   "lon": 115.08675,
+   "source_url": "https://www.wikidata.org/wiki/Q515253"
+  },
+  {
+   "id": "wd-Q1789991",
+   "city": "Denpasar",
+   "name": "Sanur Beach",
+   "type": "nature",
+   "outdoor": true,
+   "lat": -8.68333,
+   "lon": 115.26667,
+   "source_url": "https://www.wikidata.org/wiki/Q1789991"
+  },
+  {
+   "id": "wd-Q1028566",
+   "city": "Denpasar",
+   "name": "Pura Taman Ayun",
+   "type": "temple",
+   "outdoor": false,
+   "lat": -8.54161,
+   "lon": 115.1726,
+   "source_url": "https://www.wikidata.org/wiki/Q1028566"
+  },
+  {
+   "id": "wd-Q1992789",
+   "city": "Denpasar",
+   "name": "Bali Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": -8.6575,
+   "lon": 115.21853,
+   "source_url": "https://www.wikidata.org/wiki/Q1992789"
+  },
+  {
+   "id": "wd-Q4848938",
+   "city": "Denpasar",
+   "name": "Bajra Sandhi Monument",
+   "type": "museum",
+   "outdoor": false,
+   "lat": -8.67167,
+   "lon": 115.23389,
+   "source_url": "https://www.wikidata.org/wiki/Q4848938"
+  },
+  {
+   "id": "wd-Q15071570",
+   "city": "Denpasar",
+   "name": "Bali Mandara Toll Road",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": -8.76649,
+   "lon": 115.19723,
+   "source_url": "https://www.wikidata.org/wiki/Q15071570"
+  },
+  {
+   "id": "wd-Q19745990",
+   "city": "Denpasar",
+   "name": "Holy Spirit Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": -8.67402,
+   "lon": 115.22985,
+   "source_url": "https://www.wikidata.org/wiki/Q19745990"
+  },
+  {
+   "id": "wd-Q48730124",
+   "city": "Denpasar",
+   "name": "Pura Maospahit",
+   "type": "temple",
+   "outdoor": false,
+   "lat": -8.65379,
+   "lon": 115.21009,
+   "source_url": "https://www.wikidata.org/wiki/Q48730124"
+  }
+ ]
+}

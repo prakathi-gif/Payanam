@@ -8,15 +8,19 @@ from pydantic import BaseModel, Field, field_validator
 
 from ..config import setting
 from ..core.models import Strict
+from ..core import world
 from ..core.places import load_places
 from ..llm.provider import LLM, LLMUnavailable
+from ..mcp_servers.http import ApiError
 from .base import SAFETY, data
 
-CITIES = ["Coimbatore", "Madurai", "Rameswaram", "Chennai", "Kochi"]
+CITIES = world.HOME
+IDEAS = ["Singapore", "Dubai", "Paris", "Tokyo", "London"]
 AIRPORTS = {"CJB": "Coimbatore", "IXM": "Madurai", "MAA": "Chennai", "COK": "Kochi"}
-TYPES = ["temple", "museum", "nature", "history", "shopping", "food"]
+TYPES = ["temple", "museum", "nature", "history", "shopping", "food", "landmark"]
 MAX_LENGTH = 1000
-MAX_DAYS = 3
+MAX_DAYS = 10
+MAX_CITIES = 5
 Mode = Literal["train", "bus", "flight"]
 
 
@@ -31,7 +35,7 @@ class Extracted(BaseModel):
     elderly: int | None
     accessibility: str | None
     budget: float | None
-    likes: list[Literal["temple", "museum", "nature", "history", "shopping", "food"]]
+    likes: list[Literal["temple", "museum", "nature", "history", "shopping", "food", "landmark"]]
     must_visit: list[str]
     avoid: list[str]
     forbidden_modes: list[Mode]
@@ -66,23 +70,36 @@ class Brief(Strict):
     @field_validator("origin")
     @classmethod
     def known_origin(cls, value):
-        if value is not None and value not in CITIES:
-            raise ValueError(f"we only cover {', '.join(CITIES)}")
-        return value
+        return None if value is None else known_city(value)
 
     @field_validator("destinations")
     @classmethod
     def known_destinations(cls, value):
-        if any(v not in CITIES for v in value):
-            raise ValueError(f"we only cover {', '.join(CITIES)}")
-        return list(dict.fromkeys(value))
+        return list(dict.fromkeys(known_city(v) for v in value))
 
     @field_validator("must_visit")
     @classmethod
     def known_places(cls, value):
-        if any(v not in load_places() for v in value):
+        if value and set(value) - set(load_places()):
             raise ValueError("unknown place")
         return value
+
+
+def known_city(name: str) -> str:
+    city = world.find(name)
+    if city is None:
+        raise ValueError(f"we could not find a city called {name[:40]}")
+    return city.name
+
+
+def look_up(cities: list[str]) -> None:
+    """Get the sights of new cities, so must-visit wishes can be matched."""
+    for c in cities:
+        if not world.is_home(c):
+            try:
+                world.places_of(c)
+            except ApiError:
+                pass  # planning tries again, and says so if it still fails
 
 
 def understand(llm: LLM, text: str, today: date) -> Brief:
@@ -96,7 +113,8 @@ def understand(llm: LLM, text: str, today: date) -> Brief:
         found = llm.ask("request", (
             "Extract trip details as JSON. Copy only what the traveller said. Use null or an empty list for "
             "anything not said; never guess. budget is the total in rupees. likes are place types. avoid and "
-            "must_visit are the traveller's own words. start_date is YYYY-MM-DD; today is "
+            "must_visit are the traveller's own words. Write cities in English, with the country only if the "
+            "traveller names both. If they name only a country, use the country. start_date is YYYY-MM-DD; today is "
             f"{today} ({today:%A}). {SAFETY}"), data(text), Extracted)
     except LLMUnavailable as error:
         found, how = read_with_rules(text, today), f"simple rules ({error})"
@@ -106,11 +124,12 @@ def understand(llm: LLM, text: str, today: date) -> Brief:
 def read_with_rules(text: str, today: date) -> Extracted:
     """The stand-in without a model. Covers plain phrasing only."""
     low = text.lower().replace(",", "")
-    order = sorted((m.start(), c) for c in CITIES if (m := re.search(rf"\b{c.lower()}\b", low)))
-    cities = [c for _, c in order]
-    origin = next((c for c in cities if re.search(rf"from {c.lower()}", low)), None)
-    if origin is None and len(cities) > 1 and re.search(rf"{cities[0].lower()}\s+to\s", low):
+    spots = _cities_in(text)
+    cities = list(dict.fromkeys(c for _, _, c in spots))
+    origin = next((c for a, _, c in spots if re.search(r"\bfrom\s*$", text[:a].lower())), None)
+    if origin is None and len(cities) > 1 and re.match(r"\s+to\s", text[spots[0][1]:].lower()):
         origin = cities[0]
+    look_up([c for c in cities if c != origin])
 
     def number(pattern, cast=int):
         m = re.search(pattern, low)
@@ -124,14 +143,15 @@ def read_with_rules(text: str, today: date) -> Extracted:
     if not start and "weekend" in low:
         start = next_weekend(today).isoformat()
     words = {"temple": "temple", "museum": "museum", "nature": "nature|beach|sea", "history": "histor|fort|palace",
-             "shopping": "shop", "food": "food|eat"}
+             "shopping": "shop", "food": "food|eat", "landmark": "landmark|sightseeing|famous"}
     return Extracted(
         origin=origin, destinations=[c for c in cities if c != origin], start_date=start,
         days=number(r"(\d+)[\s-]*days?\b"), people=number(r"(\d+)\s*(?:people|persons|adults|of us|friends)"),
         children=number(r"(\d+)\s*(?:child|kid)"), elderly=number(r"(\d+)\s*(?:elderly|senior)"),
         accessibility="wheelchair" if "wheelchair" in low else None, budget=budget,
         likes=[k for k, v in words.items() if re.search(v, re.sub(r"(?:no|avoid) \w+", "", low))],
-        must_visit=[p.name for p in load_places().values() if p.name.lower().split(",")[0] in low],
+        must_visit=[p.name for c in cities if c != origin for p in load_places(c).values()
+                    if re.search(rf"\b{re.escape(p.name.lower().split(',')[0])}\b", low)],
         avoid=[k for k in words if re.search(rf"(?:no|avoid) {k}", low)],
         forbidden_modes=[m for m in ("train", "bus", "flight") if re.search(rf"(?:no|avoid|without) {m}", low)],
         hotel_level="budget" if "cheap hotel" in low or "budget hotel" in low else
@@ -140,18 +160,25 @@ def read_with_rules(text: str, today: date) -> Extracted:
         food=next((f for f in ("vegetarian", "vegan", "jain", "halal") if f in low), None))
 
 
+def _cities_in(text: str) -> list[tuple[int, int, str]]:
+    ours = [(m.start(), m.end(), c) for c in CITIES for m in re.finditer(rf"\b{c}\b", text, re.IGNORECASE)]
+    others = [x for x in world.mentioned(text) if not any(x[0] < b and x[1] > a for a, b, _ in ours)]
+    return sorted(ours + others)
+
+
 def to_brief(found: Extracted, text: str, today: date, how: str) -> Brief:
     """Turn words into checked values. Anything we cannot use becomes a note."""
     notes = [f"Request read by {how}"]
-    by_lower = {c.lower(): c for c in CITIES}
-
     def city(name):
-        known = by_lower.get((name or "").strip().lower())
+        known = world.find(name or "")
         if name and not known:
-            notes.append(f"We do not cover {name[:40]} yet")
-        return known
+            notes.append(f"We could not find a city called {name[:40]}")
+        if known and world.country_code(name) and world.plain(name) != world.plain(known.name):
+            notes.append(f"You named a country, so we chose {known.name} for {name[:40]}")
+        return known and known.name
     origin = city(found.origin)
     destinations = [c for c in map(city, found.destinations) if c and c != origin]
+    look_up(destinations)
 
     start = None
     if found.start_date:
@@ -166,8 +193,8 @@ def to_brief(found: Extracted, text: str, today: date, how: str) -> Brief:
     must = []
     for wanted in found.must_visit:
         words = set(re.findall(r"[a-z]{4,}", wanted.lower())) - {"temple", "museum", "beach", "amman"}
-        hits = [p.id for p in load_places().values()
-                if words & set(re.findall(r"[a-z]{4,}", p.name.lower())) and p.city in destinations]
+        shared = {p.id: len(words & set(re.findall(r"[a-z]{4,}", world.plain(p.name)))) for c in destinations for p in load_places(c).values()}
+        hits = sorted((i for i in shared if shared[i]), key=lambda i: -shared[i])
         if hits:
             must += hits[:1]
         else:
@@ -200,10 +227,10 @@ def questions(brief: Brief, today: date) -> list[dict]:
     asked = []
     if not brief.destinations:
         asked.append({"field": "destinations", "text": "Where would you like to go?", "options": [
-            {"label": c, "patch": {"destinations": [c]}} for c in CITIES if c != brief.origin]})
+            {"label": c, "patch": {"destinations": [c]}} for c in [*IDEAS, *CITIES] if c != brief.origin], "any_city": True})
     if brief.start_date is None or brief.days is None:
         first = brief.start_date or next_weekend(today)
-        lengths = [brief.days] if brief.days else [1, 2, 3]
+        lengths = [brief.days] if brief.days else [1, 2, 3] if all(map(world.is_home, brief.destinations)) else [3, 5, 7]
         asked.append({"field": "dates", "text": "When do you start, and for how many days?", "options": [
             {"label": f"{d:%a %d %b}, {n} day{'s' * (n > 1)}", "patch": {"start_date": d.isoformat(), "days": n}}
             for d in ([first] if brief.start_date else [first, first + timedelta(days=7)]) for n in lengths]})
@@ -229,7 +256,8 @@ def fill_in(brief: Brief, today: date) -> Brief:
         if getattr(b, field) in (None, []):
             setattr(b, field, value)
             said[field] = words
-    assume("days", 2, "2 days")
+    usual = usual_days(b)
+    assume("days", usual, f"{usual} days")
     assume("start_date", next_weekend(today), f"Starting {next_weekend(today):%a %d %b %Y}")
     assume("people", 2, "2 people")
     if b.origin is None:
@@ -242,7 +270,7 @@ def fill_in(brief: Brief, today: date) -> Brief:
         b.likes = []
         said["likes"] = "A mix of popular places"
     if b.budget is None:
-        guess = 4000 * b.people * b.days
+        guess = usual_budget(b)
         assume("budget", guess, f"Budget of ₹{guess:,}")
     said["budget_scope"] = "The budget is for everyone and includes the return trip"
     said["transport"] = "Cheapest sensible transport" + (
@@ -252,9 +280,30 @@ def fill_in(brief: Brief, today: date) -> Brief:
     return b
 
 
+def usual_days(b: Brief) -> int:
+    away = [world.find(c) for c in b.destinations if not world.is_home(c)]
+    if not away:
+        return max(2, len(b.destinations))
+    home = world.find(b.origin) if b.origin else None
+    abroad = any(c.code != (home.code if home else "IN") for c in away)
+    return min(MAX_DAYS, max(5 if abroad else 3, 2 * len(b.destinations)))
+
+
+def usual_budget(b: Brief) -> int:
+    """Estimated fares and hotels plus a quarter, or our flat guess at home."""
+    if all(map(world.is_home, [b.origin, *b.destinations])):
+        return 4000 * b.people * b.days
+    route = [b.origin, *b.destinations, b.origin]
+    fares = [min((w["price_high"] / 1.5 for w in world.ways(a, z)), default=2000) for a, z in zip(route, route[1:])]
+    night = max(world.room_price(c, b.hotel_level)[1] for c in b.destinations)
+    return math.ceil((sum(fares) * b.people + night * b.days * rooms_for(b.people)) * 1.25 / 5000) * 5000
+
+
 def obvious_problem(b: Brief) -> str | None:
     if b.days > MAX_DAYS:
         return f"We plan trips of up to {MAX_DAYS} days, and you asked for {b.days}."
+    if len(b.destinations) > MAX_CITIES:
+        return f"We plan up to {MAX_CITIES} cities in one trip."
     if len(b.destinations) > b.days:
         return f"{len(b.destinations)} cities in {b.days} day{'s' * (b.days > 1)} leaves no time to see them."
     if b.origin in b.destinations:

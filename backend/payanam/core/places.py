@@ -7,6 +7,7 @@ from pydantic import Field
 
 from ..config import DATA
 from .models import Strict
+from .world import saved_places
 
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
@@ -15,7 +16,7 @@ class Place(Strict):
     id: str
     city: str
     name: str
-    type: Literal["temple", "museum", "nature", "history", "shopping", "food", "boat"]
+    type: Literal["temple", "museum", "nature", "history", "shopping", "food", "boat", "landmark"]
     opening_hours: list[tuple[time, time]] | None = None
     closed_days: list[str] | None = None
     entry_fee: float | None = Field(default=None, ge=0)
@@ -49,4 +50,7 @@ def load_places(city: str | None = None) -> dict[str, Place]:
             place = Place.model_validate(raw)
             if city is None or place.city.lower() == city.lower():
                 places[place.id] = place
+    for raw in saved_places():
+        if city is None or raw["city"].lower() == city.lower():
+            places[raw["id"]] = Place.model_validate(raw)
     return places

@@ -1,0 +1,177 @@
+{
+ "city": "Hyderabad",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q1771696",
+   "city": "Hyderabad",
+   "name": "Charminar",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 17.36161,
+   "lon": 78.47466,
+   "source_url": "https://www.wikidata.org/wiki/Q1771696"
+  },
+  {
+   "id": "wd-Q4141623",
+   "city": "Hyderabad",
+   "name": "Golconda",
+   "type": "history",
+   "outdoor": true,
+   "lat": 17.38334,
+   "lon": 78.40417,
+   "source_url": "https://www.wikidata.org/wiki/Q4141623"
+  },
+  {
+   "id": "wd-Q1864572",
+   "city": "Hyderabad",
+   "name": "Salar Jung Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 17.37143,
+   "lon": 78.48035,
+   "source_url": "https://www.wikidata.org/wiki/Q1864572"
+  },
+  {
+   "id": "wd-Q536288",
+   "city": "Hyderabad",
+   "name": "Mecca Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 17.36056,
+   "lon": 78.47333,
+   "source_url": "https://www.wikidata.org/wiki/Q536288"
+  },
+  {
+   "id": "wd-Q2263539",
+   "city": "Hyderabad",
+   "name": "Falaknuma Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 17.33095,
+   "lon": 78.4675,
+   "source_url": "https://www.wikidata.org/wiki/Q2263539"
+  },
+  {
+   "id": "wd-Q7573247",
+   "city": "Hyderabad",
+   "name": "Spanish Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 17.44381,
+   "lon": 78.47262,
+   "source_url": "https://www.wikidata.org/wiki/Q7573247"
+  },
+  {
+   "id": "wd-Q4984164",
+   "city": "Hyderabad",
+   "name": "Buddha Statue of Hyderabad",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 17.41556,
+   "lon": 78.475,
+   "source_url": "https://www.wikidata.org/wiki/Q4984164"
+  },
+  {
+   "id": "wd-Q3380670",
+   "city": "Hyderabad",
+   "name": "Chowmahalla Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 17.35772,
+   "lon": 78.47171,
+   "source_url": "https://www.wikidata.org/wiki/Q3380670"
+  },
+  {
+   "id": "wd-Q5686078",
+   "city": "Hyderabad",
+   "name": "Hayat Bakshi Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 17.395,
+   "lon": 78.39611,
+   "source_url": "https://www.wikidata.org/wiki/Q5686078"
+  },
+  {
+   "id": "wd-Q969593",
+   "city": "Hyderabad",
+   "name": "Kasu Brahmananda Reddy National Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 17.42,
+   "lon": 78.41,
+   "source_url": "https://www.wikidata.org/wiki/Q969593"
+  },
+  {
+   "id": "wd-Q4704598",
+   "city": "Hyderabad",
+   "name": "St Joseph's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 17.393,
+   "lon": 78.473,
+   "source_url": "https://www.wikidata.org/wiki/Q4704598"
+  },
+  {
+   "id": "wd-Q4916532",
+   "city": "Hyderabad",
+   "name": "Birla Mandir, Hyderabad",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 17.38,
+   "lon": 78.4,
+   "source_url": "https://www.wikidata.org/wiki/Q4916532"
+  },
+  {
+   "id": "wd-Q4653501",
+   "city": "Hyderabad",
+   "name": "Telangana State Archaeology Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 17.38504,
+   "lon": 78.48667,
+   "source_url": "https://www.wikidata.org/wiki/Q4653501"
+  },
+  {
+   "id": "wd-Q3092314",
+   "city": "Hyderabad",
+   "name": "Mahavir Harina Vanasthali National Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 17.34,
+   "lon": 78.58583,
+   "source_url": "https://www.wikidata.org/wiki/Q3092314"
+  },
+  {
+   "id": "wd-Q60775650",
+   "city": "Hyderabad",
+   "name": "Kulsum Begum Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 17.3752,
+   "lon": 78.44332,
+   "source_url": "https://www.wikidata.org/wiki/Q60775650"
+  },
+  {
+   "id": "wd-Q3092307",
+   "city": "Hyderabad",
+   "name": "Mrugavani National Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 17.35778,
+   "lon": 78.34111,
+   "source_url": "https://www.wikidata.org/wiki/Q3092307"
+  },
+  {
+   "id": "wd-Q7273006",
+   "city": "Hyderabad",
+   "name": "Qutb Shahi tombs",
+   "type": "history",
+   "outdoor": true,
+   "lat": 17.395,
+   "lon": 78.396,
+   "source_url": "https://www.wikidata.org/wiki/Q7273006"
+  }
+ ]
+}

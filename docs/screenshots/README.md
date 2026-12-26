@@ -29,3 +29,13 @@ Taken in replay mode, with simulated trains, hotels and prices, and without the 
 ## 7. On a phone
 
 ![7. On a phone](7-phone.png)
+
+## 8. A worldwide plan: Chennai to Paris and Rome
+
+Screens 8 and 9 use open data with estimated times and prices.
+
+![8. A worldwide plan](8-world-plan.png)
+
+## 9. The flight to Paris is cancelled
+
+![9. The flight to Paris is cancelled](9-world-repair.png)

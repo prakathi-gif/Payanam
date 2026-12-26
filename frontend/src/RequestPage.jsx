@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { api, go, rupees, shortDay, useLoad } from './api.js'
 import { Card, Loading, Problem } from './parts.jsx'
 
-const EXAMPLES = ['Coimbatore to Madurai with a budget of 15,000', 'Chennai to Madurai and Rameswaram, 3 days, 2 people, temples, 20,000']
+const EXAMPLES = ['Chennai to Paris for 5 days, 2 people', 'Madurai to Singapore, 4 days, 2 people, budget 150,000', 'Coimbatore to Madurai with a budget of 15,000']
 
 export default function RequestPage() {
   const [text, setText] = useState(() => localStorage.getItem('draft') ?? '')
@@ -28,7 +28,7 @@ export default function RequestPage() {
       <form onSubmit={plan} noValidate>
         <Stack>
           <Title order={1}>Where do you want to go?</Title>
-          <Text c="gray.7" maw="60ch">Payanam plans trips of 1 to 3 days between Coimbatore, Madurai, Rameswaram, Chennai and Kochi, then repairs them when something goes wrong.</Text>
+          <Text c="gray.7" maw="60ch">Payanam plans trips of up to 10 days between cities anywhere in the world, then repairs the plan when something goes wrong. It never books anything.</Text>
           <Textarea label="Your trip" description="Say it in your own words. We ask about anything important you leave out."
             autosize minRows={3} maxLength={1000} value={text} error={error} onChange={(e) => write(e.currentTarget.value)} />
           <Group>

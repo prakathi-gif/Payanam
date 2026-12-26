@@ -5,6 +5,7 @@ from .changes import blocked_by
 from .models import Item, Trip
 from .places import Place
 from .verifier import travel_minutes
+from .world import local_time, offset
 
 DEFAULT_VISIT_MINUTES = 90  # our assumption when the visit length is unknown
 DAY = (time(8), time(20))
@@ -25,12 +26,13 @@ def make_activity(item_id: str, place: Place, start: datetime, trip: Trip, depen
         id=item_id, type="activity", name=place.name, city=place.city, place_id=place.id,
         start=start, end=start + timedelta(minutes=place.visit_minutes or DEFAULT_VISIT_MINUTES),
         cost=(place.entry_fee or 0) * trip.people, outdoor=place.outdoor, lat=place.lat, lon=place.lon,
-        value=place_value(place, trip.likes, trip.rules.must_visit), depends_on=depends_on, source="replay")
+        value=place_value(place, trip.likes, trip.rules.must_visit), depends_on=depends_on, source="replay",
+        start_offset=offset(place.city, start), end_offset=offset(place.city, start))
 
 
 def stays(trip: Trip, city: str) -> list[tuple[datetime, datetime, str | None]]:
     """When the traveller is in a city: (from, until, id of the ride in)."""
-    rides = sorted((i for i in trip.items if i.type == "transport" and i.active), key=lambda i: i.start)
+    rides = sorted((i for i in trip.items if i.type == "transport" and i.active), key=lambda i: i.starts)
     if not rides:
         timed = [i for i in trip.items if i.type == "activity" and i.city == city]
         if not timed:
@@ -50,6 +52,7 @@ def find_slot(trip: Trip, place: Place, item_id: str, days: list[date] | None = 
     others = [i for i in trip.items if i.active and i.type != "hotel" and i.id != item_id]
     now = max((e.known_at for e in trip.disruptions if e.known_at), default=None)  # no visits in the past
     opens, closes = DAY if place.opening_hours else CAUTIOUS_DAY
+    now = now and local_time(now, place.city)
     for arrive, leave, ride_id in stays(trip, place.city):
         day = arrive.date()
         while day <= leave.date():
@@ -70,5 +73,7 @@ def find_slot(trip: Trip, place: Place, item_id: str, days: list[date] | None = 
 
 
 def _apart(visit: Item, other: Item) -> bool:
+    if other.type == "activity" and other.city != visit.city:
+        return True  # the ride between the two cities is checked instead
     first, second = (visit, other) if visit.start <= other.start else (other, visit)
     return second.start - first.end >= timedelta(minutes=travel_minutes(first, second))

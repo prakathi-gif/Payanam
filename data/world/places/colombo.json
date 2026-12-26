@@ -1,0 +1,87 @@
+{
+ "city": "Colombo",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q2033487",
+   "city": "Colombo",
+   "name": "National Museum of Colombo",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 6.91,
+   "lon": 79.86083,
+   "source_url": "https://www.wikidata.org/wiki/Q2033487"
+  },
+  {
+   "id": "wd-Q1492279",
+   "city": "Colombo",
+   "name": "Galle Face Green",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 6.92655,
+   "lon": 79.84355,
+   "source_url": "https://www.wikidata.org/wiki/Q1492279"
+  },
+  {
+   "id": "wd-Q2667449",
+   "city": "Colombo",
+   "name": "Jami Ul-Alfar Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 6.9385,
+   "lon": 79.8518,
+   "source_url": "https://www.wikidata.org/wiki/Q2667449"
+  },
+  {
+   "id": "wd-Q29075893",
+   "city": "Colombo",
+   "name": "St. Anthony's Shrine, Kochchikade",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 6.94689,
+   "lon": 79.85608,
+   "source_url": "https://www.wikidata.org/wiki/Q29075893"
+  },
+  {
+   "id": "wd-Q5521071",
+   "city": "Colombo",
+   "name": "Gangaramaya Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 6.91625,
+   "lon": 79.85642,
+   "source_url": "https://www.wikidata.org/wiki/Q5521071"
+  },
+  {
+   "id": "wd-Q16736534",
+   "city": "Colombo",
+   "name": "Wolvendaal Church",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 6.9421,
+   "lon": 79.859,
+   "source_url": "https://www.wikidata.org/wiki/Q16736534"
+  },
+  {
+   "id": "wd-Q4426067",
+   "city": "Colombo",
+   "name": "St. Lucia's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 6.94806,
+   "lon": 79.86444,
+   "source_url": "https://www.wikidata.org/wiki/Q4426067"
+  },
+  {
+   "id": "wd-Q4251312",
+   "city": "Colombo",
+   "name": "Viharamahadevi Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 6.91389,
+   "lon": 79.8606,
+   "source_url": "https://www.wikidata.org/wiki/Q4251312"
+  }
+ ]
+}

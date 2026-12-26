@@ -1,0 +1,407 @@
+{
+ "city": "Amsterdam",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q190804",
+   "city": "Amsterdam",
+   "name": "Rijksmuseum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.36,
+   "lon": 4.88528,
+   "source_url": "https://www.wikidata.org/wiki/Q190804"
+  },
+  {
+   "id": "wd-Q224124",
+   "city": "Amsterdam",
+   "name": "Van Gogh Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.35833,
+   "lon": 4.88111,
+   "source_url": "https://www.wikidata.org/wiki/Q224124"
+  },
+  {
+   "id": "wd-Q924335",
+   "city": "Amsterdam",
+   "name": "Stedelijk Museum Amsterdam",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.35778,
+   "lon": 4.87972,
+   "source_url": "https://www.wikidata.org/wiki/Q924335"
+  },
+  {
+   "id": "wd-Q165366",
+   "city": "Amsterdam",
+   "name": "Anne Frank House",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37515,
+   "lon": 4.88404,
+   "source_url": "https://www.wikidata.org/wiki/Q165366"
+  },
+  {
+   "id": "wd-Q1056152",
+   "city": "Amsterdam",
+   "name": "Royal Palace of Amsterdam",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37317,
+   "lon": 4.89136,
+   "source_url": "https://www.wikidata.org/wiki/Q1056152"
+  },
+  {
+   "id": "wd-Q839050",
+   "city": "Amsterdam",
+   "name": "Dam Square",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 52.37306,
+   "lon": 4.89278,
+   "source_url": "https://www.wikidata.org/wiki/Q839050"
+  },
+  {
+   "id": "wd-Q713124",
+   "city": "Amsterdam",
+   "name": "Natura Artis Magistra",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.36611,
+   "lon": 4.91667,
+   "source_url": "https://www.wikidata.org/wiki/Q713124"
+  },
+  {
+   "id": "wd-Q136661",
+   "city": "Amsterdam",
+   "name": "Zaanse Schans",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.47389,
+   "lon": 4.81639,
+   "source_url": "https://www.wikidata.org/wiki/Q136661"
+  },
+  {
+   "id": "wd-Q1131589",
+   "city": "Amsterdam",
+   "name": "Wereldmuseum Amsterdam",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.3625,
+   "lon": 4.92111,
+   "source_url": "https://www.wikidata.org/wiki/Q1131589"
+  },
+  {
+   "id": "wd-Q1130722",
+   "city": "Amsterdam",
+   "name": "Westerkerk",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 52.3745,
+   "lon": 4.8839,
+   "source_url": "https://www.wikidata.org/wiki/Q1130722"
+  },
+  {
+   "id": "wd-Q277316",
+   "city": "Amsterdam",
+   "name": "Rembrandt House Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.36944,
+   "lon": 4.90139,
+   "source_url": "https://www.wikidata.org/wiki/Q277316"
+  },
+  {
+   "id": "wd-Q1419691",
+   "city": "Amsterdam",
+   "name": "Vondelpark",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 52.35694,
+   "lon": 4.86639,
+   "source_url": "https://www.wikidata.org/wiki/Q1419691"
+  },
+  {
+   "id": "wd-Q1419675",
+   "city": "Amsterdam",
+   "name": "Nieuwe Kerk",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37389,
+   "lon": 4.89194,
+   "source_url": "https://www.wikidata.org/wiki/Q1419675"
+  },
+  {
+   "id": "wd-Q1422000",
+   "city": "Amsterdam",
+   "name": "NEMO Science Center",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37411,
+   "lon": 4.91239,
+   "source_url": "https://www.wikidata.org/wiki/Q1422000"
+  },
+  {
+   "id": "wd-Q639321",
+   "city": "Amsterdam",
+   "name": "Museumplein",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 52.35761,
+   "lon": 4.88162,
+   "source_url": "https://www.wikidata.org/wiki/Q639321"
+  },
+  {
+   "id": "wd-Q623558",
+   "city": "Amsterdam",
+   "name": "Oude Kerk",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37417,
+   "lon": 4.89806,
+   "source_url": "https://www.wikidata.org/wiki/Q623558"
+  },
+  {
+   "id": "wd-Q1344400",
+   "city": "Amsterdam",
+   "name": "Magere Brug",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 52.36359,
+   "lon": 4.90236,
+   "source_url": "https://www.wikidata.org/wiki/Q1344400"
+  },
+  {
+   "id": "wd-Q2426916",
+   "city": "Amsterdam",
+   "name": "Muiderslot",
+   "type": "history",
+   "outdoor": true,
+   "lat": 52.33423,
+   "lon": 5.07181,
+   "source_url": "https://www.wikidata.org/wiki/Q2426916"
+  },
+  {
+   "id": "wd-Q1820897",
+   "city": "Amsterdam",
+   "name": "Amsterdam Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37028,
+   "lon": 4.89083,
+   "source_url": "https://www.wikidata.org/wiki/Q1820897"
+  },
+  {
+   "id": "wd-Q130736773",
+   "city": "Amsterdam",
+   "name": "Allard Pierson",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.36883,
+   "lon": 4.89306,
+   "source_url": "https://www.wikidata.org/wiki/Q130736773"
+  },
+  {
+   "id": "wd-Q1429748",
+   "city": "Amsterdam",
+   "name": "Munttoren",
+   "type": "history",
+   "outdoor": true,
+   "lat": 52.36694,
+   "lon": 4.89333,
+   "source_url": "https://www.wikidata.org/wiki/Q1429748"
+  },
+  {
+   "id": "wd-Q1853707",
+   "city": "Amsterdam",
+   "name": "Portuguese Synagogue",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.3675,
+   "lon": 4.90528,
+   "source_url": "https://www.wikidata.org/wiki/Q1853707"
+  },
+  {
+   "id": "wd-Q1350009",
+   "city": "Amsterdam",
+   "name": "H'Art Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.365,
+   "lon": 4.9025,
+   "source_url": "https://www.wikidata.org/wiki/Q1350009"
+  },
+  {
+   "id": "wd-Q1653947",
+   "city": "Amsterdam",
+   "name": "IJmeer",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 52.36278,
+   "lon": 5.05194,
+   "source_url": "https://www.wikidata.org/wiki/Q1653947"
+  },
+  {
+   "id": "wd-Q1576733",
+   "city": "Amsterdam",
+   "name": "Hortus Botanicus Amsterdam",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.36697,
+   "lon": 4.90844,
+   "source_url": "https://www.wikidata.org/wiki/Q1576733"
+  },
+  {
+   "id": "wd-Q643079",
+   "city": "Amsterdam",
+   "name": "Bloemenmarkt",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 52.36678,
+   "lon": 4.89135,
+   "source_url": "https://www.wikidata.org/wiki/Q643079"
+  },
+  {
+   "id": "wd-Q702726",
+   "city": "Amsterdam",
+   "name": "Jewish Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.3673,
+   "lon": 4.90384,
+   "source_url": "https://www.wikidata.org/wiki/Q702726"
+  },
+  {
+   "id": "wd-Q1807688",
+   "city": "Amsterdam",
+   "name": "Aalsmeer Flower Auction",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 52.26107,
+   "lon": 4.78223,
+   "source_url": "https://www.wikidata.org/wiki/Q1807688"
+  },
+  {
+   "id": "wd-Q1350750",
+   "city": "Amsterdam",
+   "name": "Church of St Nicholas",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 52.37653,
+   "lon": 4.90111,
+   "source_url": "https://www.wikidata.org/wiki/Q1350750"
+  },
+  {
+   "id": "wd-Q1579642",
+   "city": "Amsterdam",
+   "name": "Rembrandtplein",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 52.36602,
+   "lon": 4.89664,
+   "source_url": "https://www.wikidata.org/wiki/Q1579642"
+  },
+  {
+   "id": "wd-Q1568693",
+   "city": "Amsterdam",
+   "name": "Nieuwmarkt",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 52.37257,
+   "lon": 4.9005,
+   "source_url": "https://www.wikidata.org/wiki/Q1568693"
+  },
+  {
+   "id": "wd-Q1616123",
+   "city": "Amsterdam",
+   "name": "Het Scheepvaartmuseum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37139,
+   "lon": 4.91472,
+   "source_url": "https://www.wikidata.org/wiki/Q1616123"
+  },
+  {
+   "id": "wd-Q924769",
+   "city": "Amsterdam",
+   "name": "Pampus",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.36472,
+   "lon": 5.06889,
+   "source_url": "https://www.wikidata.org/wiki/Q924769"
+  },
+  {
+   "id": "wd-Q3329876",
+   "city": "Amsterdam",
+   "name": "Sexmuseum Amsterdam",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37658,
+   "lon": 4.89728,
+   "source_url": "https://www.wikidata.org/wiki/Q3329876"
+  },
+  {
+   "id": "wd-Q883126",
+   "city": "Amsterdam",
+   "name": "Blauwbrug",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 52.36634,
+   "lon": 4.90084,
+   "source_url": "https://www.wikidata.org/wiki/Q883126"
+  },
+  {
+   "id": "wd-Q493160",
+   "city": "Amsterdam",
+   "name": "Our Lord in the Attic Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 52.37508,
+   "lon": 4.89936,
+   "source_url": "https://www.wikidata.org/wiki/Q493160"
+  },
+  {
+   "id": "wd-Q2342892",
+   "city": "Amsterdam",
+   "name": "Albert Cuyp Market",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 52.35611,
+   "lon": 4.89694,
+   "source_url": "https://www.wikidata.org/wiki/Q2342892"
+  },
+  {
+   "id": "wd-Q613854",
+   "city": "Amsterdam",
+   "name": "Noorderkerk",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 52.37968,
+   "lon": 4.88646,
+   "source_url": "https://www.wikidata.org/wiki/Q613854"
+  },
+  {
+   "id": "wd-Q1409805",
+   "city": "Amsterdam",
+   "name": "Leidseplein",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 52.36413,
+   "lon": 4.88297,
+   "source_url": "https://www.wikidata.org/wiki/Q1409805"
+  },
+  {
+   "id": "wd-Q683180",
+   "city": "Amsterdam",
+   "name": "Muntplein",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 52.36694,
+   "lon": 4.89333,
+   "source_url": "https://www.wikidata.org/wiki/Q683180"
+  }
+ ]
+}

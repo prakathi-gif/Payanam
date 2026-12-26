@@ -1,0 +1,407 @@
+{
+ "city": "Kyoto",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q221716",
+   "city": "Kyoto",
+   "name": "Kiyomizu-dera",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.99483,
+   "lon": 135.785,
+   "source_url": "https://www.wikidata.org/wiki/Q221716"
+  },
+  {
+   "id": "wd-Q270983",
+   "city": "Kyoto",
+   "name": "Kinkaku-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.0395,
+   "lon": 135.7285,
+   "source_url": "https://www.wikidata.org/wiki/Q270983"
+  },
+  {
+   "id": "wd-Q714828",
+   "city": "Kyoto",
+   "name": "Fushimi Inari-taisha",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.9672,
+   "lon": 135.77339,
+   "source_url": "https://www.wikidata.org/wiki/Q714828"
+  },
+  {
+   "id": "wd-Q257473",
+   "city": "Kyoto",
+   "name": "Ginkaku-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.02667,
+   "lon": 135.79833,
+   "source_url": "https://www.wikidata.org/wiki/Q257473"
+  },
+  {
+   "id": "wd-Q1202239",
+   "city": "Kyoto",
+   "name": "Kyoto Imperial Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 35.02528,
+   "lon": 135.76222,
+   "source_url": "https://www.wikidata.org/wiki/Q1202239"
+  },
+  {
+   "id": "wd-Q917195",
+   "city": "Kyoto",
+   "name": "Enryaku-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.07056,
+   "lon": 135.84111,
+   "source_url": "https://www.wikidata.org/wiki/Q917195"
+  },
+  {
+   "id": "wd-Q587371",
+   "city": "Kyoto",
+   "name": "Ryōan-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.03444,
+   "lon": 135.71833,
+   "source_url": "https://www.wikidata.org/wiki/Q587371"
+  },
+  {
+   "id": "wd-Q1046403",
+   "city": "Kyoto",
+   "name": "Tō-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.98056,
+   "lon": 135.74778,
+   "source_url": "https://www.wikidata.org/wiki/Q1046403"
+  },
+  {
+   "id": "wd-Q1013399",
+   "city": "Kyoto",
+   "name": "Nijō Castle",
+   "type": "history",
+   "outdoor": true,
+   "lat": 35.01417,
+   "lon": 135.7475,
+   "source_url": "https://www.wikidata.org/wiki/Q1013399"
+  },
+  {
+   "id": "wd-Q385141",
+   "city": "Kyoto",
+   "name": "Heian Jingū",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.01667,
+   "lon": 135.78222,
+   "source_url": "https://www.wikidata.org/wiki/Q385141"
+  },
+  {
+   "id": "wd-Q700448",
+   "city": "Kyoto",
+   "name": "Kamigamo Shrine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.06051,
+   "lon": 135.75275,
+   "source_url": "https://www.wikidata.org/wiki/Q700448"
+  },
+  {
+   "id": "wd-Q1196273",
+   "city": "Kyoto",
+   "name": "Fushimi Castle",
+   "type": "history",
+   "outdoor": true,
+   "lat": 34.9395,
+   "lon": 135.77686,
+   "source_url": "https://www.wikidata.org/wiki/Q1196273"
+  },
+  {
+   "id": "wd-Q304501",
+   "city": "Kyoto",
+   "name": "Heian Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 35.01361,
+   "lon": 135.74222,
+   "source_url": "https://www.wikidata.org/wiki/Q304501"
+  },
+  {
+   "id": "wd-Q1052803",
+   "city": "Kyoto",
+   "name": "Nagaoka-kyō",
+   "type": "history",
+   "outdoor": true,
+   "lat": 34.9432,
+   "lon": 135.70323,
+   "source_url": "https://www.wikidata.org/wiki/Q1052803"
+  },
+  {
+   "id": "wd-Q147286",
+   "city": "Kyoto",
+   "name": "Kyoto National Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 34.98999,
+   "lon": 135.77312,
+   "source_url": "https://www.wikidata.org/wiki/Q147286"
+  },
+  {
+   "id": "wd-Q1202871",
+   "city": "Kyoto",
+   "name": "Ninna-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.03111,
+   "lon": 135.71389,
+   "source_url": "https://www.wikidata.org/wiki/Q1202871"
+  },
+  {
+   "id": "wd-Q692714",
+   "city": "Kyoto",
+   "name": "Yasaka Shrine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.00364,
+   "lon": 135.77853,
+   "source_url": "https://www.wikidata.org/wiki/Q692714"
+  },
+  {
+   "id": "wd-Q653319",
+   "city": "Kyoto",
+   "name": "Sanjūsangen-dō Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.98788,
+   "lon": 135.77171,
+   "source_url": "https://www.wikidata.org/wiki/Q653319"
+  },
+  {
+   "id": "wd-Q2166743",
+   "city": "Kyoto",
+   "name": "Tōfuku-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.97571,
+   "lon": 135.77368,
+   "source_url": "https://www.wikidata.org/wiki/Q2166743"
+  },
+  {
+   "id": "wd-Q1157535",
+   "city": "Kyoto",
+   "name": "Daigo-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.95111,
+   "lon": 135.81944,
+   "source_url": "https://www.wikidata.org/wiki/Q1157535"
+  },
+  {
+   "id": "wd-Q1516753",
+   "city": "Kyoto",
+   "name": "Saihō-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.9925,
+   "lon": 135.68417,
+   "source_url": "https://www.wikidata.org/wiki/Q1516753"
+  },
+  {
+   "id": "wd-Q701620",
+   "city": "Kyoto",
+   "name": "Shimogamo Shrine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.03907,
+   "lon": 135.77301,
+   "source_url": "https://www.wikidata.org/wiki/Q701620"
+  },
+  {
+   "id": "wd-Q1089767",
+   "city": "Kyoto",
+   "name": "Nanzen-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.01111,
+   "lon": 135.79417,
+   "source_url": "https://www.wikidata.org/wiki/Q1089767"
+  },
+  {
+   "id": "wd-Q1201304",
+   "city": "Kyoto",
+   "name": "Kyoto Tower",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 34.9875,
+   "lon": 135.75917,
+   "source_url": "https://www.wikidata.org/wiki/Q1201304"
+  },
+  {
+   "id": "wd-Q1759226",
+   "city": "Kyoto",
+   "name": "Tenryū-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.01599,
+   "lon": 135.67379,
+   "source_url": "https://www.wikidata.org/wiki/Q1759226"
+  },
+  {
+   "id": "wd-Q626535",
+   "city": "Kyoto",
+   "name": "Honnō-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.01029,
+   "lon": 135.76828,
+   "source_url": "https://www.wikidata.org/wiki/Q626535"
+  },
+  {
+   "id": "wd-Q873645",
+   "city": "Kyoto",
+   "name": "Chion-in Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.00521,
+   "lon": 135.7834,
+   "source_url": "https://www.wikidata.org/wiki/Q873645"
+  },
+  {
+   "id": "wd-Q901256",
+   "city": "Kyoto",
+   "name": "Daitoku-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.04389,
+   "lon": 135.74611,
+   "source_url": "https://www.wikidata.org/wiki/Q901256"
+  },
+  {
+   "id": "wd-Q986750",
+   "city": "Kyoto",
+   "name": "Kōzan-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.06014,
+   "lon": 135.67856,
+   "source_url": "https://www.wikidata.org/wiki/Q986750"
+  },
+  {
+   "id": "wd-Q1756307",
+   "city": "Kyoto",
+   "name": "Mii-dera Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.01333,
+   "lon": 135.85278,
+   "source_url": "https://www.wikidata.org/wiki/Q1756307"
+  },
+  {
+   "id": "wd-Q662176",
+   "city": "Kyoto",
+   "name": "Kitano Tenmangū",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.0292,
+   "lon": 135.73501,
+   "source_url": "https://www.wikidata.org/wiki/Q662176"
+  },
+  {
+   "id": "wd-Q707668",
+   "city": "Kyoto",
+   "name": "Mimizuka",
+   "type": "history",
+   "outdoor": true,
+   "lat": 34.99146,
+   "lon": 135.77033,
+   "source_url": "https://www.wikidata.org/wiki/Q707668"
+  },
+  {
+   "id": "wd-Q1306606",
+   "city": "Kyoto",
+   "name": "Kamo Shrine",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.06028,
+   "lon": 135.75278,
+   "source_url": "https://www.wikidata.org/wiki/Q1306606"
+  },
+  {
+   "id": "wd-Q1736808",
+   "city": "Kyoto",
+   "name": "Katsura Imperial Villa",
+   "type": "history",
+   "outdoor": true,
+   "lat": 34.98389,
+   "lon": 135.70944,
+   "source_url": "https://www.wikidata.org/wiki/Q1736808"
+  },
+  {
+   "id": "wd-Q1055628",
+   "city": "Kyoto",
+   "name": "National Museum of Modern Art, Kyoto",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.01239,
+   "lon": 135.78194,
+   "source_url": "https://www.wikidata.org/wiki/Q1055628"
+  },
+  {
+   "id": "wd-Q376288",
+   "city": "Kyoto",
+   "name": "Myōshin-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.02317,
+   "lon": 135.72018,
+   "source_url": "https://www.wikidata.org/wiki/Q376288"
+  },
+  {
+   "id": "wd-Q1146038",
+   "city": "Kyoto",
+   "name": "Nishi Hongan-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.99205,
+   "lon": 135.75161,
+   "source_url": "https://www.wikidata.org/wiki/Q1146038"
+  },
+  {
+   "id": "wd-Q783923",
+   "city": "Kyoto",
+   "name": "Kyoto International Manga Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 35.01169,
+   "lon": 135.75917,
+   "source_url": "https://www.wikidata.org/wiki/Q783923"
+  },
+  {
+   "id": "wd-Q2702064",
+   "city": "Kyoto",
+   "name": "Kōdai-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 35.00076,
+   "lon": 135.78111,
+   "source_url": "https://www.wikidata.org/wiki/Q2702064"
+  },
+  {
+   "id": "wd-Q1045971",
+   "city": "Kyoto",
+   "name": "Hōkō-ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 34.99211,
+   "lon": 135.77206,
+   "source_url": "https://www.wikidata.org/wiki/Q1045971"
+  }
+ ]
+}

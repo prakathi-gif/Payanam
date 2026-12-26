@@ -1,7 +1,7 @@
 import { Accordion, Alert, Button, Checkbox, Group, List, Modal, NumberInput, Select, Stack, Tabs, Text, Textarea, Title } from '@mantine/core'
 import { useState } from 'react'
 import { api, go, rupees, useLoad } from './api.js'
-import { Budget, Card, Loading, Problem, Timeline } from './parts.jsx'
+import { Budget, Card, Loading, Problem, Timeline, Tips, Ways } from './parts.jsx'
 
 export default function TripPage({ id }) {
   const { data, error, reload } = useLoad(`/trips/${id}`)
@@ -28,6 +28,7 @@ export default function TripPage({ id }) {
           <Text c="gray.7">Version {trip.version}, {trip.people} {trip.people === 1 ? 'person' : 'people'}</Text>
         </div>
         <Group>
+          <Button component="a" href={`/api/trips/${id}/pdf`} download variant="default">Download PDF</Button>
           <Button variant="default" onClick={checkNow} loading={check.busy}>Check now</Button>
           <Button onClick={() => setOpen(true)}>Trigger disruption</Button>
         </Group>
@@ -39,7 +40,7 @@ export default function TripPage({ id }) {
       <Card><Budget total={data.total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
       <Tabs defaultValue="plan" keepMounted={false}>
         <Tabs.List mb="md"><Tabs.Tab value="plan">Plan</Tabs.Tab><Tabs.Tab value="risk">Weak points</Tabs.Tab><Tabs.Tab value="history">History</Tabs.Tab></Tabs.List>
-        <Tabs.Panel value="plan"><Card><Timeline items={trip.items} /></Card></Tabs.Panel>
+        <Tabs.Panel value="plan"><Stack><Card><Timeline items={trip.items} /></Card><Ways ways={trip.ways} /><Tips tips={trip.tips} /></Stack></Tabs.Panel>
         <Tabs.Panel value="risk"><Risk {...risk} /></Tabs.Panel>
         <Tabs.Panel value="history"><History trip={trip} /></Tabs.Panel>
       </Tabs>
@@ -50,7 +51,7 @@ export default function TripPage({ id }) {
 
 function CheckResult({ result, start }) {
   const [error, setError] = useState(null)
-  const real = result.checked.some((c) => !['simulated', 'none'].includes(c.source))
+  const real = result.checked.some((c) => !['simulated', 'estimated', 'none'].includes(c.source))
   const title = result.found.length ? 'We found a problem' : real ? 'No problems found in what we could check' : 'Nothing in this trip can be checked yet'
   return (
     <Alert color={result.found.length ? 'orange' : real ? 'teal' : 'gray'} title={title}>

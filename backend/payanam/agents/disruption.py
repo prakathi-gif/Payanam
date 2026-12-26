@@ -67,11 +67,12 @@ def _read_with_rules(text: str, items) -> Reading:
     rides = [i for i in items if i.type == "transport"]
     visits = [i for i in items if i.type == "activity"]
 
-    def best(options):
+    def best(options, must_match=False):
         def score(i):
             name = set(re.findall(r"[a-z]{4,}", i.name.lower())) - {"simulated", "temple", "museum"}
             return len(name & words) + (i.mode is not None and i.mode in low)
-        return max(options, key=score, default=None)
+        found = max(options, key=score, default=None)
+        return found if found and (score(found) or not must_match or len(options) == 1) else None
     unclear = Reading(kind="unclear", item_id=None, delay_minutes=None)
     ride = best(rides)
     if re.search(r"return|home|back", low) and rides:
@@ -79,8 +80,9 @@ def _read_with_rules(text: str, items) -> Reading:
     if re.search(r"\brain|storm|cyclone|weather|flood", low):
         target = best([i for i in visits if i.outdoor])
         return Reading(kind="bad_weather", item_id=target.id, delay_minutes=None) if target else unclear
-    if "clos" in low and visits:
-        return Reading(kind="place_closed", item_id=best(visits).id, delay_minutes=None)
+    if "clos" in low:  # guessing the wrong place would change a visit that is fine
+        target = best(visits, must_match=True)
+        return Reading(kind="place_closed", item_id=target.id, delay_minutes=None) if target else unclear
     if "cancel" in low and ride:
         return Reading(kind="transport_cancelled", item_id=ride.id, delay_minutes=None)
     if re.search(r"late|delay", low) and ride:

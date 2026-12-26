@@ -1,0 +1,407 @@
+{
+ "city": "Barcelona",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q48435",
+   "city": "Barcelona",
+   "name": "Basilica and Expiatory Church of the Holy Family",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.40369,
+   "lon": 2.17433,
+   "source_url": "https://www.wikidata.org/wiki/Q48435"
+  },
+  {
+   "id": "wd-Q212867",
+   "city": "Barcelona",
+   "name": "Park Güell",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 41.41361,
+   "lon": 2.15278,
+   "source_url": "https://www.wikidata.org/wiki/Q212867"
+  },
+  {
+   "id": "wd-Q17155",
+   "city": "Barcelona",
+   "name": "Cathedral of the Holy Cross and Saint Eulalia",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.38389,
+   "lon": 2.17639,
+   "source_url": "https://www.wikidata.org/wiki/Q17155"
+  },
+  {
+   "id": "wd-Q822881",
+   "city": "Barcelona",
+   "name": "Plaça de Catalunya",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.38703,
+   "lon": 2.17008,
+   "source_url": "https://www.wikidata.org/wiki/Q822881"
+  },
+  {
+   "id": "wd-Q597051",
+   "city": "Barcelona",
+   "name": "Palau Güell",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.37882,
+   "lon": 2.17439,
+   "source_url": "https://www.wikidata.org/wiki/Q597051"
+  },
+  {
+   "id": "wd-Q746333",
+   "city": "Barcelona",
+   "name": "Casa Vicens",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.40349,
+   "lon": 2.15064,
+   "source_url": "https://www.wikidata.org/wiki/Q746333"
+  },
+  {
+   "id": "wd-Q861252",
+   "city": "Barcelona",
+   "name": "Museu Nacional d'Art de Catalunya",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.36833,
+   "lon": 2.15331,
+   "source_url": "https://www.wikidata.org/wiki/Q861252"
+  },
+  {
+   "id": "wd-Q867072",
+   "city": "Barcelona",
+   "name": "Fundació Joan Miró",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.36861,
+   "lon": 2.16,
+   "source_url": "https://www.wikidata.org/wiki/Q867072"
+  },
+  {
+   "id": "wd-Q1050032",
+   "city": "Barcelona",
+   "name": "Museu Picasso",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.38522,
+   "lon": 2.18089,
+   "source_url": "https://www.wikidata.org/wiki/Q1050032"
+  },
+  {
+   "id": "wd-Q908802",
+   "city": "Barcelona",
+   "name": "Basilica of Our Lady of the Sea",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.38361,
+   "lon": 2.18194,
+   "source_url": "https://www.wikidata.org/wiki/Q908802"
+  },
+  {
+   "id": "wd-Q631075",
+   "city": "Barcelona",
+   "name": "Arc de Triomf",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.39111,
+   "lon": 2.18056,
+   "source_url": "https://www.wikidata.org/wiki/Q631075"
+  },
+  {
+   "id": "wd-Q616238",
+   "city": "Barcelona",
+   "name": "FC Barcelona Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.38039,
+   "lon": 2.12064,
+   "source_url": "https://www.wikidata.org/wiki/Q616238"
+  },
+  {
+   "id": "wd-Q1067140",
+   "city": "Barcelona",
+   "name": "Barcelona Museum of Contemporary Art",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.38311,
+   "lon": 2.16679,
+   "source_url": "https://www.wikidata.org/wiki/Q1067140"
+  },
+  {
+   "id": "wd-Q1334899",
+   "city": "Barcelona",
+   "name": "La Boqueria",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 41.3818,
+   "lon": 2.17155,
+   "source_url": "https://www.wikidata.org/wiki/Q1334899"
+  },
+  {
+   "id": "wd-Q1130050",
+   "city": "Barcelona",
+   "name": "Liceu",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.38028,
+   "lon": 2.17361,
+   "source_url": "https://www.wikidata.org/wiki/Q1130050"
+  },
+  {
+   "id": "wd-Q220013",
+   "city": "Barcelona",
+   "name": "Barcelona Zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 41.38788,
+   "lon": 2.19119,
+   "source_url": "https://www.wikidata.org/wiki/Q220013"
+  },
+  {
+   "id": "wd-Q301135",
+   "city": "Barcelona",
+   "name": "Parc de la Ciutadella",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 41.38811,
+   "lon": 2.18752,
+   "source_url": "https://www.wikidata.org/wiki/Q301135"
+  },
+  {
+   "id": "wd-Q1414600",
+   "city": "Barcelona",
+   "name": "Magic Fountain of Montjuïc",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.37114,
+   "lon": 2.15173,
+   "source_url": "https://www.wikidata.org/wiki/Q1414600"
+  },
+  {
+   "id": "wd-Q2288815",
+   "city": "Barcelona",
+   "name": "Columbus Monument",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.3758,
+   "lon": 2.17776,
+   "source_url": "https://www.wikidata.org/wiki/Q2288815"
+  },
+  {
+   "id": "wd-Q2013874",
+   "city": "Barcelona",
+   "name": "Plaça d'Espanya",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.37504,
+   "lon": 2.14911,
+   "source_url": "https://www.wikidata.org/wiki/Q2013874"
+  },
+  {
+   "id": "wd-Q1200948",
+   "city": "Barcelona",
+   "name": "Aquarium Barcelona",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 41.37667,
+   "lon": 2.18417,
+   "source_url": "https://www.wikidata.org/wiki/Q1200948"
+  },
+  {
+   "id": "wd-Q791045",
+   "city": "Barcelona",
+   "name": "Avinguda Diagonal",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.39639,
+   "lon": 2.15806,
+   "source_url": "https://www.wikidata.org/wiki/Q791045"
+  },
+  {
+   "id": "wd-Q3571337",
+   "city": "Barcelona",
+   "name": "Museu d'Història de Barcelona",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.3839,
+   "lon": 2.17769,
+   "source_url": "https://www.wikidata.org/wiki/Q3571337"
+  },
+  {
+   "id": "wd-Q2160663",
+   "city": "Barcelona",
+   "name": "Church of Colònia Güell",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.3638,
+   "lon": 2.02785,
+   "source_url": "https://www.wikidata.org/wiki/Q2160663"
+  },
+  {
+   "id": "wd-Q1189293",
+   "city": "Barcelona",
+   "name": "National Expiatory Basilica of the Sacred Heart of Jesus",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.42207,
+   "lon": 2.11886,
+   "source_url": "https://www.wikidata.org/wiki/Q1189293"
+  },
+  {
+   "id": "wd-Q2293331",
+   "city": "Barcelona",
+   "name": "Basilica of Our Lady of the Pine Tree",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.38222,
+   "lon": 2.17389,
+   "source_url": "https://www.wikidata.org/wiki/Q2293331"
+  },
+  {
+   "id": "wd-Q263293",
+   "city": "Barcelona",
+   "name": "Gran Via de les Corts Catalanes",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.38064,
+   "lon": 2.15658,
+   "source_url": "https://www.wikidata.org/wiki/Q263293"
+  },
+  {
+   "id": "wd-Q1519964",
+   "city": "Barcelona",
+   "name": "Royal Square",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.38,
+   "lon": 2.175,
+   "source_url": "https://www.wikidata.org/wiki/Q1519964"
+  },
+  {
+   "id": "wd-Q2890127",
+   "city": "Barcelona",
+   "name": "Museu de la Xocolata",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.38706,
+   "lon": 2.18182,
+   "source_url": "https://www.wikidata.org/wiki/Q2890127"
+  },
+  {
+   "id": "wd-Q1321526",
+   "city": "Barcelona",
+   "name": "Monastery of Pedralbes",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.39556,
+   "lon": 2.11222,
+   "source_url": "https://www.wikidata.org/wiki/Q1321526"
+  },
+  {
+   "id": "wd-Q1435468",
+   "city": "Barcelona",
+   "name": "Parc del Laberint d'Horta",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 41.44028,
+   "lon": 2.14556,
+   "source_url": "https://www.wikidata.org/wiki/Q1435468"
+  },
+  {
+   "id": "wd-Q1286354",
+   "city": "Barcelona",
+   "name": "Maritime Museum of Barcelona",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.37503,
+   "lon": 2.17637,
+   "source_url": "https://www.wikidata.org/wiki/Q1286354"
+  },
+  {
+   "id": "wd-Q2067174",
+   "city": "Barcelona",
+   "name": "Plaça del Rei",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.38413,
+   "lon": 2.17744,
+   "source_url": "https://www.wikidata.org/wiki/Q2067174"
+  },
+  {
+   "id": "wd-Q1048705",
+   "city": "Barcelona",
+   "name": "Castle of the Three Dragons",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.38807,
+   "lon": 2.18339,
+   "source_url": "https://www.wikidata.org/wiki/Q1048705"
+  },
+  {
+   "id": "wd-Q2942382",
+   "city": "Barcelona",
+   "name": "Sant Feliu de Llobregat Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.38089,
+   "lon": 2.04633,
+   "source_url": "https://www.wikidata.org/wiki/Q2942382"
+  },
+  {
+   "id": "wd-Q2625747",
+   "city": "Barcelona",
+   "name": "CosmoCaixa Barcelona",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.41306,
+   "lon": 2.13111,
+   "source_url": "https://www.wikidata.org/wiki/Q2625747"
+  },
+  {
+   "id": "wd-Q2082605",
+   "city": "Barcelona",
+   "name": "Plaça Sant Jaume",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.3825,
+   "lon": 2.17694,
+   "source_url": "https://www.wikidata.org/wiki/Q2082605"
+  },
+  {
+   "id": "wd-Q1968399",
+   "city": "Barcelona",
+   "name": "Gaudi House Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.41445,
+   "lon": 2.15357,
+   "source_url": "https://www.wikidata.org/wiki/Q1968399"
+  },
+  {
+   "id": "wd-Q2037732",
+   "city": "Barcelona",
+   "name": "Basilica of Our Lady of Mercy",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.37952,
+   "lon": 2.17958,
+   "source_url": "https://www.wikidata.org/wiki/Q2037732"
+  },
+  {
+   "id": "wd-Q2723971",
+   "city": "Barcelona",
+   "name": "Font de Canaletes",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.38528,
+   "lon": 2.17014,
+   "source_url": "https://www.wikidata.org/wiki/Q2723971"
+  }
+ ]
+}

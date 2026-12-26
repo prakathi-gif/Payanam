@@ -1,0 +1,337 @@
+{
+ "city": "Panjim",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q391123",
+   "city": "Panjim",
+   "name": "Basilica of Bom Jesus",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.50087,
+   "lon": 73.91159,
+   "source_url": "https://www.wikidata.org/wiki/Q391123"
+  },
+  {
+   "id": "wd-Q2942482",
+   "city": "Panjim",
+   "name": "Se Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.50377,
+   "lon": 73.91229,
+   "source_url": "https://www.wikidata.org/wiki/Q2942482"
+  },
+  {
+   "id": "wd-Q15726428",
+   "city": "Panjim",
+   "name": "Churches and convents of Goa",
+   "type": "history",
+   "outdoor": true,
+   "lat": 15.5024,
+   "lon": 73.9117,
+   "source_url": "https://www.wikidata.org/wiki/Q15726428"
+  },
+  {
+   "id": "wd-Q4991900",
+   "city": "Panjim",
+   "name": "Fort Aguada",
+   "type": "history",
+   "outdoor": true,
+   "lat": 15.49229,
+   "lon": 73.77365,
+   "source_url": "https://www.wikidata.org/wiki/Q4991900"
+  },
+  {
+   "id": "wd-Q20047855",
+   "city": "Panjim",
+   "name": "Church of Our Lady of the Rosary",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.50174,
+   "lon": 73.90495,
+   "source_url": "https://www.wikidata.org/wiki/Q20047855"
+  },
+  {
+   "id": "wd-Q5575115",
+   "city": "Panjim",
+   "name": "Goa State Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 15.49592,
+   "lon": 73.83361,
+   "source_url": "https://www.wikidata.org/wiki/Q5575115"
+  },
+  {
+   "id": "wd-Q3553247",
+   "city": "Panjim",
+   "name": "Vagator Beach",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 15.59797,
+   "lon": 73.74484,
+   "source_url": "https://www.wikidata.org/wiki/Q3553247"
+  },
+  {
+   "id": "wd-Q5117224",
+   "city": "Panjim",
+   "name": "Church of St. Francis of Assisi",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.50317,
+   "lon": 73.91138,
+   "source_url": "https://www.wikidata.org/wiki/Q5117224"
+  },
+  {
+   "id": "wd-Q7489022",
+   "city": "Panjim",
+   "name": "Shanta Durga Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.50772,
+   "lon": 73.80312,
+   "source_url": "https://www.wikidata.org/wiki/Q7489022"
+  },
+  {
+   "id": "wd-Q16251566",
+   "city": "Panjim",
+   "name": "Archaeological Museum and Portrait Gallery",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 15.50314,
+   "lon": 73.91086,
+   "source_url": "https://www.wikidata.org/wiki/Q16251566"
+  },
+  {
+   "id": "wd-Q24942720",
+   "city": "Panjim",
+   "name": "Museum of Goa",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 15.52552,
+   "lon": 73.79526,
+   "source_url": "https://www.wikidata.org/wiki/Q24942720"
+  },
+  {
+   "id": "wd-Q20053751",
+   "city": "Panjim",
+   "name": "Church of St. Cajetan",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.50567,
+   "lon": 73.91511,
+   "source_url": "https://www.wikidata.org/wiki/Q20053751"
+  },
+  {
+   "id": "wd-Q7111015",
+   "city": "Panjim",
+   "name": "Our Lady of the Immaculate Conception Church",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.49833,
+   "lon": 73.82944,
+   "source_url": "https://www.wikidata.org/wiki/Q7111015"
+  },
+  {
+   "id": "wd-Q2983675",
+   "city": "Panjim",
+   "name": "Saint Paul's College, Goa",
+   "type": "history",
+   "outdoor": true,
+   "lat": 15.49919,
+   "lon": 73.91851,
+   "source_url": "https://www.wikidata.org/wiki/Q2983675"
+  },
+  {
+   "id": "wd-Q5170732",
+   "city": "Panjim",
+   "name": "Corjuem Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 15.5968,
+   "lon": 73.8928,
+   "source_url": "https://www.wikidata.org/wiki/Q5170732"
+  },
+  {
+   "id": "wd-Q6940795",
+   "city": "Panjim",
+   "name": "Museum of Christian Art",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 15.50135,
+   "lon": 73.9073,
+   "source_url": "https://www.wikidata.org/wiki/Q6940795"
+  },
+  {
+   "id": "wd-Q10284074",
+   "city": "Panjim",
+   "name": "Fort of São Tiago of Banastarim",
+   "type": "history",
+   "outdoor": true,
+   "lat": 15.49122,
+   "lon": 73.95657,
+   "source_url": "https://www.wikidata.org/wiki/Q10284074"
+  },
+  {
+   "id": "wd-Q12063607",
+   "city": "Panjim",
+   "name": "Naval Aviation Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 15.37474,
+   "lon": 73.83854,
+   "source_url": "https://www.wikidata.org/wiki/Q12063607"
+  },
+  {
+   "id": "wd-Q5575103",
+   "city": "Panjim",
+   "name": "Goa Science Centre",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 15.47743,
+   "lon": 73.80908,
+   "source_url": "https://www.wikidata.org/wiki/Q5575103"
+  },
+  {
+   "id": "wd-Q10284063",
+   "city": "Panjim",
+   "name": "Colvale Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 15.61972,
+   "lon": 73.82972,
+   "source_url": "https://www.wikidata.org/wiki/Q10284063"
+  },
+  {
+   "id": "wd-Q9627847",
+   "city": "Panjim",
+   "name": "Arch of The Viceroys",
+   "type": "history",
+   "outdoor": true,
+   "lat": 15.50581,
+   "lon": 73.91368,
+   "source_url": "https://www.wikidata.org/wiki/Q9627847"
+  },
+  {
+   "id": "wd-Q5117203",
+   "city": "Panjim",
+   "name": "Church of St. Anne, Talaulim",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.4781,
+   "lon": 73.8914,
+   "source_url": "https://www.wikidata.org/wiki/Q5117203"
+  },
+  {
+   "id": "wd-Q30753669",
+   "city": "Panjim",
+   "name": "Church of St. Augustine, Goa",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.50017,
+   "lon": 73.90649,
+   "source_url": "https://www.wikidata.org/wiki/Q30753669"
+  },
+  {
+   "id": "wd-Q4832042",
+   "city": "Panjim",
+   "name": "Azad Maidan (Goa)",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 15.5,
+   "lon": 73.82611,
+   "source_url": "https://www.wikidata.org/wiki/Q4832042"
+  },
+  {
+   "id": "wd-Q7421143",
+   "city": "Panjim",
+   "name": "Saptakoteshwar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.554,
+   "lon": 73.937,
+   "source_url": "https://www.wikidata.org/wiki/Q7421143"
+  },
+  {
+   "id": "wd-Q6872686",
+   "city": "Panjim",
+   "name": "Miramar",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 15.48306,
+   "lon": 73.80722,
+   "source_url": "https://www.wikidata.org/wiki/Q6872686"
+  },
+  {
+   "id": "wd-Q28041245",
+   "city": "Panjim",
+   "name": "Chapel of our Lady of the Mount",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 15.50436,
+   "lon": 73.92335,
+   "source_url": "https://www.wikidata.org/wiki/Q28041245"
+  },
+  {
+   "id": "wd-Q6754242",
+   "city": "Panjim",
+   "name": "Mapusa Friday Market",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 15.588,
+   "lon": 73.813,
+   "source_url": "https://www.wikidata.org/wiki/Q6754242"
+  },
+  {
+   "id": "wd-Q7228097",
+   "city": "Panjim",
+   "name": "Ponte Conde de Linhares",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 15.50139,
+   "lon": 73.84833,
+   "source_url": "https://www.wikidata.org/wiki/Q7228097"
+  },
+  {
+   "id": "wd-Q8074900",
+   "city": "Panjim",
+   "name": "Zuari Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 15.4119,
+   "lon": 73.9069,
+   "source_url": "https://www.wikidata.org/wiki/Q8074900"
+  },
+  {
+   "id": "wd-Q115972287",
+   "city": "Panjim",
+   "name": "New Zuari Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 15.41154,
+   "lon": 73.9062,
+   "source_url": "https://www.wikidata.org/wiki/Q115972287"
+  },
+  {
+   "id": "wd-Q10283625",
+   "city": "Panjim",
+   "name": "Mormugão Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 15.42667,
+   "lon": 73.82222,
+   "source_url": "https://www.wikidata.org/wiki/Q10283625"
+  },
+  {
+   "id": "wd-Q48732688",
+   "city": "Panjim",
+   "name": "Atal Setu, Goa",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 15.50265,
+   "lon": 73.83713,
+   "source_url": "https://www.wikidata.org/wiki/Q48732688"
+  }
+ ]
+}

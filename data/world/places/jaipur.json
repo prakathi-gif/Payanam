@@ -1,0 +1,267 @@
+{
+ "city": "Jaipur",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q836531",
+   "city": "Jaipur",
+   "name": "Hawa Mahal",
+   "type": "history",
+   "outdoor": true,
+   "lat": 26.924,
+   "lon": 75.82672,
+   "source_url": "https://www.wikidata.org/wiki/Q836531"
+  },
+  {
+   "id": "wd-Q456817",
+   "city": "Jaipur",
+   "name": "Amber Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 26.9859,
+   "lon": 75.8507,
+   "source_url": "https://www.wikidata.org/wiki/Q456817"
+  },
+  {
+   "id": "wd-Q2757538",
+   "city": "Jaipur",
+   "name": "Jal Mahal",
+   "type": "history",
+   "outdoor": true,
+   "lat": 26.95333,
+   "lon": 75.84611,
+   "source_url": "https://www.wikidata.org/wiki/Q2757538"
+  },
+  {
+   "id": "wd-Q2722759",
+   "city": "Jaipur",
+   "name": "Jaigarh Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 26.98278,
+   "lon": 75.84472,
+   "source_url": "https://www.wikidata.org/wiki/Q2722759"
+  },
+  {
+   "id": "wd-Q2723395",
+   "city": "Jaipur",
+   "name": "City Palace",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 26.9255,
+   "lon": 75.8236,
+   "source_url": "https://www.wikidata.org/wiki/Q2723395"
+  },
+  {
+   "id": "wd-Q2723401",
+   "city": "Jaipur",
+   "name": "Nahargarh Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 26.9375,
+   "lon": 75.81583,
+   "source_url": "https://www.wikidata.org/wiki/Q2723401"
+  },
+  {
+   "id": "wd-Q4710411",
+   "city": "Jaipur",
+   "name": "Albert Hall Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 26.9118,
+   "lon": 75.8195,
+   "source_url": "https://www.wikidata.org/wiki/Q4710411"
+  },
+  {
+   "id": "wd-Q5589834",
+   "city": "Jaipur",
+   "name": "Govind Dev Ji Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 26.92892,
+   "lon": 75.82397,
+   "source_url": "https://www.wikidata.org/wiki/Q5589834"
+  },
+  {
+   "id": "wd-Q24930625",
+   "city": "Jaipur",
+   "name": "Maota Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 26.98333,
+   "lon": 75.8525,
+   "source_url": "https://www.wikidata.org/wiki/Q24930625"
+  },
+  {
+   "id": "wd-Q6165903",
+   "city": "Jaipur",
+   "name": "Jawahar Kala Kendra",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 26.8763,
+   "lon": 75.80917,
+   "source_url": "https://www.wikidata.org/wiki/Q6165903"
+  },
+  {
+   "id": "wd-Q28154167",
+   "city": "Jaipur",
+   "name": "Moti Dungri",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 26.89462,
+   "lon": 75.81674,
+   "source_url": "https://www.wikidata.org/wiki/Q28154167"
+  },
+  {
+   "id": "wd-Q19893629",
+   "city": "Jaipur",
+   "name": "Man Sagar Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 26.95611,
+   "lon": 75.84611,
+   "source_url": "https://www.wikidata.org/wiki/Q19893629"
+  },
+  {
+   "id": "wd-Q5523215",
+   "city": "Jaipur",
+   "name": "Garh Ganesh Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 26.94535,
+   "lon": 75.82696,
+   "source_url": "https://www.wikidata.org/wiki/Q5523215"
+  },
+  {
+   "id": "wd-Q21503605",
+   "city": "Jaipur",
+   "name": "Jagat Shiromani Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 26.98886,
+   "lon": 75.85118,
+   "source_url": "https://www.wikidata.org/wiki/Q21503605"
+  },
+  {
+   "id": "wd-Q7530898",
+   "city": "Jaipur",
+   "name": "Sisodiya Rani Bagh",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 26.89927,
+   "lon": 75.85863,
+   "source_url": "https://www.wikidata.org/wiki/Q7530898"
+  },
+  {
+   "id": "wd-Q7496623",
+   "city": "Jaipur",
+   "name": "Shila Devi",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 26.98688,
+   "lon": 75.85047,
+   "source_url": "https://www.wikidata.org/wiki/Q7496623"
+  },
+  {
+   "id": "wd-Q6165899",
+   "city": "Jaipur",
+   "name": "Jawahar Circle",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 26.8404,
+   "lon": 75.8003,
+   "source_url": "https://www.wikidata.org/wiki/Q6165899"
+  },
+  {
+   "id": "wd-Q24907234",
+   "city": "Jaipur",
+   "name": "World Trade Park, Jaipur",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 26.8534,
+   "lon": 75.8051,
+   "source_url": "https://www.wikidata.org/wiki/Q24907234"
+  },
+  {
+   "id": "wd-Q15229182",
+   "city": "Jaipur",
+   "name": "Jaipur Zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 26.91224,
+   "lon": 75.82144,
+   "source_url": "https://www.wikidata.org/wiki/Q15229182"
+  },
+  {
+   "id": "wd-Q95720868",
+   "city": "Jaipur",
+   "name": "Raj Mahal",
+   "type": "history",
+   "outdoor": true,
+   "lat": 26.98583,
+   "lon": 75.85028,
+   "source_url": "https://www.wikidata.org/wiki/Q95720868"
+  },
+  {
+   "id": "wd-Q2770471",
+   "city": "Jaipur",
+   "name": "Ram Niwas Garden",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 26.9153,
+   "lon": 75.8187,
+   "source_url": "https://www.wikidata.org/wiki/Q2770471"
+  },
+  {
+   "id": "wd-Q127787701",
+   "city": "Jaipur",
+   "name": "City Park, Jaipur",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 26.8575,
+   "lon": 75.7625,
+   "source_url": "https://www.wikidata.org/wiki/Q127787701"
+  },
+  {
+   "id": "wd-Q24931166",
+   "city": "Jaipur",
+   "name": "Sanghiji",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 26.815,
+   "lon": 75.78611,
+   "source_url": "https://www.wikidata.org/wiki/Q24931166"
+  },
+  {
+   "id": "wd-Q117473179",
+   "city": "Jaipur",
+   "name": "Amrapali Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 26.91524,
+   "lon": 75.80142,
+   "source_url": "https://www.wikidata.org/wiki/Q117473179"
+  },
+  {
+   "id": "wd-Q55615608",
+   "city": "Jaipur",
+   "name": "Kalki Mandir",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 26.92628,
+   "lon": 75.82687,
+   "source_url": "https://www.wikidata.org/wiki/Q55615608"
+  },
+  {
+   "id": "wd-Q12417933",
+   "city": "Jaipur",
+   "name": "Kanak Vrindavan",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 26.96356,
+   "lon": 75.84739,
+   "source_url": "https://www.wikidata.org/wiki/Q12417933"
+  }
+ ]
+}

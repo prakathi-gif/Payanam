@@ -17,7 +17,7 @@ SOURCE = "Our own assumptions, not measured data"
 
 def risk(trip: Trip, runs: int = 2000, seed: int = 7) -> dict:
     rng = random.Random(seed)
-    items = sorted((i for i in trip.items if i.active), key=lambda i: i.start)
+    items = sorted((i for i in trip.items if i.active), key=lambda i: i.starts)
     broken = {i.id: 0 for i in items}
     trouble = 0
     for _ in range(runs):

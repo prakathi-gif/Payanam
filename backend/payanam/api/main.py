@@ -7,15 +7,17 @@ from datetime import date
 from typing import Annotated, Any, Literal
 
 import uvicorn
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from ..agents.disruption import make_disruption
 from ..config import ROOT, mode
 from ..core.models import Disruption, Trip, Weights
+from ..core import world
 from ..core.places import load_places
 from ..llm.provider import LLM
+from ..pdf import trip_pdf
 from ..risk import risk
 from ..tools import ToolError, call_tool
 from ..workflow.service import NotWaiting, Service
@@ -90,6 +92,12 @@ def places():
     return [p.model_dump(mode="json") for p in load_places().values()]
 
 
+@app.get("/api/cities")
+def cities():
+    """Names for the search boxes. Any other city can still be typed."""
+    return world.suggestions()
+
+
 @app.post("/api/plans", status_code=201)
 def new_plan(body: NewPlan, svc: Svc):
     return {"id": svc.new_plan(body.text, wait=False)}
@@ -149,6 +157,12 @@ def get_trip(trip_id: str, svc: Svc):
     return {"id": trip_id, "trip": trip.model_dump(mode="json"), "total": trip.total}
 
 
+@app.get("/api/trips/{trip_id}/pdf")
+def get_pdf(trip_id: str, svc: Svc):
+    return Response(trip_pdf(_trip(svc, trip_id)), media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="payanam-{trip_id}.pdf"'})
+
+
 @app.get("/api/trips/{trip_id}/risk")
 def get_risk(trip_id: str, svc: Svc):
     return risk(_trip(svc, trip_id))
@@ -190,8 +204,8 @@ def check_now(trip_id: str, svc: Svc):
                 if w.get("bad_weather"):
                     found.append({"kind": "bad_weather", "item_id": item.id, "delay_minutes": 0,
                                   "text": f"Bad weather in {item.city}: {text}"})
-            elif item.mode == "flight" and item.service_id.startswith("SIM-"):
-                checked.append({"what": item.name, "result": "simulated flight, so there is no live status", "source": "simulated"})
+            elif item.mode == "flight" and item.service_id.startswith(("SIM-", "EST-")):
+                checked.append({"what": item.name, "result": f"{item.source} flight, so there is no live status", "source": item.source})
             elif item.mode == "flight":
                 f = call_tool("disruption", "flight_status", flight_number=item.service_id.split("/")[0], day=item.start.date())
                 checked.append({"what": item.name, "result": f["status"].replace("_", " "), "source": f["source"],
@@ -203,7 +217,7 @@ def check_now(trip_id: str, svc: Svc):
             checked.append({"what": item.name, "result": "could not be checked", "source": "none", "warning": str(error)})
     rides = sum(i.type == "transport" and i.mode != "flight" and i.active for i in trip.items)
     if rides:
-        checked.append({"what": f"{rides} train or bus rides", "result": "simulated, so there is no live status", "source": "simulated"})
+        checked.append({"what": f"{rides} train, bus or road trips", "result": "not real bookings, so there is no live status", "source": "simulated"})
     return {"checked_at": date.today(), "checked": checked, "found": found}
 
 

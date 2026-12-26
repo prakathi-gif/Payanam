@@ -5,17 +5,19 @@ from itertools import product
 
 from pydantic import BaseModel
 
-from ..core.models import FixedRules, Item, Trip
+from ..core import world
+from ..core.models import FixedRules, Item, Trip, WayThere
 from ..core.places import Place, load_places
 from ..core.scheduler import find_slot
 from ..core.verifier import Report, verify
 from ..llm.provider import LLM
-from ..tools import call_tool
+from ..tools import ToolError, call_tool
 from .base import pick
-from .request import Brief, obvious_problem, rooms_for
+from .request import MAX_DAYS, Brief, obvious_problem, rooms_for
 
 PER_DAY = {"relaxed": 3, "packed": 5}
 MIN_STAY = timedelta(hours=3)
+RIDES_PER_LEG = {2: 24, 3: 14, 4: 7, 5: 5, 6: 4}  # keeps the number of whole routes small
 
 
 def first_days(b: Brief) -> list[date]:
@@ -29,14 +31,22 @@ def first_days(b: Brief) -> list[date]:
 
 
 def ride_item(item_id: str, ride: dict, depends_on: list[str]) -> Item:
+    if ride["source"] == "estimated":
+        via = ride.get("via", [])
+        name = f"Road trip {ride['from_city']} to {ride['to_city']}" if ride["mode"] == "bus" else \
+            f"{'Flight' if via else 'Direct flight'} {ride['from_city']} to {ride['to_city']}{' via ' + ' and '.join(via) if via else ''}"
+    else:
+        name = f"Simulated {ride['mode']} {ride['from_city']} to {ride['to_city']}"
     return Item(
-        id=item_id, type="transport", depends_on=depends_on, city=ride["to_city"],
-        name=f"Simulated {ride['mode']} {ride['from_city']} to {ride['to_city']}",
+        id=item_id, type="transport", depends_on=depends_on, city=ride["to_city"], name=name,
+        **{k: ride[k] for k in ("via", "airports", "start_offset", "end_offset") if k in ride},
         **{k: ride[k] for k in ("from_city", "mode", "service_id", "start", "end", "cost", "source")})
 
 
 def hotel_item(item_id: str, hotel: dict, depends_on: list[str]) -> Item:
-    return Item(id=item_id, type="hotel", depends_on=depends_on,
+    return Item(id=item_id, type="hotel", depends_on=depends_on, price_note=hotel.get("price_note"),
+                start_offset=world.offset(hotel["city"], datetime.fromisoformat(hotel["start"])),
+                end_offset=world.offset(hotel["city"], datetime.fromisoformat(hotel["end"])),
                 **{k: hotel[k] for k in ("name", "city", "level", "start", "end", "latest_checkin", "cost", "source")})
 
 
@@ -54,7 +64,18 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
         rides = search(last_day if going_home else arrive[i])
         if not going_home:  # leaving the evening before is fine too
             rides += [r for r in search(arrive[i] - timedelta(days=1)) if r["start"][11:] >= "18:00"]
-        legs.append([r for r in rides if not b.not_before or r["start"][:10] >= b.not_before.isoformat()])
+        rides = [r for r in rides if not b.not_before or r["start"][:10] >= b.not_before.isoformat()]
+        if any(r["mode"] == "flight" and r["source"] == "estimated" and not r["via"] for r in rides):
+            rides = [r for r in rides if not r.get("via")]  # changing planes only makes sense without a direct flight
+        most = RIDES_PER_LEG.get(len(route) - 1, 4)
+        legs.append(rides if len(rides) <= most else sorted(rides, key=lambda r: r["cost"])[:most])
+
+    away = not all(map(world.is_home, route))
+
+    def lateness(combo):
+        """Hours each city loses because we come later than planned. Keeps the days fairly shared."""
+        return sum(max(0, (datetime.fromisoformat(r["end"]) - datetime.combine(day, time(12))).total_seconds() / 3600)
+                   for r, day in zip(combo, arrive))
 
     def score(combo):
         # Cheapest is not sensible if it wastes the trip, so daylight hours at
@@ -66,12 +87,12 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
                 day = b.start_date + timedelta(days=n)
                 a, z = max(arrive_at, datetime.combine(day, time(8))), min(leave_at, datetime.combine(day, time(20)))
                 seen += max(0, (z - a).total_seconds() / 3600)
-        return sum(r["cost"] for r in combo) - 60 * b.people * seen
+        return sum(r["cost"] for r in combo) - 60 * b.people * seen + (150 * b.people * lateness(combo) if away else 0)
     good = [c for c in product(*legs) if all(
         datetime.fromisoformat(y["start"]) - datetime.fromisoformat(x["end"]) >= MIN_STAY for x, y in zip(c, c[1:]))]
     good.sort(key=score)
     return {f"R{n}": (list(c), f"₹{sum(r['cost'] for r in c):,.0f}; " + "; ".join(
-        f"{r['mode']} {r['from_city']}-{r['to_city']} {r['start'][5:16]} to {r['end'][5:16]}" for r in c))
+        f"{r['mode']} {r['from_city']}-{r['to_city']}{' via ' + ' and '.join(r['via']) if r.get('via') else ''} {r['start'][5:16]} to {r['end'][5:16]}" for r in c))
         for n, c in enumerate(good[:6], 1)}
 
 
@@ -90,9 +111,10 @@ def build(b: Brief, rides: list[dict], level: int, ranking: list[Place]) -> Trip
         trip.items.append(ride_item(f"leg-{i}", ride, [f"leg-{i - 1}"] if i > 1 else []))
     for i, city in enumerate(b.destinations, 1):
         arrive, leave = trip.item(f"leg-{i}").end, trip.item(f"leg-{i + 1}").start
-        nights = (leave.date() - arrive.date()).days
+        checkin = arrive.date() if world.is_home(city) else world.first_night(arrive)
+        nights = (leave.date() - checkin).days
         if nights:
-            hotel = call_tool("hotel", "search_hotels", city=city, checkin=arrive.date(), nights=nights,
+            hotel = call_tool("hotel", "search_hotels", city=city, checkin=checkin, nights=nights,
                               rooms=rooms_for(b.people), level=level)[0]
             trip.items.append(hotel_item(f"hotel-{i}", hotel, [f"leg-{i}"]))
     days = [b.start_date + timedelta(days=n) for n in range(b.days)]
@@ -113,11 +135,37 @@ def build(b: Brief, rides: list[dict], level: int, ranking: list[Place]) -> Trip
     return trip
 
 
+def ways_for(b: Brief) -> list[WayThere]:
+    """Direct flights, or the best routes with changes, for the traveller to compare."""
+    route, found, seen = [b.origin, *b.destinations, b.origin], [], set()
+    for here, there in zip(route, route[1:]):
+        if frozenset((here, there)) not in seen:  # the way back is the same
+            seen.add(frozenset((here, there)))
+            found += [WayThere.model_validate(w) for w in call_tool("transport", "find_routes", from_city=here, to_city=there)]
+    return found
+
+
+def tips_for(b: Brief, trip: Trip) -> list[str]:
+    """What the traveller must check, because we cannot."""
+    if not any(i.source == "estimated" for i in trip.items):
+        return []
+    home, tips = world.find(b.origin), []
+    abroad = list(dict.fromkeys(c.country for d in b.destinations if (c := world.find(d)) and c.code != home.code))
+    stops = list(dict.fromkeys(v for i in trip.items for v in i.via if not (c := world.find(v)) or c.country not in (home.country, *abroad)))
+    if abroad:
+        tips.append(f"Check passport and visa rules for {', '.join(abroad)}" + (
+            f", and transit rules for {', '.join(stops)}" if stops else "") + ". We do not check them.")
+    return tips + [
+        "Flight times, fares and hotel prices are our estimates. Compare them with the airline and hotel before you decide.",
+        "The list of flight links is from 2014, so check that the route still runs.",
+        "The total covers travel, hotels and known entry fees. Food, local travel, visas and insurance are extra."]
+
+
 class Proposal(BaseModel):
     trip: Trip | None = None
     warnings: list[str] = []
     problem: str | None = None
-    notes: list[str] = []
+    can_change: bool = True  # False when no change to the request would help
 
 
 def combine(b: Brief, routes: list[list[dict]], levels: list[int], ranking: list[Place]) -> tuple[Trip | None, Report]:
@@ -138,6 +186,15 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
         return Proposal(problem=problem)
     who = f"{b.people} people ({b.children} children, {b.elderly} elderly), {b.days} days, budget ₹{b.budget:,.0f}"
 
+    try:
+        places = place_options(b)
+    except ToolError:
+        return Proposal(can_change=False, problem="We could not look up places for this city just now. "
+                        "Check your internet connection and try again in a minute.")
+    empty = [c for c in b.destinations if all(p.city != c for p in places.values())]
+    if empty:
+        return Proposal(can_change=False, problem=f"We found no known sights in {' and '.join(empty)}. Please choose a bigger city nearby.")
+
     routes = transport_options(b)
     if not routes:
         return Proposal(problem="We found no transport that fits these dates and rules. Trips need to start tomorrow or later.")
@@ -156,7 +213,6 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
     order = [b.hotel_level, *(int(i) for i in ids if int(i) != b.hotel_level)]
     order += [n for n in range(b.hotel_level, 0, -1) if n not in order]
 
-    places = place_options(b)
     ids, note = pick(llm, "itinerary", f"Order places to visit for {who}. They like: {', '.join(b.likes or ['anything'])}.",
                      {p.id: f"{p.name}, {p.city}, {p.type}, {'outdoor' if p.outdoor else 'indoor'}"
                       for p in places.values()}, most=8)
@@ -168,8 +224,15 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
     if trip is None:
         reasons = "; ".join(dict.fromkeys(p.message for p in report.problems)) or "there is no time left to visit anything"
         return Proposal(problem=f"We could not make a valid plan: {reasons}.")
-    warnings = [*report.warnings, *(f"Entry fee of {places[i.place_id].name} is unknown"
-                                    for i in trip.items if i.place_id and places[i.place_id].entry_fee is None)]
+    trip.ways, trip.tips = ways_for(b), tips_for(b, trip)
+    visits = [i for i in trip.items if i.place_id]
+    if len(visits) > 6:  # one line each would be a wall of text
+        unsure = [i.name for i in visits if not places[i.place_id].verified]
+        warnings = [*(w for w in report.warnings if not w.startswith("Opening hours")),
+                    f"Opening hours and entry fees are not confirmed for {', '.join(unsure)}"]
+    else:
+        warnings = [*report.warnings, *(f"Entry fee of {places[i.place_id].name} is unknown"
+                                        for i in visits if places[i.place_id].entry_fee is None)]
     if min(i.level for i in trip.items if i.type == "hotel") < b.hotel_level if any(
             i.type == "hotel" for i in trip.items) else False:
         warnings.insert(0, "The hotel is a level lower than you asked for, to stay within the budget")
@@ -179,8 +242,8 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
 def ways_out(b: Brief) -> list[dict]:
     """Changes that really lead to a valid plan. Each one is tried first."""
     ideas = []
-    if b.days > 3:
-        ideas.append(("Make it 3 days", {"days": 3}))
+    if b.days > MAX_DAYS:
+        ideas.append((f"Make it {MAX_DAYS} days", {"days": MAX_DAYS}))
     if b.days > len(b.destinations):
         ideas.append((f"Make it {b.days - 1} day{'s' * (b.days > 2)}", {"days": b.days - 1}))
     if len(b.destinations) > b.days:
@@ -191,7 +254,7 @@ def ways_out(b: Brief) -> list[dict]:
         ideas.append(("Take a budget hotel", {"hotel_level": 1}))
     if b.forbidden_modes:
         ideas.append(("Allow every kind of transport", {"forbidden_modes": []}))
-    if len(b.destinations) < b.days <= 2:
+    if len(b.destinations) < b.days < MAX_DAYS:
         ideas.append((f"Make it {b.days + 1} days", {"days": b.days + 1}))
     ideas += [(f"Raise the budget to ₹{b.budget * m:,.0f}", {"budget": b.budget * m}) for m in (1.5, 2, 3)]
     rules, works, budget_added = LLM(provider="rules"), [], False

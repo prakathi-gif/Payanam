@@ -29,4 +29,9 @@
 ## Sprint 5: results and finish
 - **The risk score uses our own delay assumptions,** because we found no source to cite. The interface says so.
 - **Telegram uses the same web API as the browser,** answers only one chat, and no agent can use it.
+- **Worldwide trips use open data with labelled estimates.** We found no free source of real timetables, fares or room prices. Routes come from OpenFlights (2014), fares from distance, and hotel ranges from World Bank price levels.
+- **A direct flight always comes first.** Routes with changes are planned only without one, but they stay available as repairs when a flight is cancelled.
+- **Times are kept local to each city and compared in UTC,** so a flight that lands "before" it leaves is still handled correctly.
+- **The evaluation finished on the code it started with** (commit ad93d1b), so the worldwide changes could not affect the comparison.
+- **fpdf2 and tzdata were added** for the PDF and for time zones on Windows.
 - **Kochi has no opening hours,** because the official pages we could read do not state them.

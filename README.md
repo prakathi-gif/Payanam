@@ -2,11 +2,11 @@
 
 Most AI planners make trips. Payanam repairs them when things go wrong.
 
-Payanam (Tamil for "journey") plans trips of 1 to 3 days in South India from a plain request. If a train is cancelled, a place closes or the weather turns, its agents make offers over one shared budget, and the system picks the valid fix that costs the traveller least. You always decide.
+Payanam (Tamil for "journey") plans trips of up to 10 days between cities anywhere in the world, from a plain request. It shows direct flights, or the best routes with changes when there is none, typical hotel prices and a day-by-day plan you can download as a PDF. It is for planning only and never books anything. If a flight is cancelled, a place closes or the weather turns, its agents make offers over one shared budget, and the system picks the valid fix that costs the traveller least. You always decide.
 
 > **Demo GIF:** not recorded yet. Follow [docs/DEMO.md](docs/DEMO.md) and put the file at `docs/demo.gif`.
 
-![A cancelled train and the best fix](docs/screenshots/5-repair.png)
+![A cancelled flight to Paris and the best fix](docs/screenshots/9-world-repair.png)
 
 [More screenshots](docs/screenshots/README.md)
 
@@ -95,15 +95,23 @@ loss = 5 * share of visits lost + 3 * hotel level dropped + 4 * (hours late / 10
 
 | Data | Status |
 |---|---|
+| Cities, airports and sights | Real open data: GeoNames, OpenFlights and Wikidata |
+| Which airports have a direct flight | Real, but from 2014, so a route may have changed |
+| Road distance and driving time | Real: OpenStreetMap data through OSRM |
+| Flight and road times, fares, hotel price ranges | Our estimates, from distance and World Bank price levels |
 | Weather | Real: Open-Meteo, live or recorded |
 | Flight status | Live code for AeroDataBox, tested only with made-up replies so far |
-| Trains, buses, flights, hotels, prices | Simulated |
-| Opening hours, fees, places | From official pages where found, not yet verified by hand. Unknown values stay unknown |
+| Trains, buses, flights, hotels and prices between our five home cities | Simulated |
+| Opening hours and fees | For the five home cities, from official pages where found, not yet verified by hand. Unknown everywhere else |
 | Delay chances in "Weak points" | Our own assumptions |
 
 ## Limitations
 
-- Five cities, and trips of up to 3 days.
+- Trips of up to 10 days and 5 cities. The five home cities (Chennai, Coimbatore, Kochi, Madurai and Rameswaram) have hand-collected data.
+- Flight links are from 2014, and no free source gives timetables or real fares. Departure times are examples.
+- Trains outside the home cities are not covered. Visas, food, local travel and insurance are not in the total.
+- A city we have not saved needs the internet the first time. 24 popular cities are included.
+- The evaluation covers trips between the home cities only, not worldwide trips.
 - Many opening hours and fees are unknown, so the plan warns you about them.
 - Visits are assumed to take 90 minutes, and city travel 20 km/h.
 - There is no food, accessibility or child-specific data. Payanam says so when you ask for it.
@@ -116,4 +124,5 @@ loss = 5 * share of visits lost + 3 * hotel level dropped + 4 * (hours late / 10
 - *TripTide: A Benchmark for Adaptive Travel Planning under Disruptions*, Findings of ACL 2026. [Paper](https://aclanthology.org/2026.findings-acl.2002.pdf)
 - [Weather data by Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We select daily values and add our own "bad weather" flag.
 - [Flight data by AeroDataBox](https://aerodatabox.com/)
+- Cities: [GeoNames](https://www.geonames.org/), CC BY 4.0. Flight links: [OpenFlights](https://openflights.org/data), ODbL. Sights: [Wikidata](https://www.wikidata.org/), CC0. Roads: [OSRM](https://project-osrm.org/) with data from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Price levels: [World Bank](https://data.worldbank.org/), CC BY 4.0. We select and shorten this data.
 - The sources for each place are listed in [docs/CITY_DATA_CHECKLIST.md](docs/CITY_DATA_CHECKLIST.md)

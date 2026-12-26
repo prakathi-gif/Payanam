@@ -1,0 +1,87 @@
+{
+ "city": "Bengaluru",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q2588520",
+   "city": "Bengaluru",
+   "name": "Bannerghatta National Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 12.80083,
+   "lon": 77.57556,
+   "source_url": "https://www.wikidata.org/wiki/Q2588520"
+  },
+  {
+   "id": "wd-Q200711",
+   "city": "Bengaluru",
+   "name": "Lalbagh Botanical Garden, Bangalore",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 12.95,
+   "lon": 77.59,
+   "source_url": "https://www.wikidata.org/wiki/Q200711"
+  },
+  {
+   "id": "wd-Q4883488",
+   "city": "Bengaluru",
+   "name": "Bellandur Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 12.93509,
+   "lon": 77.66815,
+   "source_url": "https://www.wikidata.org/wiki/Q4883488"
+  },
+  {
+   "id": "wd-Q3633776",
+   "city": "Bengaluru",
+   "name": "Cubbon Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 12.975,
+   "lon": 77.59333,
+   "source_url": "https://www.wikidata.org/wiki/Q3633776"
+  },
+  {
+   "id": "wd-Q3520057",
+   "city": "Bengaluru",
+   "name": "Bengaluru Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 12.99853,
+   "lon": 77.5921,
+   "source_url": "https://www.wikidata.org/wiki/Q3520057"
+  },
+  {
+   "id": "wd-Q6958784",
+   "city": "Bengaluru",
+   "name": "Nageshvara Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 12.87674,
+   "lon": 77.62671,
+   "source_url": "https://www.wikidata.org/wiki/Q6958784"
+  },
+  {
+   "id": "wd-Q2065042",
+   "city": "Bengaluru",
+   "name": "Dharmaraya Swamy Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 12.96544,
+   "lon": 77.58339,
+   "source_url": "https://www.wikidata.org/wiki/Q2065042"
+  },
+  {
+   "id": "wd-Q7588004",
+   "city": "Bengaluru",
+   "name": "St. Francis Xavier's Cathedral, Bengaluru",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 12.9925,
+   "lon": 77.6111,
+   "source_url": "https://www.wikidata.org/wiki/Q7588004"
+  }
+ ]
+}

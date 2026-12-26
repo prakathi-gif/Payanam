@@ -1,0 +1,407 @@
+{
+ "city": "Istanbul",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q12506",
+   "city": "Istanbul",
+   "name": "Hagia Sophia",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.00833,
+   "lon": 28.98,
+   "source_url": "https://www.wikidata.org/wiki/Q12506"
+  },
+  {
+   "id": "wd-Q80541",
+   "city": "Istanbul",
+   "name": "Sultan Ahmed Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.00539,
+   "lon": 28.97682,
+   "source_url": "https://www.wikidata.org/wiki/Q80541"
+  },
+  {
+   "id": "wd-Q170495",
+   "city": "Istanbul",
+   "name": "Topkapı Palace",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.013,
+   "lon": 28.984,
+   "source_url": "https://www.wikidata.org/wiki/Q170495"
+  },
+  {
+   "id": "wd-Q178643",
+   "city": "Istanbul",
+   "name": "Süleymaniye Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.01611,
+   "lon": 28.96389,
+   "source_url": "https://www.wikidata.org/wiki/Q178643"
+  },
+  {
+   "id": "wd-Q91274",
+   "city": "Istanbul",
+   "name": "Galata Tower",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.02563,
+   "lon": 28.97415,
+   "source_url": "https://www.wikidata.org/wiki/Q91274"
+  },
+  {
+   "id": "wd-Q4484",
+   "city": "Istanbul",
+   "name": "Bosphorus Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.04556,
+   "lon": 29.03403,
+   "source_url": "https://www.wikidata.org/wiki/Q4484"
+  },
+  {
+   "id": "wd-Q274141",
+   "city": "Istanbul",
+   "name": "Dolmabahçe Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.03944,
+   "lon": 29.00167,
+   "source_url": "https://www.wikidata.org/wiki/Q274141"
+  },
+  {
+   "id": "wd-Q736072",
+   "city": "Istanbul",
+   "name": "Taksim Square",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.03694,
+   "lon": 28.98583,
+   "source_url": "https://www.wikidata.org/wiki/Q736072"
+  },
+  {
+   "id": "wd-Q505954",
+   "city": "Istanbul",
+   "name": "Grand Bazaar",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 41.01058,
+   "lon": 28.96793,
+   "source_url": "https://www.wikidata.org/wiki/Q505954"
+  },
+  {
+   "id": "wd-Q849489",
+   "city": "Istanbul",
+   "name": "Chora Church",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.03111,
+   "lon": 28.93917,
+   "source_url": "https://www.wikidata.org/wiki/Q849489"
+  },
+  {
+   "id": "wd-Q848397",
+   "city": "Istanbul",
+   "name": "Maiden's Tower",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.02111,
+   "lon": 29.00417,
+   "source_url": "https://www.wikidata.org/wiki/Q848397"
+  },
+  {
+   "id": "wd-Q644677",
+   "city": "Istanbul",
+   "name": "Şehzade Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.01379,
+   "lon": 28.95717,
+   "source_url": "https://www.wikidata.org/wiki/Q644677"
+  },
+  {
+   "id": "wd-Q369967",
+   "city": "Istanbul",
+   "name": "Fatih Sultan Mehmet Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.09111,
+   "lon": 29.06139,
+   "source_url": "https://www.wikidata.org/wiki/Q369967"
+  },
+  {
+   "id": "wd-Q911720",
+   "city": "Istanbul",
+   "name": "New Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.01687,
+   "lon": 28.97214,
+   "source_url": "https://www.wikidata.org/wiki/Q911720"
+  },
+  {
+   "id": "wd-Q216511",
+   "city": "Istanbul",
+   "name": "Basilica Cistern",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.0084,
+   "lon": 28.97792,
+   "source_url": "https://www.wikidata.org/wiki/Q216511"
+  },
+  {
+   "id": "wd-Q756189",
+   "city": "Istanbul",
+   "name": "Fatih Istanbul Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.01972,
+   "lon": 28.94972,
+   "source_url": "https://www.wikidata.org/wiki/Q756189"
+  },
+  {
+   "id": "wd-Q736676",
+   "city": "Istanbul",
+   "name": "Hagia Irene",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.00972,
+   "lon": 28.98111,
+   "source_url": "https://www.wikidata.org/wiki/Q736676"
+  },
+  {
+   "id": "wd-Q81523",
+   "city": "Istanbul",
+   "name": "Galata Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 41.02,
+   "lon": 28.97306,
+   "source_url": "https://www.wikidata.org/wiki/Q81523"
+  },
+  {
+   "id": "wd-Q176380",
+   "city": "Istanbul",
+   "name": "Ortaköy Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.04733,
+   "lon": 29.02681,
+   "source_url": "https://www.wikidata.org/wiki/Q176380"
+  },
+  {
+   "id": "wd-Q636978",
+   "city": "Istanbul",
+   "name": "Istanbul Archaeology Museums",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.01167,
+   "lon": 28.98139,
+   "source_url": "https://www.wikidata.org/wiki/Q636978"
+  },
+  {
+   "id": "wd-Q1144576",
+   "city": "Istanbul",
+   "name": "Little Hagia Sophia",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.00278,
+   "lon": 28.97194,
+   "source_url": "https://www.wikidata.org/wiki/Q1144576"
+  },
+  {
+   "id": "wd-Q90801",
+   "city": "Istanbul",
+   "name": "Rumeli Hisarı",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.08472,
+   "lon": 29.05611,
+   "source_url": "https://www.wikidata.org/wiki/Q90801"
+  },
+  {
+   "id": "wd-Q1137511",
+   "city": "Istanbul",
+   "name": "Rüstem Pasha Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.01759,
+   "lon": 28.96875,
+   "source_url": "https://www.wikidata.org/wiki/Q1137511"
+  },
+  {
+   "id": "wd-Q668641",
+   "city": "Istanbul",
+   "name": "Spice Bazaar",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 41.01639,
+   "lon": 28.97056,
+   "source_url": "https://www.wikidata.org/wiki/Q668641"
+  },
+  {
+   "id": "wd-Q794349",
+   "city": "Istanbul",
+   "name": "Beylerbeyi Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.0426,
+   "lon": 29.0399,
+   "source_url": "https://www.wikidata.org/wiki/Q794349"
+  },
+  {
+   "id": "wd-Q911734",
+   "city": "Istanbul",
+   "name": "Yıldız Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.0494,
+   "lon": 29.0111,
+   "source_url": "https://www.wikidata.org/wiki/Q911734"
+  },
+  {
+   "id": "wd-Q1572472",
+   "city": "Istanbul",
+   "name": "Sokollu Mehmed Pasha I Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.00472,
+   "lon": 28.97194,
+   "source_url": "https://www.wikidata.org/wiki/Q1572472"
+  },
+  {
+   "id": "wd-Q273225",
+   "city": "Istanbul",
+   "name": "Çırağan Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.04344,
+   "lon": 29.01539,
+   "source_url": "https://www.wikidata.org/wiki/Q273225"
+  },
+  {
+   "id": "wd-Q81650",
+   "city": "Istanbul",
+   "name": "Anadoluhisarı",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.08214,
+   "lon": 29.06703,
+   "source_url": "https://www.wikidata.org/wiki/Q81650"
+  },
+  {
+   "id": "wd-Q853064",
+   "city": "Istanbul",
+   "name": "Bayezid II Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.01028,
+   "lon": 28.96528,
+   "source_url": "https://www.wikidata.org/wiki/Q853064"
+  },
+  {
+   "id": "wd-Q1551419",
+   "city": "Istanbul",
+   "name": "Monastery of Stoudios",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 40.99611,
+   "lon": 28.92861,
+   "source_url": "https://www.wikidata.org/wiki/Q1551419"
+  },
+  {
+   "id": "wd-Q590900",
+   "city": "Istanbul",
+   "name": "Laleli Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.01,
+   "lon": 28.95667,
+   "source_url": "https://www.wikidata.org/wiki/Q590900"
+  },
+  {
+   "id": "wd-Q1420984",
+   "city": "Istanbul",
+   "name": "Pammakaristos Church",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.02917,
+   "lon": 28.94639,
+   "source_url": "https://www.wikidata.org/wiki/Q1420984"
+  },
+  {
+   "id": "wd-Q1430090",
+   "city": "Istanbul",
+   "name": "Nuruosmaniye Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.01028,
+   "lon": 28.97028,
+   "source_url": "https://www.wikidata.org/wiki/Q1430090"
+  },
+  {
+   "id": "wd-Q1581190",
+   "city": "Istanbul",
+   "name": "Mihrimah Edirnekapı Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.02917,
+   "lon": 28.93583,
+   "source_url": "https://www.wikidata.org/wiki/Q1581190"
+  },
+  {
+   "id": "wd-Q1346546",
+   "city": "Istanbul",
+   "name": "Church of St. George",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.02909,
+   "lon": 28.95182,
+   "source_url": "https://www.wikidata.org/wiki/Q1346546"
+  },
+  {
+   "id": "wd-Q525939",
+   "city": "Istanbul",
+   "name": "Turkish and Islamic Arts Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 41.00628,
+   "lon": 28.97456,
+   "source_url": "https://www.wikidata.org/wiki/Q525939"
+  },
+  {
+   "id": "wd-Q2086068",
+   "city": "Istanbul",
+   "name": "Dolmabahçe Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.03673,
+   "lon": 28.99529,
+   "source_url": "https://www.wikidata.org/wiki/Q2086068"
+  },
+  {
+   "id": "wd-Q956677",
+   "city": "Istanbul",
+   "name": "Eyüp Sultan Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 41.04795,
+   "lon": 28.93379,
+   "source_url": "https://www.wikidata.org/wiki/Q956677"
+  },
+  {
+   "id": "wd-Q1003322",
+   "city": "Istanbul",
+   "name": "Boukoleon Palace",
+   "type": "history",
+   "outdoor": true,
+   "lat": 41.0025,
+   "lon": 28.97556,
+   "source_url": "https://www.wikidata.org/wiki/Q1003322"
+  }
+ ]
+}

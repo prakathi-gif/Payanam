@@ -42,7 +42,8 @@ export default function App() {
         {!['plan', 'trip', 'repair'].includes(page) && <RequestPage />}
         <Alert color="gray" mt="xl" variant="transparent" p={0}>
           <Text size="xs" c="gray.7">
-            Trains, buses, flights, hotels and prices are simulated. Opening hours are not verified. Payanam never books or pays for anything.
+            This is a plan, not a booking. Times and prices are simulated or estimated, flight links are from 2014, and opening hours are not verified.
+            {' '}Places: Wikidata. Cities: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Flight links: <a href="https://openflights.org/data">OpenFlights</a> (ODbL). Roads: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Price levels: World Bank (CC BY 4.0).
             {' '}<a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
             {' '}<a href="https://aerodatabox.com/">Flight data by AeroDataBox</a>.
           </Text>

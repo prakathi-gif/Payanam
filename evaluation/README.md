@@ -26,6 +26,8 @@ It stops when the daily Groq limit is reached and continues from the same place.
 
 Do not change the agents, prompts or cases halfway through a set. If you must, delete that set's results file and start again.
 
+The `india` results were made with commit ad93d1b, before worldwide trips were added.
+
 ## How to read the results
 
 - **Pass rate:** a case passes only if every disruption in it was repaired without breaking a rule.

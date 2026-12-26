@@ -1,0 +1,167 @@
+{
+ "city": "Kolkata",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q1356352",
+   "city": "Kolkata",
+   "name": "Victoria Memorial",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 22.5449,
+   "lon": 88.3425,
+   "source_url": "https://www.wikidata.org/wiki/Q1356352"
+  },
+  {
+   "id": "wd-Q1364900",
+   "city": "Kolkata",
+   "name": "Indian Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 22.55806,
+   "lon": 88.35083,
+   "source_url": "https://www.wikidata.org/wiki/Q1364900"
+  },
+  {
+   "id": "wd-Q739641",
+   "city": "Kolkata",
+   "name": "Howrah Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 22.58527,
+   "lon": 88.34694,
+   "source_url": "https://www.wikidata.org/wiki/Q739641"
+  },
+  {
+   "id": "wd-Q1157765",
+   "city": "Kolkata",
+   "name": "Dakshineswar Kali Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 22.655,
+   "lon": 88.35778,
+   "source_url": "https://www.wikidata.org/wiki/Q1157765"
+  },
+  {
+   "id": "wd-Q2750027",
+   "city": "Kolkata",
+   "name": "Fort William",
+   "type": "history",
+   "outdoor": true,
+   "lat": 22.55778,
+   "lon": 88.33806,
+   "source_url": "https://www.wikidata.org/wiki/Q2750027"
+  },
+  {
+   "id": "wd-Q535970",
+   "city": "Kolkata",
+   "name": "Kalighat Kali Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 22.52028,
+   "lon": 88.34208,
+   "source_url": "https://www.wikidata.org/wiki/Q535970"
+  },
+  {
+   "id": "wd-Q1145433",
+   "city": "Kolkata",
+   "name": "Vidyasagar Setu",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 22.55694,
+   "lon": 88.32778,
+   "source_url": "https://www.wikidata.org/wiki/Q1145433"
+  },
+  {
+   "id": "wd-Q1898467",
+   "city": "Kolkata",
+   "name": "St. Paul's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 22.54417,
+   "lon": 88.34667,
+   "source_url": "https://www.wikidata.org/wiki/Q1898467"
+  },
+  {
+   "id": "wd-Q3349172",
+   "city": "Kolkata",
+   "name": "Tipu Sultan Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 22.56552,
+   "lon": 88.35209,
+   "source_url": "https://www.wikidata.org/wiki/Q3349172"
+  },
+  {
+   "id": "wd-Q3346386",
+   "city": "Kolkata",
+   "name": "Acharya Jagadish Chandra Bose Indian Botanic Garden",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 22.56056,
+   "lon": 88.28694,
+   "source_url": "https://www.wikidata.org/wiki/Q3346386"
+  },
+  {
+   "id": "wd-Q987578",
+   "city": "Kolkata",
+   "name": "Maidan",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 22.55139,
+   "lon": 88.34722,
+   "source_url": "https://www.wikidata.org/wiki/Q987578"
+  },
+  {
+   "id": "wd-Q5052457",
+   "city": "Kolkata",
+   "name": "Cathedral of the Most Holy Rosary",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 22.57866,
+   "lon": 88.35272,
+   "source_url": "https://www.wikidata.org/wiki/Q5052457"
+  },
+  {
+   "id": "wd-Q12062296",
+   "city": "Kolkata",
+   "name": "Nakhoda Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 22.57639,
+   "lon": 88.35583,
+   "source_url": "https://www.wikidata.org/wiki/Q12062296"
+  },
+  {
+   "id": "wd-Q3347163",
+   "city": "Kolkata",
+   "name": "Jorasanko Thakur Bari",
+   "type": "history",
+   "outdoor": true,
+   "lat": 22.585,
+   "lon": 88.3592,
+   "source_url": "https://www.wikidata.org/wiki/Q3347163"
+  },
+  {
+   "id": "wd-Q6755210",
+   "city": "Kolkata",
+   "name": "Marble Palace",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 22.58238,
+   "lon": 88.36014,
+   "source_url": "https://www.wikidata.org/wiki/Q6755210"
+  },
+  {
+   "id": "wd-Q816234",
+   "city": "Kolkata",
+   "name": "Belur Math",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 22.6324,
+   "lon": 88.35652,
+   "source_url": "https://www.wikidata.org/wiki/Q816234"
+  }
+ ]
+}

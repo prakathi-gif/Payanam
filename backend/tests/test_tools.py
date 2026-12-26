@@ -26,7 +26,7 @@ async def test_no_tool_can_pay_book_or_send():
     for server in (flights.mcp, weather.mcp, travel_data.mcp):
         async with Client(server) as client:
             names |= {t.name for t in (await client.list_tools()).tools}
-    assert names == {"flight_status", "daily_forecast", "search_transport", "search_hotels", "list_places"}
+    assert names == {"flight_status", "daily_forecast", "search_transport", "find_routes", "search_hotels", "list_places"}
 
 
 async def test_flight_replay():

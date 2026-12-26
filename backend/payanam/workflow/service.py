@@ -3,13 +3,13 @@ import sqlite3
 import threading
 import uuid
 from collections.abc import Callable
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 
 from ..agents.disruption import read_disruption
-from ..core.models import Disruption, Trip
+from ..core.models import HOME_OFFSET, Disruption, Trip
 from ..llm.provider import LLM
 from ..tracing import flush, observe
 from .plan_graph import Planner
@@ -52,8 +52,10 @@ class Service:
             trip.item(event.item_id)  # a KeyError here is better than one mid-run
         # Never offer a ride that has already left. For a past trip, such as an
         # old demo, there is no useful "now", so the agents use their default.
-        happens = trip.item(event.item_id).start if event.item_id else event.start
-        if event.known_at is None and self.clock() < happens:
+        hit = trip.item(event.item_id) if event.item_id else next(
+            (i for i in trip.items if i.type == "activity" and (i.place_id == event.place_id or i.city == event.city)), None)
+        happens = hit.starts if event.item_id else event.start - timedelta(minutes=hit.start_offset if hit else HOME_OFFSET)
+        if event.known_at is None and self.clock() - timedelta(minutes=HOME_OFFSET) < happens:
             event = event.model_copy(update={"known_at": self.clock()})
         run_id = uuid.uuid4().hex[:12]
         self.store.add_run(run_id, "preview" if preview else "repair", trip_id)

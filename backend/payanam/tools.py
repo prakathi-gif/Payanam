@@ -7,10 +7,10 @@ from mcp import Client
 from .mcp_servers import flights, travel_data, weather
 
 SERVERS = {"search_transport": travel_data.mcp, "search_hotels": travel_data.mcp,
-           "list_places": travel_data.mcp, "flight_status": flights.mcp, "daily_forecast": weather.mcp}
+           "list_places": travel_data.mcp, "find_routes": travel_data.mcp, "flight_status": flights.mcp, "daily_forecast": weather.mcp}
 
 ALLOWED = {
-    "transport": {"search_transport", "flight_status"},
+    "transport": {"search_transport", "find_routes", "flight_status"},
     "hotel": {"search_hotels"},
     "itinerary": {"list_places", "daily_forecast"},
     "disruption": {"flight_status", "daily_forecast"},

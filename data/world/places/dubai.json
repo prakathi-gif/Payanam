@@ -1,0 +1,157 @@
+{
+ "city": "Dubai",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q12495",
+   "city": "Dubai",
+   "name": "Burj Khalifa",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 25.19722,
+   "lon": 55.27417,
+   "source_url": "https://www.wikidata.org/wiki/Q12495"
+  },
+  {
+   "id": "wd-Q1133309",
+   "city": "Dubai",
+   "name": "Dubai Mall",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 25.1975,
+   "lon": 55.27917,
+   "source_url": "https://www.wikidata.org/wiki/Q1133309"
+  },
+  {
+   "id": "wd-Q1066448",
+   "city": "Dubai",
+   "name": "Mall of the Emirates",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 25.11806,
+   "lon": 55.20056,
+   "source_url": "https://www.wikidata.org/wiki/Q1066448"
+  },
+  {
+   "id": "wd-Q2384491",
+   "city": "Dubai",
+   "name": "The Dubai Fountain",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 25.19519,
+   "lon": 55.27506,
+   "source_url": "https://www.wikidata.org/wiki/Q2384491"
+  },
+  {
+   "id": "wd-Q40132250",
+   "city": "Dubai",
+   "name": "Ain Dubai",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 25.08011,
+   "lon": 55.12406,
+   "source_url": "https://www.wikidata.org/wiki/Q40132250"
+  },
+  {
+   "id": "wd-Q22948398",
+   "city": "Dubai",
+   "name": "Museum of the Future",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 25.21912,
+   "lon": 55.2821,
+   "source_url": "https://www.wikidata.org/wiki/Q22948398"
+  },
+  {
+   "id": "wd-Q200856",
+   "city": "Dubai",
+   "name": "Wild Wadi Water Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 25.13944,
+   "lon": 55.18917,
+   "source_url": "https://www.wikidata.org/wiki/Q200856"
+  },
+  {
+   "id": "wd-Q1262899",
+   "city": "Dubai",
+   "name": "Dubai Internet City",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 25.095,
+   "lon": 55.16,
+   "source_url": "https://www.wikidata.org/wiki/Q1262899"
+  },
+  {
+   "id": "wd-Q21036724",
+   "city": "Dubai",
+   "name": "Dubai Miracle Garden",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 25.05981,
+   "lon": 55.24454,
+   "source_url": "https://www.wikidata.org/wiki/Q21036724"
+  },
+  {
+   "id": "wd-Q2298717",
+   "city": "Dubai",
+   "name": "Jumeirah Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 25.23397,
+   "lon": 55.2655,
+   "source_url": "https://www.wikidata.org/wiki/Q2298717"
+  },
+  {
+   "id": "wd-Q2913336",
+   "city": "Dubai",
+   "name": "Dubai Opera House",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 25.20795,
+   "lon": 55.3441,
+   "source_url": "https://www.wikidata.org/wiki/Q2913336"
+  },
+  {
+   "id": "wd-Q6310943",
+   "city": "Dubai",
+   "name": "Jumeirah Beach",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 25.1647,
+   "lon": 55.2072,
+   "source_url": "https://www.wikidata.org/wiki/Q6310943"
+  },
+  {
+   "id": "wd-Q511504",
+   "city": "Dubai",
+   "name": "Ibn Battuta Mall",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 25.04468,
+   "lon": 55.12194,
+   "source_url": "https://www.wikidata.org/wiki/Q511504"
+  },
+  {
+   "id": "wd-Q2659361",
+   "city": "Dubai",
+   "name": "Wafi City",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 25.22888,
+   "lon": 55.31925,
+   "source_url": "https://www.wikidata.org/wiki/Q2659361"
+  },
+  {
+   "id": "wd-Q5310637",
+   "city": "Dubai",
+   "name": "Dubai Zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 25.22237,
+   "lon": 55.25658,
+   "source_url": "https://www.wikidata.org/wiki/Q5310637"
+  }
+ ]
+}

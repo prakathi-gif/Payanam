@@ -90,7 +90,7 @@ class Planner:
             log.append(note("verifier", "The plan passed every check."))
             return {**out, "trip": made.trip.model_dump(mode="json"), "warnings": made.warnings, "problem": None,
                     "choices": [], "status": "approving"}
-        return {**out, "trip": None, "problem": made.problem, "choices": ways_out(brief), "warnings": [], "status": "impossible"}
+        return {**out, "trip": None, "problem": made.problem, "choices": ways_out(brief) if made.can_change else [], "warnings": [], "status": "impossible"}
 
     def approve(self, state: PlanState) -> dict:
         reply = interrupt({"type": "approve_plan"})

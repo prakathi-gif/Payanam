@@ -1,0 +1,407 @@
+{
+ "city": "Singapore",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q3046409",
+   "city": "Singapore",
+   "name": "Singapore Botanic Gardens",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.3151,
+   "lon": 103.8162,
+   "source_url": "https://www.wikidata.org/wiki/Q3046409"
+  },
+  {
+   "id": "wd-Q630135",
+   "city": "Singapore",
+   "name": "Gardens by the Bay",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.28332,
+   "lon": 103.86527,
+   "source_url": "https://www.wikidata.org/wiki/Q630135"
+  },
+  {
+   "id": "wd-Q752407",
+   "city": "Singapore",
+   "name": "Singapore Flyer",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 1.28939,
+   "lon": 103.86322,
+   "source_url": "https://www.wikidata.org/wiki/Q752407"
+  },
+  {
+   "id": "wd-Q2709506",
+   "city": "Singapore",
+   "name": "Singapore Zoo",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.40471,
+   "lon": 103.79105,
+   "source_url": "https://www.wikidata.org/wiki/Q2709506"
+  },
+  {
+   "id": "wd-Q2681107",
+   "city": "Singapore",
+   "name": "The Helix Bridge",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 1.28762,
+   "lon": 103.861,
+   "source_url": "https://www.wikidata.org/wiki/Q2681107"
+  },
+  {
+   "id": "wd-Q1547682",
+   "city": "Singapore",
+   "name": "Jurong Bird Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.32101,
+   "lon": 103.70703,
+   "source_url": "https://www.wikidata.org/wiki/Q1547682"
+  },
+  {
+   "id": "wd-Q632689",
+   "city": "Singapore",
+   "name": "National Museum of Singapore",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 1.29672,
+   "lon": 103.84864,
+   "source_url": "https://www.wikidata.org/wiki/Q632689"
+  },
+  {
+   "id": "wd-Q1907146",
+   "city": "Singapore",
+   "name": "Masjid Sultan",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.30214,
+   "lon": 103.859,
+   "source_url": "https://www.wikidata.org/wiki/Q1907146"
+  },
+  {
+   "id": "wd-Q1186714",
+   "city": "Singapore",
+   "name": "Universal Studios Singapore",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.255,
+   "lon": 103.82167,
+   "source_url": "https://www.wikidata.org/wiki/Q1186714"
+  },
+  {
+   "id": "wd-Q6819812",
+   "city": "Singapore",
+   "name": "Merlion Park",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 1.28683,
+   "lon": 103.855,
+   "source_url": "https://www.wikidata.org/wiki/Q6819812"
+  },
+  {
+   "id": "wd-Q6970475",
+   "city": "Singapore",
+   "name": "National Gallery Singapore",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 1.29049,
+   "lon": 103.85186,
+   "source_url": "https://www.wikidata.org/wiki/Q6970475"
+  },
+  {
+   "id": "wd-Q2428845",
+   "city": "Singapore",
+   "name": "Sri Mariamman Temple, Singapore",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.28261,
+   "lon": 103.845,
+   "source_url": "https://www.wikidata.org/wiki/Q2428845"
+  },
+  {
+   "id": "wd-Q559113",
+   "city": "Singapore",
+   "name": "Esplanade – Theatres on the Bay",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 1.28972,
+   "lon": 103.85528,
+   "source_url": "https://www.wikidata.org/wiki/Q559113"
+  },
+  {
+   "id": "wd-Q2744014",
+   "city": "Singapore",
+   "name": "ArtScience Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 1.28611,
+   "lon": 103.859,
+   "source_url": "https://www.wikidata.org/wiki/Q2744014"
+  },
+  {
+   "id": "wd-Q2032637",
+   "city": "Singapore",
+   "name": "Singapore Art Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 1.29694,
+   "lon": 103.85056,
+   "source_url": "https://www.wikidata.org/wiki/Q2032637"
+  },
+  {
+   "id": "wd-Q168806",
+   "city": "Singapore",
+   "name": "St Andrew's Cathedral",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.29222,
+   "lon": 103.85222,
+   "source_url": "https://www.wikidata.org/wiki/Q168806"
+  },
+  {
+   "id": "wd-Q385725",
+   "city": "Singapore",
+   "name": "Bukit Timah Nature Reserve",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.35278,
+   "lon": 103.778,
+   "source_url": "https://www.wikidata.org/wiki/Q385725"
+  },
+  {
+   "id": "wd-Q633033",
+   "city": "Singapore",
+   "name": "Asian Civilisations Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 1.2875,
+   "lon": 103.85139,
+   "source_url": "https://www.wikidata.org/wiki/Q633033"
+  },
+  {
+   "id": "wd-Q2660779",
+   "city": "Singapore",
+   "name": "Armenian Church of Saint Gregory the Illuminator",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.29306,
+   "lon": 103.84931,
+   "source_url": "https://www.wikidata.org/wiki/Q2660779"
+  },
+  {
+   "id": "wd-Q3521764",
+   "city": "Singapore",
+   "name": "East Coast Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.30396,
+   "lon": 103.92637,
+   "source_url": "https://www.wikidata.org/wiki/Q3521764"
+  },
+  {
+   "id": "wd-Q843531",
+   "city": "Singapore",
+   "name": "The Istana",
+   "type": "history",
+   "outdoor": true,
+   "lat": 1.30686,
+   "lon": 103.84314,
+   "source_url": "https://www.wikidata.org/wiki/Q843531"
+  },
+  {
+   "id": "wd-Q2577683",
+   "city": "Singapore",
+   "name": "Maghain Aboth Synagogue",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.29819,
+   "lon": 103.85064,
+   "source_url": "https://www.wikidata.org/wiki/Q2577683"
+  },
+  {
+   "id": "wd-Q2993428",
+   "city": "Singapore",
+   "name": "Masjid Jamae",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.28319,
+   "lon": 103.8455,
+   "source_url": "https://www.wikidata.org/wiki/Q2993428"
+  },
+  {
+   "id": "wd-Q2667415",
+   "city": "Singapore",
+   "name": "Masjid Hajjah Fatimah",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.30289,
+   "lon": 103.863,
+   "source_url": "https://www.wikidata.org/wiki/Q2667415"
+  },
+  {
+   "id": "wd-Q2477275",
+   "city": "Singapore",
+   "name": "Masjid Malabar",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.30556,
+   "lon": 103.85972,
+   "source_url": "https://www.wikidata.org/wiki/Q2477275"
+  },
+  {
+   "id": "wd-Q2477287",
+   "city": "Singapore",
+   "name": "Masjid Abdul Gaffoor",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.30444,
+   "lon": 103.854,
+   "source_url": "https://www.wikidata.org/wiki/Q2477287"
+  },
+  {
+   "id": "wd-Q28419359",
+   "city": "Singapore",
+   "name": "Jewel Changi Airport",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 1.36022,
+   "lon": 103.98976,
+   "source_url": "https://www.wikidata.org/wiki/Q28419359"
+  },
+  {
+   "id": "wd-Q4419293",
+   "city": "Singapore",
+   "name": "Fort Siloso",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 1.25889,
+   "lon": 103.80806,
+   "source_url": "https://www.wikidata.org/wiki/Q4419293"
+  },
+  {
+   "id": "wd-Q5965853",
+   "city": "Singapore",
+   "name": "Japanese Garden",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.33596,
+   "lon": 103.731,
+   "source_url": "https://www.wikidata.org/wiki/Q5965853"
+  },
+  {
+   "id": "wd-Q3536077",
+   "city": "Singapore",
+   "name": "Sri Srinivasa Perumal Temple, Singapore",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.31328,
+   "lon": 103.85619,
+   "source_url": "https://www.wikidata.org/wiki/Q3536077"
+  },
+  {
+   "id": "wd-Q647955",
+   "city": "Singapore",
+   "name": "Kent Ridge Park",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.28376,
+   "lon": 103.791,
+   "source_url": "https://www.wikidata.org/wiki/Q647955"
+  },
+  {
+   "id": "wd-Q2158122",
+   "city": "Singapore",
+   "name": "Thian Hock Keng",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.28106,
+   "lon": 103.84753,
+   "source_url": "https://www.wikidata.org/wiki/Q2158122"
+  },
+  {
+   "id": "wd-Q1438470",
+   "city": "Singapore",
+   "name": "Fort Canning Hill",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.29444,
+   "lon": 103.847,
+   "source_url": "https://www.wikidata.org/wiki/Q1438470"
+  },
+  {
+   "id": "wd-Q3078303",
+   "city": "Singapore",
+   "name": "Peranakan Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 1.29422,
+   "lon": 103.849,
+   "source_url": "https://www.wikidata.org/wiki/Q3078303"
+  },
+  {
+   "id": "wd-Q2478845",
+   "city": "Singapore",
+   "name": "Masjid Omar Kampong Melaka",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.28789,
+   "lon": 103.844,
+   "source_url": "https://www.wikidata.org/wiki/Q2478845"
+  },
+  {
+   "id": "wd-Q2234723",
+   "city": "Singapore",
+   "name": "Night Safari",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.40402,
+   "lon": 103.78922,
+   "source_url": "https://www.wikidata.org/wiki/Q2234723"
+  },
+  {
+   "id": "wd-Q6783326",
+   "city": "Singapore",
+   "name": "Masjid Ahmad",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.28086,
+   "lon": 103.79008,
+   "source_url": "https://www.wikidata.org/wiki/Q6783326"
+  },
+  {
+   "id": "wd-Q2477258",
+   "city": "Singapore",
+   "name": "Masjid Al-Ansar",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.3269,
+   "lon": 103.9264,
+   "source_url": "https://www.wikidata.org/wiki/Q2477258"
+  },
+  {
+   "id": "wd-Q839965",
+   "city": "Singapore",
+   "name": "Buddha Tooth Relic Temple and Museum",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 1.28155,
+   "lon": 103.844,
+   "source_url": "https://www.wikidata.org/wiki/Q839965"
+  },
+  {
+   "id": "wd-Q1018484",
+   "city": "Singapore",
+   "name": "Haw Par Villa",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 1.28417,
+   "lon": 103.78222,
+   "source_url": "https://www.wikidata.org/wiki/Q1018484"
+  }
+ ]
+}

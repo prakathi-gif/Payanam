@@ -1,0 +1,407 @@
+{
+ "city": "New Delhi",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q45957",
+   "city": "New Delhi",
+   "name": "Red Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.65583,
+   "lon": 77.24028,
+   "source_url": "https://www.wikidata.org/wiki/Q45957"
+  },
+  {
+   "id": "wd-Q189648",
+   "city": "New Delhi",
+   "name": "Humayun's tomb",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.59326,
+   "lon": 77.2506,
+   "source_url": "https://www.wikidata.org/wiki/Q189648"
+  },
+  {
+   "id": "wd-Q233678",
+   "city": "New Delhi",
+   "name": "Jama Masjid, Delhi",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.65083,
+   "lon": 77.23306,
+   "source_url": "https://www.wikidata.org/wiki/Q233678"
+  },
+  {
+   "id": "wd-Q940843",
+   "city": "New Delhi",
+   "name": "Lotus Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.55333,
+   "lon": 77.25861,
+   "source_url": "https://www.wikidata.org/wiki/Q940843"
+  },
+  {
+   "id": "wd-Q245347",
+   "city": "New Delhi",
+   "name": "India Gate",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.61286,
+   "lon": 77.22931,
+   "source_url": "https://www.wikidata.org/wiki/Q245347"
+  },
+  {
+   "id": "wd-Q543419",
+   "city": "New Delhi",
+   "name": "Iron pillar of Delhi",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.52466,
+   "lon": 77.18507,
+   "source_url": "https://www.wikidata.org/wiki/Q543419"
+  },
+  {
+   "id": "wd-Q1849858",
+   "city": "New Delhi",
+   "name": "Akshardham",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.6125,
+   "lon": 77.2773,
+   "source_url": "https://www.wikidata.org/wiki/Q1849858"
+  },
+  {
+   "id": "wd-Q1074330",
+   "city": "New Delhi",
+   "name": "Qutb Minar complex",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 28.52438,
+   "lon": 77.18543,
+   "source_url": "https://www.wikidata.org/wiki/Q1074330"
+  },
+  {
+   "id": "wd-Q375624",
+   "city": "New Delhi",
+   "name": "Tomb of Safdar Jang",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.58929,
+   "lon": 77.21061,
+   "source_url": "https://www.wikidata.org/wiki/Q375624"
+  },
+  {
+   "id": "wd-Q1356138",
+   "city": "New Delhi",
+   "name": "National Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.61181,
+   "lon": 77.21926,
+   "source_url": "https://www.wikidata.org/wiki/Q1356138"
+  },
+  {
+   "id": "wd-Q2991448",
+   "city": "New Delhi",
+   "name": "Moti Masjid, Delhi",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.65682,
+   "lon": 77.24319,
+   "source_url": "https://www.wikidata.org/wiki/Q2991448"
+  },
+  {
+   "id": "wd-Q1381516",
+   "city": "New Delhi",
+   "name": "Gandhi Smriti",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.60186,
+   "lon": 77.21436,
+   "source_url": "https://www.wikidata.org/wiki/Q1381516"
+  },
+  {
+   "id": "wd-Q2375435",
+   "city": "New Delhi",
+   "name": "Gurudwara Bangla Sahib",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.6267,
+   "lon": 77.2089,
+   "source_url": "https://www.wikidata.org/wiki/Q2375435"
+  },
+  {
+   "id": "wd-Q2426584",
+   "city": "New Delhi",
+   "name": "Laxminarayan Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.63278,
+   "lon": 77.19889,
+   "source_url": "https://www.wikidata.org/wiki/Q2426584"
+  },
+  {
+   "id": "wd-Q15275136",
+   "city": "New Delhi",
+   "name": "Old Parliament House",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 28.61719,
+   "lon": 77.20808,
+   "source_url": "https://www.wikidata.org/wiki/Q15275136"
+  },
+  {
+   "id": "wd-Q6974487",
+   "city": "New Delhi",
+   "name": "National Museum of Natural History",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.6268,
+   "lon": 77.23156,
+   "source_url": "https://www.wikidata.org/wiki/Q6974487"
+  },
+  {
+   "id": "wd-Q106103956",
+   "city": "New Delhi",
+   "name": "Parliament House",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 28.61722,
+   "lon": 77.21,
+   "source_url": "https://www.wikidata.org/wiki/Q106103956"
+  },
+  {
+   "id": "wd-Q2991098",
+   "city": "New Delhi",
+   "name": "National Gandhi Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.63891,
+   "lon": 77.24591,
+   "source_url": "https://www.wikidata.org/wiki/Q2991098"
+  },
+  {
+   "id": "wd-Q1338832",
+   "city": "New Delhi",
+   "name": "National Gallery of Modern Art",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.61018,
+   "lon": 77.2344,
+   "source_url": "https://www.wikidata.org/wiki/Q1338832"
+  },
+  {
+   "id": "wd-Q2511605",
+   "city": "New Delhi",
+   "name": "Tughlaqabad Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.51461,
+   "lon": 77.25997,
+   "source_url": "https://www.wikidata.org/wiki/Q2511605"
+  },
+  {
+   "id": "wd-Q1110101",
+   "city": "New Delhi",
+   "name": "Fatehpuri Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.65667,
+   "lon": 77.2225,
+   "source_url": "https://www.wikidata.org/wiki/Q1110101"
+  },
+  {
+   "id": "wd-Q2985076",
+   "city": "New Delhi",
+   "name": "Lodi Gardens",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 28.59444,
+   "lon": 77.22,
+   "source_url": "https://www.wikidata.org/wiki/Q2985076"
+  },
+  {
+   "id": "wd-Q2983384",
+   "city": "New Delhi",
+   "name": "Hazrat Nizamuddin Dargah",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.59131,
+   "lon": 77.24181,
+   "source_url": "https://www.wikidata.org/wiki/Q2983384"
+  },
+  {
+   "id": "wd-Q2723163",
+   "city": "New Delhi",
+   "name": "Bharat Mandapam",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 28.61681,
+   "lon": 77.24336,
+   "source_url": "https://www.wikidata.org/wiki/Q2723163"
+  },
+  {
+   "id": "wd-Q1089554",
+   "city": "New Delhi",
+   "name": "Sacred Heart Cathedral, New Delhi",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.6287,
+   "lon": 77.20665,
+   "source_url": "https://www.wikidata.org/wiki/Q1089554"
+  },
+  {
+   "id": "wd-Q1138924",
+   "city": "New Delhi",
+   "name": "National Rail Museum",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.58483,
+   "lon": 77.18143,
+   "source_url": "https://www.wikidata.org/wiki/Q1138924"
+  },
+  {
+   "id": "wd-Q3595320",
+   "city": "New Delhi",
+   "name": "Teen Murti Bhavan",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.6026,
+   "lon": 77.1988,
+   "source_url": "https://www.wikidata.org/wiki/Q3595320"
+  },
+  {
+   "id": "wd-Q6480077",
+   "city": "New Delhi",
+   "name": "Lal Masjid, Delhi",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.66519,
+   "lon": 77.22961,
+   "source_url": "https://www.wikidata.org/wiki/Q6480077"
+  },
+  {
+   "id": "wd-Q5620491",
+   "city": "New Delhi",
+   "name": "Gurdwara Sis Ganj Sahib",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.6558,
+   "lon": 77.2325,
+   "source_url": "https://www.wikidata.org/wiki/Q5620491"
+  },
+  {
+   "id": "wd-Q4700472",
+   "city": "New Delhi",
+   "name": "Akbarabadi Mosque",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.6499,
+   "lon": 77.2379,
+   "source_url": "https://www.wikidata.org/wiki/Q4700472"
+  },
+  {
+   "id": "wd-Q7818610",
+   "city": "New Delhi",
+   "name": "Tomb of Balban",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.5194,
+   "lon": 77.1886,
+   "source_url": "https://www.wikidata.org/wiki/Q7818610"
+  },
+  {
+   "id": "wd-Q4150017",
+   "city": "New Delhi",
+   "name": "Tomb of Adham Khan",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.52305,
+   "lon": 77.18196,
+   "source_url": "https://www.wikidata.org/wiki/Q4150017"
+  },
+  {
+   "id": "wd-Q12069185",
+   "city": "New Delhi",
+   "name": "Siri Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.5524,
+   "lon": 77.2235,
+   "source_url": "https://www.wikidata.org/wiki/Q12069185"
+  },
+  {
+   "id": "wd-Q16900897",
+   "city": "New Delhi",
+   "name": "Sunehri Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.656,
+   "lon": 77.2319,
+   "source_url": "https://www.wikidata.org/wiki/Q16900897"
+  },
+  {
+   "id": "wd-Q2985087",
+   "city": "New Delhi",
+   "name": "St. James' Church, Delhi",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.66564,
+   "lon": 77.23078,
+   "source_url": "https://www.wikidata.org/wiki/Q2985087"
+  },
+  {
+   "id": "wd-Q6353337",
+   "city": "New Delhi",
+   "name": "Kalka Mandir",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.54979,
+   "lon": 77.26071,
+   "source_url": "https://www.wikidata.org/wiki/Q6353337"
+  },
+  {
+   "id": "wd-Q15228644",
+   "city": "New Delhi",
+   "name": "Indian Air Force Museum Palam",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.57389,
+   "lon": 77.11694,
+   "source_url": "https://www.wikidata.org/wiki/Q15228644"
+  },
+  {
+   "id": "wd-Q619713",
+   "city": "New Delhi",
+   "name": "Prime Ministers Museum & Library",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 28.60261,
+   "lon": 77.19877,
+   "source_url": "https://www.wikidata.org/wiki/Q619713"
+  },
+  {
+   "id": "wd-Q16900896",
+   "city": "New Delhi",
+   "name": "Shahi Sunehri Masjid",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 28.6505,
+   "lon": 77.2395,
+   "source_url": "https://www.wikidata.org/wiki/Q16900896"
+  },
+  {
+   "id": "wd-Q6480027",
+   "city": "New Delhi",
+   "name": "Lal Bangla",
+   "type": "history",
+   "outdoor": true,
+   "lat": 28.60028,
+   "lon": 77.23806,
+   "source_url": "https://www.wikidata.org/wiki/Q6480027"
+  }
+ ]
+}

@@ -43,7 +43,7 @@ def test_never_more_than_three_questions():
 @pytest.mark.parametrize("text, reason", [
     ("Coimbatore to Madurai, Rameswaram and Chennai in 1 day", "3 cities in 1 day"),
     ("Chennai to Madurai, 2 days, 2 people, budget 1500", "over budget"),
-    ("Chennai to Madurai for 9 days", "up to 3 days")])
+    ("Chennai to Madurai for 12 days", "up to 10 days")])
 def test_impossible_requests_get_choices_that_work(text, reason):
     b = fill_in(brief(text), TODAY)
     made = propose(b, RULES)
@@ -62,13 +62,13 @@ def test_fixed_rules_reach_the_plan():
 
 
 def test_model_output_is_checked_against_our_data():
-    made_up = {"origin": "Atlantis", "destinations": ["Madurai", "Paris"], "start_date": "2020-01-01", "days": -4, "people": 900,
+    made_up = {"origin": "Zorblax", "destinations": ["Madurai", "Qwertyville"], "start_date": "2020-01-01", "days": -4, "people": 900,
                "children": None, "elderly": None, "accessibility": None, "budget": -5, "likes": [], "must_visit": ["Moon Temple"],
                "avoid": [], "forbidden_modes": [], "hotel_level": None, "pace": None, "food": None}
     b = understand(ScriptedLLM(made_up), "Madurai please", TODAY)
     assert (b.origin, b.destinations, b.start_date, b.days, b.people, b.budget, b.must_visit) == \
         (None, ["Madurai"], None, None, None, None, [])
-    assert any("Paris" in n for n in b.notes) and any("Moon" in n for n in b.notes)
+    assert any("Qwertyville" in n for n in b.notes) and any("Moon" in n for n in b.notes)
 
 
 def test_long_or_empty_requests_are_refused():

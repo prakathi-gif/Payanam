@@ -1,0 +1,197 @@
+{
+ "city": "Mumbai",
+ "source": "Wikidata, CC0",
+ "fetched_on": "2026-12-26",
+ "places": [
+  {
+   "id": "wd-Q864862",
+   "city": "Mumbai",
+   "name": "Gateway of India",
+   "type": "history",
+   "outdoor": true,
+   "lat": 18.92184,
+   "lon": 72.8347,
+   "source_url": "https://www.wikidata.org/wiki/Q864862"
+  },
+  {
+   "id": "wd-Q542756",
+   "city": "Mumbai",
+   "name": "Haji Ali Dargah",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 18.9825,
+   "lon": 72.8088,
+   "source_url": "https://www.wikidata.org/wiki/Q542756"
+  },
+  {
+   "id": "wd-Q1071500",
+   "city": "Mumbai",
+   "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 18.92667,
+   "lon": 72.83222,
+   "source_url": "https://www.wikidata.org/wiki/Q1071500"
+  },
+  {
+   "id": "wd-Q314572",
+   "city": "Mumbai",
+   "name": "Bandra–Worli Sea Link",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 19.03648,
+   "lon": 72.81725,
+   "source_url": "https://www.wikidata.org/wiki/Q314572"
+  },
+  {
+   "id": "wd-Q13115097",
+   "city": "Mumbai",
+   "name": "Siddhivinayak Temple, Mumbai",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 19.01692,
+   "lon": 72.83041,
+   "source_url": "https://www.wikidata.org/wiki/Q13115097"
+  },
+  {
+   "id": "wd-Q3520892",
+   "city": "Mumbai",
+   "name": "Mumba Devi Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 18.95,
+   "lon": 72.83,
+   "source_url": "https://www.wikidata.org/wiki/Q3520892"
+  },
+  {
+   "id": "wd-Q3348756",
+   "city": "Mumbai",
+   "name": "Powai Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 19.13,
+   "lon": 72.91,
+   "source_url": "https://www.wikidata.org/wiki/Q3348756"
+  },
+  {
+   "id": "wd-Q6421993",
+   "city": "Mumbai",
+   "name": "Knesset Eliyahoo",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 18.92814,
+   "lon": 72.83256,
+   "source_url": "https://www.wikidata.org/wiki/Q6421993"
+  },
+  {
+   "id": "wd-Q5182895",
+   "city": "Mumbai",
+   "name": "Crawford Market",
+   "type": "shopping",
+   "outdoor": false,
+   "lat": 18.94741,
+   "lon": 72.83471,
+   "source_url": "https://www.wikidata.org/wiki/Q5182895"
+  },
+  {
+   "id": "wd-Q1650914",
+   "city": "Mumbai",
+   "name": "EsselWorld",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 19.232,
+   "lon": 72.806,
+   "source_url": "https://www.wikidata.org/wiki/Q1650914"
+  },
+  {
+   "id": "wd-Q3630420",
+   "city": "Mumbai",
+   "name": "Tulsi Lake",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 19.1901,
+   "lon": 72.9179,
+   "source_url": "https://www.wikidata.org/wiki/Q3630420"
+  },
+  {
+   "id": "wd-Q3635765",
+   "city": "Mumbai",
+   "name": "Mount Mary Church",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 19.04667,
+   "lon": 72.8225,
+   "source_url": "https://www.wikidata.org/wiki/Q3635765"
+  },
+  {
+   "id": "wd-Q3633207",
+   "city": "Mumbai",
+   "name": "Mahim Fort",
+   "type": "history",
+   "outdoor": true,
+   "lat": 19.03985,
+   "lon": 72.83777,
+   "source_url": "https://www.wikidata.org/wiki/Q3633207"
+  },
+  {
+   "id": "wd-Q855497",
+   "city": "Mumbai",
+   "name": "Cathedral of the Holy Name",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 18.92336,
+   "lon": 72.83067,
+   "source_url": "https://www.wikidata.org/wiki/Q855497"
+  },
+  {
+   "id": "wd-Q3634413",
+   "city": "Mumbai",
+   "name": "Mani Bhavan",
+   "type": "museum",
+   "outdoor": false,
+   "lat": 18.95993,
+   "lon": 72.81137,
+   "source_url": "https://www.wikidata.org/wiki/Q3634413"
+  },
+  {
+   "id": "wd-Q7285587",
+   "city": "Mumbai",
+   "name": "Rajabai Clock Tower",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 18.92964,
+   "lon": 72.82999,
+   "source_url": "https://www.wikidata.org/wiki/Q7285587"
+  },
+  {
+   "id": "wd-Q7962402",
+   "city": "Mumbai",
+   "name": "Walkeshwar Temple",
+   "type": "temple",
+   "outdoor": false,
+   "lat": 18.945,
+   "lon": 72.794,
+   "source_url": "https://www.wikidata.org/wiki/Q7962402"
+  },
+  {
+   "id": "wd-Q4701731",
+   "city": "Mumbai",
+   "name": "Aksa Beach",
+   "type": "nature",
+   "outdoor": true,
+   "lat": 19.17728,
+   "lon": 72.79497,
+   "source_url": "https://www.wikidata.org/wiki/Q4701731"
+  },
+  {
+   "id": "wd-Q2723192",
+   "city": "Mumbai",
+   "name": "Mumbai Trans Harbour Link",
+   "type": "landmark",
+   "outdoor": true,
+   "lat": 18.99179,
+   "lon": 72.95756,
+   "source_url": "https://www.wikidata.org/wiki/Q2723192"
+  }
+ ]
+}
