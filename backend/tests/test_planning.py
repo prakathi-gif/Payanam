@@ -59,7 +59,7 @@ def test_never_more_than_three_questions():
 @pytest.mark.parametrize("text, reason", [
     ("Coimbatore to Madurai, Rameswaram and Chennai in 1 day", "3 cities in 1 day"),
     ("Chennai to Madurai, 2 days, 2 people, budget 1500", "too small"),
-    ("Chennai to Madurai for 12 days", "up to 10 days")])
+    ("Chennai to Madurai for 120 days", "up to 90 days")])
 def test_impossible_requests_get_choices_that_work(text, reason):
     b = fill_in(brief(text), TODAY)
     made = propose(b, RULES)

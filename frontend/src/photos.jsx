@@ -33,15 +33,20 @@ export function Credit({ photo }) {
   return <a href={photo.page} target="_blank" rel="noreferrer">{photo.by}, {photo.license}</a>
 }
 
-export function Hero({ photo, title, children, tall }) {
+export function Hero({ photo, title, children, tall, back }) {
   return (
     <div className={`hero ${tall ? 'tall' : ''}`}>
       {photo && <Photo photo={photo} width={1280} className="hero-photo" />}
       <Container size="lg" className="hero-text">
+        {back && (
+          <a className="back" href={back.href ?? '#/'} onClick={back.onClick}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" /></svg>
+            {back.label}
+          </a>
+        )}
         <h1>{title}</h1>
         {children}
       </Container>
-      {photo && <p className="credit">Photo: <Credit photo={photo} /></p>}
     </div>
   )
 }

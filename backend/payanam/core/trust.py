@@ -28,3 +28,10 @@ def trust(trip: Trip, places: dict[str, Place]) -> dict:
     total = sum(i.cost for i in priced)
     live = sum(i.cost for i in priced if i.source == "live")
     return {"rows": rows, "live_share": round(100 * live / total) if total else 0}
+
+
+def to_check(trip: Trip, places: dict[str, Place], warnings: list[str] = ()) -> dict:
+    """What the traveller must find out before leaving, shown as the note at the top of a plan."""
+    visits = [places[i.place_id] for i in sorted(trip.items, key=lambda i: i.start) if i.active and i.place_id in places]
+    return {"fees": [p.name for p in visits if p.entry_fee is None], "hours": [p.name for p in visits if not p.verified],
+            "other": [w for w in warnings if not w.startswith(("Opening hours", "Entry fee of"))]}

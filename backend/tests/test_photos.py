@@ -37,3 +37,10 @@ def test_a_city_without_photos_still_answers():
     reply = client.get("/api/photos", params={"city": ["Paris", "Lima", "Nowhere at all"]}).json()
     assert list(reply["covers"]) == ["Paris"] and reply["places"]
     assert client.get("/api/photos").status_code == 422
+
+
+def test_the_credits_page_names_everyone():
+    rows = TestClient(app).get("/api/photo-credits").json()
+    listed = {p["page"] for r in rows for p in r["photos"]}
+    saved = json.loads(photos.SHIPPED.read_text(encoding="utf-8"))
+    assert listed == {p["page"] for e in saved.values() for p in [e["cover"], *e["places"].values()]}

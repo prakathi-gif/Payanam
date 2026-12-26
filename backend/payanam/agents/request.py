@@ -19,7 +19,9 @@ IDEAS = ["Singapore", "Dubai", "Paris", "Tokyo", "London"]
 AIRPORTS = {"CJB": "Coimbatore", "IXM": "Madurai", "MAA": "Chennai", "COK": "Kochi"}
 TYPES = ["temple", "museum", "nature", "history", "shopping", "food", "landmark"]
 MAX_LENGTH = 1000
-MAX_DAYS = 10
+STANDARD_DAYS = 30
+MAX_DAYS = 90  # a "longer trip", for example the 90 days many visas allow
+LONG_TRIP = 21  # from here on we add advice, but never refuse
 MAX_CITIES = 5
 Mode = Literal["train", "bus", "flight"]
 
@@ -170,9 +172,13 @@ def read_with_rules(text: str, today: date) -> Extracted:
         start = next_weekend(today).isoformat()
     words = {"temple": "temple", "museum": "museum", "nature": "nature|beach|sea", "history": "histor|fort|palace",
              "shopping": "shop", "food": "food|eat", "landmark": "landmark|sightseeing|famous"}
+    length = number(r"(\d+)[\s-]*days?\b")
+    for word, size in (("week", 7), ("month", 30)):
+        if length is None and (m := re.search(rf"\b(\d+|an?|one|two|three)[\s-]+{word}s?\b", low)):
+            length = size * int({"a": 1, "an": 1, "one": 1, "two": 2, "three": 3}.get(m.group(1), m.group(1)))
     return Extracted(
         origin=origin, destinations=[c for c in cities if c != origin], start_date=start,
-        days=number(r"(\d+)[\s-]*days?\b"), people=number(r"(\d+)\s*(?:people|persons|adults|of us|friends)"),
+        days=length, people=number(r"(\d+)\s*(?:people|persons|adults|of us|friends)"),
         children=number(r"(\d+)\s*(?:child|kid)"), elderly=number(r"(\d+)\s*(?:elderly|senior)"),
         accessibility="wheelchair" if "wheelchair" in low else None, budget=budget,
         likes=[k for k, v in words.items() if re.search(v, re.sub(r"(?:no|avoid) \w+", "", low))],
@@ -236,7 +242,7 @@ def to_brief(found: Extracted, text: str, today: date, how: str) -> Brief:
     positive = lambda n, top: n if n and 0 < n <= top else None
     return Brief(
         text=text, origin=origin, destinations=destinations, start_date=start,
-        days=positive(found.days, 60), people=positive(found.people, 20),
+        days=positive(found.days, 365), people=positive(found.people, 20),
         children=max(0, min(found.children or 0, 20)), elderly=max(0, min(found.elderly or 0, 20)),
         accessibility=found.accessibility, budget=positive(found.budget, 1e8), likes=list(found.likes) or None,
         must_visit=list(dict.fromkeys(must)), avoid=avoid, forbidden_modes=found.forbidden_modes,
@@ -324,7 +330,7 @@ def usual_days(b: Brief) -> int:
         return max(2, len(b.destinations))
     home = world.find(b.origin) if b.origin else None
     abroad = any(c.code != (home.code if home else "IN") for c in away)
-    return min(MAX_DAYS, max(5 if abroad else 3, 2 * len(b.destinations)))
+    return min(STANDARD_DAYS, max(5 if abroad else 3, 2 * len(b.destinations)))
 
 
 def usual_budget(b: Brief) -> int:

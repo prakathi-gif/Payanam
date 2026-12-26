@@ -2,7 +2,7 @@
 
 Most AI planners make trips. Payanam repairs them when things go wrong.
 
-Payanam (Tamil for "journey") plans trips of up to 10 days between cities anywhere in the world, from a plain request. It shows direct flights, or the best routes with changes when there is none, typical hotel prices and a day-by-day plan you can download as a PDF. It is for planning only and never books anything. If a flight is cancelled, a place closes or the weather turns, its agents make offers over one shared budget, and the system picks the valid fix that costs the traveller least. You always decide.
+Payanam (Tamil for "journey") plans trips of 1 to 90 days between cities anywhere in the world, from a plain request. It shows direct flights, or the best routes with changes when there is none, typical hotel prices and a day-by-day plan you can download as a PDF. It is for planning only and never books anything. If a flight is cancelled, a place closes or the weather turns, its agents make offers over one shared budget, and the system picks the valid fix that costs the traveller least. You always decide.
 
 > **Demo GIF:** not recorded yet. Follow [docs/DEMO.md](docs/DEMO.md) and put the file at `docs/demo.gif`.
 
@@ -28,7 +28,7 @@ cd frontend; npm install; npm run build; cd ..
 .venv\Scripts\python -m payanam.api.main
 ```
 
-Open http://127.0.0.1:8000. No key is needed: replay mode uses saved and simulated data, and plain Python rules stand in for the model. The header always shows which mode is on.
+Open http://127.0.0.1:8000. No key is needed: replay mode uses saved and simulated data, and plain Python rules stand in for the model. Run `curl http://127.0.0.1:8000/api/status` to see which mode is on.
 
 To use a real model, set `LLM_PROVIDER=groq` and `GROQ_API_KEY` in `.env`. For live weather and flight status as well, set `MODE=live`.
 
@@ -111,7 +111,7 @@ When two fixes are almost equally good but give up different things, Payanam ask
 
 ## Limitations
 
-- Trips of up to 10 days and 5 cities. The five home cities (Chennai, Coimbatore, Kochi, Madurai and Rameswaram) have hand-collected data.
+- Trips of up to 90 days and 5 cities. Long stays can have more days than known sights, so some days are left free.  The five home cities (Chennai, Coimbatore, Kochi, Madurai and Rameswaram) have hand-collected data.
 - Flight links are from 2014, and no free source gives timetables or real fares. Departure times are examples.
 - One travel style applies to the whole group. Different wishes inside a group are not balanced.
 - Changing planes is always given 2 hours. Mobility needs are noted, but not checked.
@@ -131,6 +131,6 @@ When two fixes are almost equally good but give up different things, Payanam ask
 - [Weather data by Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We select daily values and add our own "bad weather" flag.
 - [Flight data by AeroDataBox](https://aerodatabox.com/)
 - Cities: [GeoNames](https://www.geonames.org/), CC BY 4.0. Flight links: [OpenFlights](https://openflights.org/data), ODbL. Sights: [Wikidata](https://www.wikidata.org/), CC0. Roads: [OSRM](https://project-osrm.org/) with data from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Price levels: [World Bank](https://data.worldbank.org/), CC BY 4.0. We select and shorten this data.
-- Photos: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own free licence. The author, licence and link are shown in the app and stored in `data/world/photos.json` and `frontend/src/ideas.json`. We resize and crop them. The start page photo is the Pamban Bridge by IM3847, CC BY-SA 4.0, and the screenshots above include these photos.
+- Photos: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own free licence. The author, licence and link are on the Credits page of the app and stored in `data/world/photos.json` and `frontend/src/ideas.json`. We resize and crop them. The start page photo is the Pamban Bridge by IM3847, CC BY-SA 4.0, and the screenshots above include these photos.
 - Fonts: Catamaran and Mukta Malar, SIL Open Font License. Icons: Google Material Icons, Apache 2.0.
 - The sources for each place are listed in [docs/CITY_DATA_CHECKLIST.md](docs/CITY_DATA_CHECKLIST.md)

@@ -1,6 +1,6 @@
-import { Alert, Badge, Button, Group, List, Paper, Progress, Skeleton, Stack, Text, Title } from '@mantine/core'
+import { Alert, Badge, Button, Group, Paper, Progress, Skeleton, Stack, Text, Title } from '@mantine/core'
 import { clock, dayName, rupees, shortDay } from './api.js'
-import { Credit, Icon, Photo } from './photos.jsx'
+import { Icon, Photo } from './photos.jsx'
 
 export function Problem({ children, onRetry }) {
   return (
@@ -89,11 +89,6 @@ export function Trust({ trust }) {
   )
 }
 
-export function Tips({ tips }) {
-  if (!tips?.length) return null
-  return <Card title="Before you go"><List size="sm">{tips.map((t) => <List.Item key={t}>{t}</List.Item>)}</List></Card>
-}
-
 const GONE = { dropped: 'Skipped', missed: 'Missed', cancelled: 'Cancelled', at_risk: 'At risk', delayed: 'Late' }
 
 function describe(item) {
@@ -142,18 +137,36 @@ function Pass({ item, look, marks }) {
   )
 }
 
-export function Timeline({ items, changed = [], hit = [], linked = [], photos = {}, compact }) {
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+
+export function Glance({ overview }) {
+  if (!overview?.stops.length) return null
+  const free = overview.free_days.length
+  return (
+    <Card title="Your route">
+      <ol className="route-list">
+        {overview.stops.map((s) => (
+          <li key={s.city + s.arrive}><b>{s.city}</b><span className="num">{plural(s.nights, 'night')}</span><span>{shortDay(s.arrive)} to {shortDay(s.leave)}</span></li>
+        ))}
+      </ol>
+      <Text mt="sm">{plural(overview.travel_days, 'travel day')} and {plural(overview.stay_days, 'full day')} to explore.{free > 0 && ` ${free} of them ${free === 1 ? 'has' : 'have'} nothing planned, so you can rest or add your own ideas.`}</Text>
+    </Card>
+  )
+}
+
+export function Timeline({ items, changed = [], hit = [], linked = [], free = [], photos = {}, compact }) {
   // A hotel opens in the afternoon, but the traveller may get there later.
   const shown = (i) => items.filter((r) => i.type === 'hotel' && i.depends_on.includes(r.id) && ['planned', 'delayed'].includes(r.status) && r.end > i.start).at(0)?.end ?? i.start
   const utc = (i) => Date.parse(`${shown(i)}Z`) - (i.start_offset ?? 330) * 60000 + (i.type === 'hotel' ? 1 : 0)
   const days = Object.groupBy([...items].sort((a, b) => utc(a) - utc(b)), (i) => shown(i).slice(0, 10))
-  const first = Date.parse(Object.keys(days)[0])
-  const credited = items.filter((i) => photos[i.place_id])
-  return (
-    <Stack gap="xl" className={compact ? 'compact' : undefined}>
-      {Object.entries(days).map(([day, stops]) => (
+  for (const day of free) days[day] ??= []
+  const all = Object.entries(days).sort(([a], [b]) => a.localeCompare(b))
+  const first = Date.parse(all[0][0])
+  const number = (day) => Math.round((Date.parse(day) - first) / 86400000) + 1
+  const show = ([day, stops]) => (
         <div key={day}>
-          <div className="day"><i>Day {Math.round((Date.parse(day) - first) / 86400000) + 1}</i><h3>{dayName(day)}</h3></div>
+          <div className="day"><i>Day {number(day)}</i><h3>{dayName(day)}</h3></div>
+          {stops.length === 0 && <Text c="#3c5564">Free day. Nothing is planned.</Text>}
           <ul className="stops">
             {stops.map((item) => {
               const gone = !['planned', 'delayed'].includes(item.status)
@@ -174,13 +187,24 @@ export function Timeline({ items, changed = [], hit = [], linked = [], photos = 
             })}
           </ul>
         </div>
-      ))}
-      {credited.length > 0 && (
-        <details className="credits">
-          <summary>Photo credits</summary>
-          <ul>{credited.map((i) => <li key={i.id}>{i.name}: <Credit photo={photos[i.place_id]} /></li>)}</ul>
-        </details>
-      )}
+  )
+  const look = compact ? 'compact' : undefined
+  if (number(all.at(-1)[0]) <= 16) return <Stack gap="xl" className={look}>{all.map(show)}</Stack>
+
+  // A long trip opens one week at a time.
+  const weeks = Object.entries(Object.groupBy(all, ([day]) => Math.ceil(number(day) / 7)))
+  const marked = (week) => week.some(([, stops]) => stops.some((i) => changed.includes(i.id) || hit.includes(i.id)))
+  return (
+    <Stack gap="sm" className={look}>
+      {weeks.map(([n, week], i) => {
+        const cities = [...new Set(week.flatMap(([, stops]) => stops.filter((x) => x.type === 'activity').map((x) => x.city)))]
+        return (
+          <details key={n} className="week" open={weeks.some(([, w]) => marked(w)) ? marked(week) : i === 0}>
+            <summary><b>Week {n}</b> {shortDay(week[0][0])} to {shortDay(week.at(-1)[0])}{cities.length > 0 && `, ${cities.join(' and ')}`}</summary>
+            <Stack gap="xl" pt="md">{week.map(show)}</Stack>
+          </details>
+        )
+      })}
     </Stack>
   )
 }

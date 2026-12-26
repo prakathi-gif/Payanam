@@ -1,7 +1,8 @@
 import { Accordion, Alert, Button, Checkbox, Container, Group, List, Modal, NumberInput, Select, Stack, Tabs, Text, Textarea } from '@mantine/core'
 import { useState } from 'react'
 import { api, dayName, go, rupees, useLoad } from './api.js'
-import { Budget, Card, Loading, Problem, Timeline, Tips, Trust, Ways } from './parts.jsx'
+import KeepNote from './KeepNote.jsx'
+import { Budget, Card, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
 import { citiesOf, Hero, usePhotos } from './photos.jsx'
 
 export default function TripPage({ id }) {
@@ -13,7 +14,7 @@ export default function TripPage({ id }) {
   const cities = citiesOf(data?.trip.items ?? [])
   const photos = usePhotos(cities)
 
-  if (!data) return <><Hero title="Your trip" /><Container size="lg" className="page low">{error ? <Problem onRetry={reload}>{error}</Problem> : <Loading label="Loading your trip" />}</Container></>
+  if (!data) return <><Hero title="Your trip" back={{ label: 'Back to start' }} /><Container size="lg" className="page low">{error ? <Problem onRetry={reload}>{error}</Problem> : <Loading label="Loading your trip" />}</Container></>
   const { trip } = data
   const first = trip.items.reduce((a, i) => (i.start < a ? i.start : a), trip.items[0].start)
 
@@ -25,7 +26,7 @@ export default function TripPage({ id }) {
 
   return (
     <>
-    <Hero title={cities.join(' and ') || 'Your trip'} photo={cities.map((c) => photos.covers[c]).find(Boolean)}>
+    <Hero back={{ label: 'Back to start' }} title={cities.join(' and ') || 'Your trip'} photo={cities.map((c) => photos.covers[c]).find(Boolean)}>
       <p>Leaving {dayName(first)}, {trip.people} {trip.people === 1 ? 'person' : 'people'}. Version {trip.version}</p>
       <Group mt="lg">
         <Button color="marigold.5" autoContrast onClick={() => setOpen(true)}>Trigger disruption</Button>
@@ -43,10 +44,10 @@ export default function TripPage({ id }) {
         <Tabs.List mb="md"><Tabs.Tab value="plan">Plan</Tabs.Tab><Tabs.Tab value="risk">Weak points</Tabs.Tab><Tabs.Tab value="history">History</Tabs.Tab></Tabs.List>
         <Tabs.Panel value="plan">
           <div className="split">
-            <Card><Timeline items={trip.items} photos={photos.places} /></Card>
+            <Stack><KeepNote check={data.check} tips={trip.tips} /><Glance overview={data.overview} /><Card><Timeline items={trip.items} free={data.overview?.free_days} photos={photos.places} /></Card></Stack>
             <Stack>
               <Card className="panel tint"><Budget total={data.total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
-              <Ways ways={trip.ways} /><Trust trust={data.trust} /><Tips tips={trip.tips} />
+              <Ways ways={trip.ways} /><Trust trust={data.trust} />
             </Stack>
           </div>
         </Tabs.Panel>

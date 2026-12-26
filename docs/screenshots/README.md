@@ -1,6 +1,6 @@
 # Screenshots
 
-Taken in replay mode, with simulated trains, hotels and prices, and without the AI model. Photos: Wikimedia Commons, credited in the app and in the main README.
+Taken in replay mode, with simulated trains, hotels and prices, and without the AI model. Photos: Wikimedia Commons, credited on the Credits page of the app and in the main README.
 
 ## 1. Ask for a trip
 
@@ -39,3 +39,9 @@ Screens 8 and 9 use open data with estimated times and prices.
 ## 9. The flight to Paris is cancelled
 
 ![9. The flight to Paris is cancelled](9-world-repair.png)
+
+## 10. What to check before you go
+
+Opens once by itself when a plan is ready, and a bar at the top of the plan opens it again.
+
+![10. What to check before you go](10-check-first.png)

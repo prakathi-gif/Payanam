@@ -23,7 +23,7 @@ export default function RepairPage({ id }) {
   const cities = citiesOf(run?.state.before?.items ?? [])
   const photos = usePhotos(cities)
 
-  if (!run) return <><Hero title="Repairing your trip" /><Container size="lg" className="page low">{error ? <Problem onRetry={reload}>{error}</Problem> : <Loading label="Loading the repair" />}</Container></>
+  if (!run) return <><Hero title="Repairing your trip" back={{ label: 'Back to start' }} /><Container size="lg" className="page low">{error ? <Problem onRetry={reload}>{error}</Problem> : <Loading label="Loading the repair" />}</Container></>
   const { state } = run
   const reply = async (body) => {
     setSending(true); setFailed(null)
@@ -41,9 +41,8 @@ export default function RepairPage({ id }) {
 
   return (
     <>
-    <Hero title={`${run.kind === 'preview' ? 'What if: ' : ''}${state.event?.reason ?? 'Repairing your trip'}`} photo={cities.map((c) => photos.covers[c]).find(Boolean)}>
-      <Button mt="lg" className="plain" variant="outline" component="a" href={`#/trip/${run.trip_id}`}>Back to the trip</Button>
-    </Hero>
+    <Hero title={`${run.kind === 'preview' ? 'What if: ' : ''}${state.event?.reason ?? 'Repairing your trip'}`} photo={cities.map((c) => photos.covers[c]).find(Boolean)}
+      back={{ label: 'Back to the trip', href: `#/trip/${run.trip_id}` }} />
     <Container size="lg" className="page">
     <Stack>
       {failed && <Problem>{failed}</Problem>}

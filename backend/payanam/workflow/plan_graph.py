@@ -10,8 +10,9 @@ from pydantic import ValidationError
 from ..agents.planning import propose, ways_out
 from ..agents.request import Brief, fill_in, questions, understand
 from ..core.models import Trip
+from ..core.overview import overview
 from ..core.places import load_places
-from ..core.trust import trust
+from ..core.trust import to_check, trust
 from ..llm.provider import LLM
 from .repair_graph import note
 from .store import Store
@@ -28,6 +29,8 @@ class PlanState(TypedDict, total=False):
     questions: list[dict]
     trip: dict | None
     trust: dict | None
+    overview: dict | None
+    check: dict | None
     problem: str | None
     choices: list[dict]
     warnings: list[str]
@@ -91,7 +94,8 @@ class Planner:
         out = {"brief": brief.model_dump(mode="json"), "log": log, "llm_calls": llm.calls, "llm_tokens": llm.tokens}
         if made.trip:
             log.append(note("verifier", "The plan passed every check."))
-            return {**out, "trip": made.trip.model_dump(mode="json"), "trust": trust(made.trip, load_places()), "warnings": made.warnings, "problem": None,
+            return {**out, "trip": made.trip.model_dump(mode="json"), "trust": trust(made.trip, load_places()),
+                    "overview": overview(made.trip), "check": to_check(made.trip, load_places(), made.warnings), "warnings": made.warnings, "problem": None,
                     "choices": [], "status": "approving"}
         return {**out, "trip": None, "problem": made.problem, "choices": ways_out(brief, made.budget_gap) if made.can_change else [], "warnings": [], "status": "impossible"}
 

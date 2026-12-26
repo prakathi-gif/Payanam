@@ -82,6 +82,19 @@ def photos_of(name: str) -> dict:
     return result
 
 
+def credits() -> list[dict]:
+    """Everyone whose photo the app can show, city by city."""
+    saved = json.loads(SHIPPED.read_text(encoding="utf-8")) if SHIPPED.exists() else {}
+    for path in sorted((world.CACHE / "photos").glob("*.json")):
+        saved.setdefault(path.stem.replace("-", " ").title(), json.loads(path.read_text(encoding="utf-8")))
+    rows = []
+    for city, entry in sorted(saved.items()):
+        unique = {p["page"]: p for p in [entry["cover"], *entry["places"].values()] if p}
+        if unique:
+            rows.append({"city": city, "photos": [{k: p[k] for k in ("page", "by", "license")} for p in unique.values()]})
+    return rows
+
+
 def arrange(photos: dict[str, dict], order: list[str]) -> dict:
     """The cover is the most famous sight that has a wide photo."""
     cover = next((photos[i] for i in order if i in photos and photos[i]["wide"]), None)

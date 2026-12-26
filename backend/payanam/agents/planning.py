@@ -1,5 +1,6 @@
 """Step B: Transport, Hotel and Itinerary propose, Python builds and verifies."""
 import math
+from collections import Counter
 from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
 from itertools import product
@@ -14,7 +15,7 @@ from ..core.verifier import Report, verify
 from ..llm.provider import LLM
 from ..tools import ToolError, call_tool
 from .base import pick
-from .request import MAX_DAYS, Brief, obvious_problem, rooms_for
+from .request import LONG_TRIP, MAX_DAYS, STANDARD_DAYS, Brief, obvious_problem, rooms_for
 
 PER_DAY = {"relaxed": 3, "packed": 5}
 MIN_STAY = timedelta(hours=3)
@@ -79,16 +80,23 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
         return sum(max(0, (datetime.fromisoformat(r["end"]) - datetime.combine(day, time(12))).total_seconds() / 3600)
                    for r, day in zip(combo, arrive))
 
+    opening, closing = datetime.combine(b.start_date, time(0)), datetime.combine(last_day, time(23, 59))
+
+    def daylight(a, z):
+        """Hours between 8:00 and 20:00, on the days of the trip."""
+        a, z = max(a, opening), min(z, closing)
+        if z <= a:
+            return 0
+        till = lambda t: 12 * (t.date() - b.start_date).days + min(max((t - datetime.combine(t.date(), time(8))).total_seconds() / 3600, 0), 12)
+        return till(z) - till(a)
+
     def score(combo):
         # Cheapest is not sensible if it wastes the trip, so daylight hours at
         # the destination are worth Rs 60 per person each. Our own assumption.
         seen = 0.0
         for ride_in, ride_out in zip(combo, combo[1:]):
             arrive_at, leave_at = datetime.fromisoformat(ride_in["end"]), datetime.fromisoformat(ride_out["start"])
-            for n in range(b.days):
-                day = b.start_date + timedelta(days=n)
-                a, z = max(arrive_at, datetime.combine(day, time(8))), min(leave_at, datetime.combine(day, time(20)))
-                seen += max(0, (z - a).total_seconds() / 3600)
+            seen += daylight(arrive_at, leave_at)
         return sum(r["cost"] for r in combo) - 60 * b.people * seen + (150 * b.people * lateness(combo) if away else 0)
     good = [c for c in product(*legs) if all(
         datetime.fromisoformat(y["start"]) - datetime.fromisoformat(x["end"]) >= MIN_STAY for x, y in zip(c, c[1:]))]
@@ -121,9 +129,15 @@ def build(b: Brief, rides: list[dict], level: int, ranking: list[Place]) -> Trip
                               rooms=rooms_for(b.people), level=level)[0]
             trip.items.append(hotel_item(f"hotel-{i}", hotel, [f"leg-{i}"]))
     days = [b.start_date + timedelta(days=n) for n in range(b.days)]
+    periods = {}
+    for i, city in enumerate(b.destinations, 1):
+        periods[city] = (trip.item(f"leg-{i}").end.date(), trip.item(f"leg-{i + 1}").start.date())
+    in_city = lambda d, city: periods[city][0] <= d <= periods[city][1]
     for number, place in enumerate(ranking, 1):
-        used = lambda d: sum(i.type == "activity" and i.start.date() == d for i in trip.items)
-        for day in sorted(days, key=used):  # spread visits over the days
+        busy = Counter(i.start.date() for i in trip.items if i.type == "activity")
+        # A long stay can have more days than sights, so leave gaps evenly instead of all at the end.
+        gap = (lambda d: -min((abs((d - u).days) for u in busy), default=0)) if b.days > 14 else (lambda d: 0)
+        for day in sorted((d for d in days if busy[d] < trip.per_day and in_city(d, place.city)), key=lambda d: (busy[d], gap(d))):
             visit = find_slot(trip, place, f"visit-{number}", [day])
             if visit:
                 trip.items.append(visit)
@@ -150,15 +164,18 @@ def ways_for(b: Brief) -> list[WayThere]:
 
 def tips_for(b: Brief, trip: Trip) -> list[str]:
     """What the traveller must check, because we cannot."""
+    long = [] if b.days <= LONG_TRIP else [
+        f"{b.days} days is a long trip. Check how long your visa lets you stay in each country, and count the travel days too.",
+        "Keep some rest days, and some extra money, because prices can change during a long trip."]
     if not any(i.source == "estimated" for i in trip.items):
-        return []
+        return long
     home, tips = world.find(b.origin), []
     abroad = list(dict.fromkeys(c.country for d in b.destinations if (c := world.find(d)) and c.code != home.code))
     stops = list(dict.fromkeys(v for i in trip.items for v in i.via if not (c := world.find(v)) or c.country not in (home.country, *abroad)))
     if abroad:
         tips.append(f"Check passport and visa rules for {', '.join(abroad)}" + (
             f", and transit rules for {', '.join(stops)}" if stops else "") + ". We do not check them.")
-    return tips + [
+    return long + tips + [
         "Flight times, fares and hotel prices are our estimates. Compare them with the airline and hotel before you decide.",
         "The list of flight links is from 2014, so check that the route still runs.",
         "The total covers travel, hotels and known entry fees. Food, local travel, visas and insurance are extra."]
@@ -255,8 +272,8 @@ def ways_out(b: Brief, gap: float | None = None) -> list[dict]:
         more = math.ceil(gap / 100) * 100
         ideas.append((f"Add ₹{more:,.0f} to the budget", {"budget": b.budget + more}))
     if b.days > MAX_DAYS:
-        ideas.append((f"Make it {MAX_DAYS} days", {"days": MAX_DAYS}))
-    if b.days > len(b.destinations):
+        ideas += [(f"Make it {n} days", {"days": n}) for n in (MAX_DAYS, STANDARD_DAYS)]
+    elif b.days > len(b.destinations):
         ideas.append((f"Make it {b.days - 1} day{'s' * (b.days > 2)}", {"days": b.days - 1}))
     if len(b.destinations) > b.days:
         ideas.append((f"Visit only {' and '.join(b.destinations[:b.days])}", {"destinations": b.destinations[:b.days]}))

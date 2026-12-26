@@ -15,9 +15,10 @@ from ..agents.disruption import make_disruption
 from ..config import ROOT, mode
 from ..core.models import STYLES, Disruption, Trip, Weights
 from ..core import world
-from ..core.photos import photos_of
+from ..core.overview import overview
+from ..core.photos import credits, photos_of
 from ..core.places import load_places
-from ..core.trust import trust
+from ..core.trust import to_check, trust
 from ..llm.provider import LLM
 from ..pdf import trip_pdf
 from ..risk import risk
@@ -108,6 +109,11 @@ def photos(city: Annotated[list[str], Query(max_length=12)]):
             "places": {i: p for f in found.values() for i, p in f["places"].items()}}
 
 
+@app.get("/api/photo-credits")
+def photo_credits():
+    return credits()
+
+
 @app.post("/api/plans", status_code=201)
 def new_plan(body: NewPlan, svc: Svc):
     return {"id": svc.new_plan(body.text, wait=False)}
@@ -166,7 +172,8 @@ def trips(svc: Svc):
 @app.get("/api/trips/{trip_id}")
 def get_trip(trip_id: str, svc: Svc):
     trip = _trip(svc, trip_id)
-    return {"id": trip_id, "trip": trip.model_dump(mode="json"), "total": trip.total, "trust": trust(trip, load_places())}
+    return {"id": trip_id, "trip": trip.model_dump(mode="json"), "total": trip.total,
+            "trust": trust(trip, load_places()), "overview": overview(trip), "check": to_check(trip, load_places())}
 
 
 @app.get("/api/trips/{trip_id}/pdf")

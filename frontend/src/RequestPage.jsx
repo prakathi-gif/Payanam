@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { api, go, rupees, shortDay, useLoad } from './api.js'
 import ideas from './ideas.json'
 import { Card, Loading, Problem } from './parts.jsx'
-import { Credit, Hero, Photo, usePhotos } from './photos.jsx'
+import { Hero, Photo, usePhotos } from './photos.jsx'
 
 export default function RequestPage() {
   const [text, setText] = useState(() => localStorage.getItem('draft') ?? '')
@@ -28,7 +28,6 @@ export default function RequestPage() {
   return (
     <>
       <Hero tall title="Where do you want to go?" photo={ideas.hero}>
-        <p>Payanam plans trips of up to 10 days between cities anywhere in the world, then repairs the plan when something goes wrong. It never books anything.</p>
         <form className="ask" onSubmit={plan} noValidate>
           <Textarea ref={box} label="Your trip" description="Say it in your own words. We ask about anything important you leave out."
             size="md" autosize minRows={2} maxLength={1000} value={text} error={error} onChange={(e) => write(e.currentTarget.value)} />
@@ -46,7 +45,6 @@ export default function RequestPage() {
             </button>
           ))}
         </div>
-        <p className="small-credits">Photos: {ideas.places.map((p, i) => <span key={p.city}>{i > 0 && '; '}{p.city} by <Credit photo={p} /></span>)}.</p>
 
         <h2 className="section" style={{ marginTop: 48 }}>Your trips</h2>
         {trips.error && <Problem onRetry={trips.reload}>{trips.error}</Problem>}
@@ -68,7 +66,6 @@ export default function RequestPage() {
             </li>
           ))}
         </ul>
-        {Object.keys(covers).length > 0 && <p className="small-credits">Photos: {Object.entries(covers).map(([city, p], i) => <span key={city}>{i > 0 && '; '}{city} by <Credit photo={p} /></span>)}.</p>}
       </Container>
     </>
   )

@@ -42,3 +42,6 @@
 - **Kochi has no opening hours,** because the official pages we could read do not state them.
 - **Photos are decoration only.** They come from Wikimedia Commons, keep their author and licence, are stored apart from the place data, and never affect a plan. Without internet the app still works, with coloured tiles instead.
 - **Two open fonts were added** (Catamaran and Mukta Malar), because both cover English and Tamil.
+- **Trips are 1 to 30 days on the slider, and up to 90 with "Longer than 30 days".** Above 21 days we add advice about visas, rest and money, but never refuse.
+- **A long trip is planned and checked as a whole, then shown route first and week by week.** The budget and the hotel nights can only be checked on the complete trip, and planning all of it takes seconds because Python does it.
+- **Travel days are counted apart from full days to explore.** A stay with more days than known sights gets free days, and we never invent sights to fill them.

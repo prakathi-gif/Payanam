@@ -54,11 +54,12 @@ def find_slot(trip: Trip, place: Place, item_id: str, days: list[date] | None = 
     opens, closes = DAY if place.opening_hours else CAUTIOUS_DAY
     now = now and local_time(now, place.city)
     for arrive, leave, ride_id in stays(trip, place.city):
-        day = arrive.date()
-        while day <= leave.date():
+        for day in (arrive.date() + timedelta(days=n) for n in range((leave.date() - arrive.date()).days + 1)):
+            if days is not None and day not in days:
+                continue
             start = datetime.combine(day, opens)
             same_day = [i for i in others if i.type == "activity" and i.start.date() == day]
-            usable = (days is None or day in days) and len(same_day) < trip.per_day
+            usable = len(same_day) < trip.per_day
             while usable and start < datetime.combine(day, closes):
                 visit = make_activity(item_id, place, start, trip, [ride_id] if ride_id else [])
                 if (start >= arrive and (now is None or start >= now) and visit.end <= min(leave, datetime.combine(day, closes))
@@ -68,7 +69,6 @@ def find_slot(trip: Trip, place: Place, item_id: str, days: list[date] | None = 
                         and all(_apart(visit, o) for o in others)):
                     return visit
                 start += STEP
-            day += timedelta(days=1)
     return None
 
 
