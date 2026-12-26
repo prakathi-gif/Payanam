@@ -29,12 +29,22 @@ export function useLoad(path) {
 // answer, because the answer may also come from Telegram.
 export function useRun(id) {
   const { data, error, reload } = useLoad(`/runs/${id}`)
+  useEffect(() => { remember(id, data?.state.before?.request ?? data?.state.brief?.text ?? data?.state.text) }, [id, data])
   useEffect(() => {
     if (!data || (!data.busy && !data.waiting_for)) return undefined
     const timer = setTimeout(reload, data.busy ? 500 : 5000)
     return () => clearTimeout(timer)
   }, [data, reload])
   return { run: data, error, reload }
+}
+
+// The browser remembers what was asked, because the free website forgets its trips when it restarts.
+const asked = () => { try { return JSON.parse(localStorage.getItem('asked')) ?? {} } catch { return {} } }
+export const askedFor = (id) => asked()[id]
+export function remember(id, text) {
+  if (!text || askedFor(id) === text) return
+  const { [id]: _, ...rest } = asked()
+  localStorage.setItem('asked', JSON.stringify(Object.fromEntries([...Object.entries(rest).slice(-29), [id, text]])))
 }
 
 export const go = (to) => { window.location.hash = to }

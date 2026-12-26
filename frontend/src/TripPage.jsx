@@ -1,6 +1,6 @@
 import { Alert, Button, Checkbox, Container, Group, List, Modal, NumberInput, Select, Stack, Tabs, Text, Textarea } from '@mantine/core'
-import { useState } from 'react'
-import { api, dayName, go, rupees, useLoad } from './api.js'
+import { useEffect, useState } from 'react'
+import { api, dayName, go, rupees, useLoad, remember } from './api.js'
 import { LookUp, PlanCards } from './Plans.jsx'
 import KeepNote from './KeepNote.jsx'
 import { Budget, Card, Days, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
@@ -9,6 +9,7 @@ import { citiesOf, Hero, usePhotos } from './photos.jsx'
 export default function TripPage({ id }) {
   const { data, error, reload } = useLoad(`/trips/${id}`)
   const [picked, setPicked] = useState(null)
+  useEffect(() => { remember(id, data?.trip.request) }, [id, data])
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(null)
   const [open, setOpen] = useState(false)

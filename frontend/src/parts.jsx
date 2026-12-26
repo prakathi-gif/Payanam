@@ -1,8 +1,31 @@
 import { Alert, Badge, Button, Group, Paper, Progress, Skeleton, Stack, Text, Title } from '@mantine/core'
-import { clock, dayName, rupees, shortDay } from './api.js'
+import { useState } from 'react'
+import { api, askedFor, clock, dayName, go, rupees, shortDay } from './api.js'
 import { citiesOf, Icon, Photo, useFamous } from './photos.jsx'
 
+// The trip is gone from the server. Say why, and offer the way back.
+function Lost() {
+  const text = askedFor(window.location.hash.split('/')[2])
+  const [state, setState] = useState({})
+  const again = async () => {
+    setState({ busy: true })
+    try { go(`/plan/${(await api('/plans', { text })).id}`) } catch (e) { setState({ error: e.message }) }
+  }
+  return (
+    <Alert color="marigold" role="alert" title="This trip is no longer saved">
+      <Text>{'You did nothing wrong. This free website clears its trips when it restarts or gets an update. '}{text ? 'We still have your request, so you can plan it again.' : 'Please plan it again from the start page.'}</Text>
+      {text && <Text mt="xs" fw={600}>“{text}”</Text>}
+      <Group mt="md">
+        {text ? <Button color="marigold.5" autoContrast loading={state.busy} onClick={again}>Plan this trip again</Button>
+          : <Button color="marigold.5" autoContrast component="a" href="#/">Go to the start page</Button>}
+      </Group>
+      {state.error && <Text mt="sm" size="sm">{state.error}</Text>}
+    </Alert>
+  )
+}
+
 export function Problem({ children, onRetry }) {
+  if (/could not find that (trip|run)/.test(children)) return <Lost />
   return (
     <Alert color="red" role="alert" title="Something needs your attention">
       <Text size="sm">{children}</Text>
