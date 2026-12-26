@@ -1,5 +1,6 @@
 """The repair flow. LangGraph saves the state after every step, so a paused or
 crashed run continues from the last finished step, even after a restart."""
+import math
 import operator
 from datetime import datetime
 from typing import Annotated, Any, TypedDict
@@ -9,7 +10,7 @@ from langgraph.types import interrupt
 
 from ..agents import repair as fixes
 from ..core.changes import accept, apply_disruption
-from ..core.coordinator import MAX_ROUNDS, Candidate, choose, feedback_from
+from ..core.coordinator import MAX_ROUNDS, Candidate, choose, diagnose, feedback_from
 from ..core.graph import affected_items
 from ..core.models import AGENT_FOR, Disruption, Item, Offer, Problem, Trip, Weights
 from ..core.places import load_places
@@ -37,6 +38,7 @@ class State(TypedDict, total=False):
     offers: dict[str, list[dict]]
     catalogue: dict[str, dict]
     feedback: list[dict]
+    diagnosis: dict | None  # why nothing fits
     valid: list[dict]
     shown: int
     rechecks: int
@@ -162,12 +164,16 @@ class Repair:
                     "log": [note("coordinator", f"Best of {len(valid)} valid and {len(rejected)} rejected combinations: "
                                                 f"{' + '.join(best.offer_ids) or 'no change'}, loss {best.loss.total:g}.")]}
         if state.get("more_asked"):
-            return {"status": "ask_user", "feedback": [], "log": [note("coordinator", "No other combination fits.")]}
+            return {"status": "ask_user", "feedback": [], "diagnosis": None, "log": [note("coordinator", "No other combination fits.")]}
         feedback = feedback_from(rejected)
         said = "; ".join(p.message for p in feedback) or "no offers"
         out: dict[str, Any] = {"feedback": [p.model_dump(mode="json") for p in feedback]}
         if self.first_choice_only or state["round"] >= MAX_ROUNDS:
-            return {**out, "status": "ask_user", "log": [note("verifier", f"Nothing valid: {said}.")]}
+            found = diagnose(rejected)
+            gap = found["budget_gap"]
+            return {**out, "status": "ask_user", "diagnosis": found, "log": [note("verifier", f"Nothing valid: {said}."), note(
+                "coordinator", f"Unsolvable with these rules after {found['tried']} combinations. "
+                + (f"The smallest budget gap is ₹{gap:,.0f}." if gap else "More money alone would not fix it."))]}
         return {**out, "round": state["round"] + 1, "helped": False, "status": "working",
                 "log": [note("verifier", f"Round {state['round']} failed: {said}. Asking again.")]}
 
@@ -217,11 +223,11 @@ class Repair:
             return {"refused": no, "more_asked": True, "helped": True, "status": "working", "feedback": [],
                     "queue": ["transport", "hotel", "itinerary"],
                     "log": [note("you", "Rejected."), note("supervisor", "Asking every agent for new ideas.")]}
-        return {"refused": no, "status": "ask_user", "feedback": [], "log": [note("you", "Rejected the last option.")]}
+        return {"refused": no, "status": "ask_user", "feedback": [], "diagnosis": None, "log": [note("you", "Rejected the last option.")]}
 
     def ask_user(self, state: State) -> dict:
         trip = Trip.model_validate(state["damaged"])
-        options = relax_options(trip, [Problem.model_validate(p) for p in state["feedback"]])
+        options = relax_options(trip, [Problem.model_validate(p) for p in state["feedback"]], state.get("diagnosis"))
         reply = interrupt({"type": "relax", "options": options})
         chosen = next((o for o in options if o["id"] == reply.get("id")), None)
         if chosen is None:
@@ -264,12 +270,17 @@ class Repair:
         return g.compile(checkpointer=checkpointer)
 
 
-def relax_options(trip: Trip, feedback: list[Problem]) -> list[dict]:
+def relax_options(trip: Trip, feedback: list[Problem], diagnosis: dict | None = None) -> list[dict]:
     """Fixed rules the user could loosen. Only the user may do this."""
+    gap = (diagnosis or {}).get("budget_gap")
+    if gap:
+        by = math.ceil(gap / 100) * 100
+        budget = trip.rules.budget + by
+        first = {"id": "budget", "label": f"Add ₹{by:,.0f} to the budget (new budget ₹{budget:,.0f})", "rules": {"budget": budget}, "sure": True}
     short = max((p.shortfall for p in feedback), default=0)
-    raise_by = max(short, round(trip.rules.budget * 0.2, -2))
-    budget = trip.rules.budget + raise_by
-    options = [{"id": "budget", "label": f"Raise the budget to ₹{budget:,.0f}", "rules": {"budget": budget}}]
+    if not gap:
+        budget = trip.rules.budget + max(short, round(trip.rules.budget * 0.2, -2))
+    options = [first if gap else {"id": "budget", "label": f"Raise the budget to ₹{budget:,.0f}", "rules": {"budget": budget}}]
     if trip.rules.forbidden_modes:
         options.append({"id": "modes", "label": "Allow every kind of transport", "rules": {"forbidden_modes": []}})
     names = {i.place_id: i.name for i in trip.items if i.place_id}

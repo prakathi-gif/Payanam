@@ -1,4 +1,4 @@
-import { Accordion, Alert, Button, Group, Loader, SegmentedControl, SimpleGrid, Stack, Text, Title } from '@mantine/core'
+import { Accordion, Alert, Badge, Button, Group, Loader, SegmentedControl, SimpleGrid, Stack, Text, Title } from '@mantine/core'
 import { useState } from 'react'
 import { api, rupees, signed, useRun } from './api.js'
 import { Card, changedIds, Loading, Log, Problem, Timeline } from './parts.jsx'
@@ -78,7 +78,8 @@ export default function RepairPage({ id }) {
 
       {waiting?.type === 'relax' && (
         <Card title="Nothing fits your rules">
-          <Text mb="sm">{state.feedback?.length ? `The closest try failed because: ${state.feedback.map((f) => f.message).join('; ')}.` : 'You have seen every option we found.'} What can we loosen?</Text>
+          {state.diagnosis ? <Diagnosis d={state.diagnosis} feedback={state.feedback} /> : <Text mb="sm">You have seen every option we found.</Text>}
+          <Text fw={600} mb="xs">What can we loosen?</Text>
           <Group>
             {waiting.options.map((o) => <Button key={o.id} variant="default" h="auto" py={8} styles={{ label: { whiteSpace: 'normal' } }} disabled={sending} onClick={() => reply({ action: 'relax', id: o.id })}>{o.label}</Button>)}
             <Button variant="subtle" color="dark" disabled={sending} onClick={() => reply({ action: 'stop' })}>Stop here</Button>
@@ -94,7 +95,7 @@ export default function RepairPage({ id }) {
               return (
                 <li key={o.agent + o.offer_id} className={`stop ${won ? 'changed' : ''}`}>
                   <Text size="sm" tt="capitalize">{o.agent}</Text>
-                  <Text size="sm">{o.description}{won && <Text span inherit fw={600}> (in this fix)</Text>}</Text>
+                  <Text size="sm">{o.description}{won && <Text span inherit fw={600}> (in this fix)</Text>}{['estimated', 'simulated'].includes(o.source) && <Badge ml={6} size="xs" variant="default" tt="capitalize">{o.source}</Badge>}</Text>
                   <Text size="sm" className="num cost" ta="right">{signed(o.cost_delta)}</Text>
                 </li>
               )
@@ -112,6 +113,17 @@ export default function RepairPage({ id }) {
       <Accordion variant="contained">
         <Accordion.Item value="log"><Accordion.Control>What each agent did</Accordion.Control><Accordion.Panel><Log entries={state.log ?? []} /></Accordion.Panel></Accordion.Item>
       </Accordion>
+    </Stack>
+  )
+}
+
+function Diagnosis({ d, feedback }) {
+  return (
+    <Stack gap="xs" mb="md">
+      {d.budget_gap
+        ? <Text>You are <Text span fw={650}>{rupees(d.budget_gap)}</Text> short. With that much more, this fix works: {d.with.join(', ')}.</Text>
+        : <Text>More money alone would not fix this. {feedback?.length > 0 && `The closest try failed because: ${feedback.map((f) => f.message).join('; ')}.`}</Text>}
+      {d.broken.length > 0 && <Text size="sm" c="gray.7">We tried {d.tried} combinations. What got in the way: {d.broken.map((b) => `${b.rule.toLowerCase()} (${b.times})`).join(', ')}.</Text>}
     </Stack>
   )
 }

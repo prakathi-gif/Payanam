@@ -1,9 +1,12 @@
 import { Accordion, Alert, Autocomplete, Button, Chip, Group, List, Loader, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text, TextInput, Title } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { api, go, useLoad, useRun } from './api.js'
-import { Budget, Card, Loading, Log, Problem, Timeline, Tips, Ways } from './parts.jsx'
+import { Budget, Card, Loading, Log, Problem, Timeline, Tips, Trust, Ways } from './parts.jsx'
 
 const TYPES = ['temple', 'museum', 'nature', 'history', 'shopping', 'food', 'landmark']
+
+// The local date, because toISOString would give yesterday before 5:30 am in India.
+const today = () => new Date().toLocaleDateString('en-CA')
 
 export default function PlanPage({ id }) {
   const { run, error, reload } = useRun(id)
@@ -41,6 +44,7 @@ export default function PlanPage({ id }) {
 function Questions({ questions, state, reply, sending }) {
   const [picked, setPicked] = useState({})
   const [typed, setTyped] = useState('')
+  const [own, setOwn] = useState({ start_date: '', days: state.brief.days ?? '', people: '' })
   const cities = useLoad('/cities')
   const answer = () => {
     const patch = {}
@@ -51,6 +55,8 @@ function Questions({ questions, state, reply, sending }) {
       }
     }
     if (typed.trim()) patch.destinations = [typed.trim()]
+    if (own.start_date) { patch.start_date = own.start_date; delete patch.days; if (own.days) patch.days = own.days }
+    if (own.people) { patch.people = own.people; delete patch.children; delete patch.elderly }
     reply({ patch })
   }
   const needsPlace = questions.some((q) => q.field === 'destinations') && !picked.destinations && !typed.trim()
@@ -64,9 +70,22 @@ function Questions({ questions, state, reply, sending }) {
         <Card key={q.field}>
           <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
             <legend><Text fw={600} mb="sm">{q.text}{q.many && ' Pick as many as you like.'}</Text></legend>
-            <Chip.Group multiple={!!q.many} value={picked[q.field] ?? (q.many ? [] : null)} onChange={(v) => setPicked({ ...picked, [q.field]: v })}>
+            <Chip.Group multiple={!!q.many} value={picked[q.field] ?? (q.many ? [] : null)} onChange={(v) => {
+              setPicked({ ...picked, [q.field]: v })
+              if (q.field === 'dates') setOwn({ ...own, start_date: '' })
+              if (q.field === 'people') setOwn({ ...own, people: '' })
+            }}>
               <Group gap="xs">{q.options.map((o) => <Chip key={o.label} value={o.label} size="md">{o.label}</Chip>)}</Group>
             </Chip.Group>
+            {q.field === 'dates' && (
+              <SimpleGrid cols={{ base: 1, xs: 2 }} mt="md" maw={460}>
+                <TextInput type="date" label="Or choose your own first day" min={today()} value={own.start_date}
+                  onChange={(e) => { setOwn({ ...own, start_date: e.currentTarget.value }); setPicked({ ...picked, dates: null }) }} />
+                <NumberInput label="Days" min={1} max={10} allowDecimal={false} value={own.days} disabled={!own.start_date} onChange={(v) => setOwn({ ...own, days: v })} />
+              </SimpleGrid>
+            )}
+            {q.field === 'people' && <NumberInput mt="md" maw={220} label="Or type the number of people" min={1} max={20} allowDecimal={false} value={own.people}
+              onChange={(v) => { setOwn({ ...own, people: v }); setPicked({ ...picked, people: null }) }} />}
             {q.any_city && <Autocomplete mt="md" label="Or type any city or country" data={cities.data ?? []} limit={8} value={typed} onChange={setTyped} />}
           </fieldset>
         </Card>
@@ -108,6 +127,7 @@ function Review({ state, reply, sending }) {
       </Card>
       <Ways ways={trip.ways} />
       <Card title="Day by day"><Timeline items={trip.items} /></Card>
+      <Trust trust={state.trust} />
       <Tips tips={trip.tips} />
       <Accordion variant="contained">
         {warnings.length > 0 && (

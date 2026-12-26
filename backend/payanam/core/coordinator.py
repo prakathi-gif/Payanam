@@ -114,6 +114,26 @@ def feedback_from(rejected: list[Candidate]) -> list[Problem]:
     return min(usable, key=lambda c: (len(c.problems), sum(p.shortfall for p in c.problems))).problems
 
 
+GROUPS = {"budget": "Budget", "must_visit": "Must-visit places", "forbidden_mode": "Transport you ruled out", "opening_hours": "Opening hours",
+          "hotel_level": "Hotel level", "hotel_night": "A hotel for every night"}
+
+
+def diagnose(rejected: list[Candidate]) -> dict:
+    """Why nothing fits: the smallest budget gap, and how often each rule got in the way."""
+    # Leaving the disruption in place is not a real try, so it is not counted.
+    tries = [c for c in rejected if c.trip is not None and all(p.rule != "unresolved" for p in c.problems)]
+    broken: dict[str, int] = {}
+    for c in tries:
+        for group in {GROUPS.get(p.rule, "Timing") for p in c.problems}:
+            broken[group] = broken.get(group, 0) + 1
+    # Money alone would make these work, so the gap is exact and not a guess.
+    money = [c for c in tries if all(p.rule == "budget" for p in c.problems)]
+    best = min(money, key=lambda c: sum(p.shortfall for p in c.problems), default=None)
+    return {"tried": len(tries), "broken": [{"rule": k, "times": v} for k, v in sorted(broken.items(), key=lambda kv: -kv[1])],
+            "budget_gap": sum(p.shortfall for p in best.problems) if best else None,
+            "with": [o.description for o in best.offers if o.changes] if best else []}
+
+
 def negotiate(before: Trip, damaged: Trip, catalogue: dict[str, Item], places: dict[str, Place],
               ask_agents: Callable[[int, list[Problem]], Offers]) -> Outcome:
     """Up to three rounds. Offers add up, so agents only send new ideas."""

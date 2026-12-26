@@ -1,4 +1,5 @@
 """Step B: Transport, Hotel and Itinerary propose, Python builds and verifies."""
+import math
 from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
 from itertools import product
@@ -62,7 +63,8 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
                                        day=day, people=b.people, modes=allowed) if allowed else []
         going_home = i == len(b.destinations)
         rides = search(last_day if going_home else arrive[i])
-        if not going_home:  # leaving the evening before is fine too
+        chosen_day = i == 0 and "start_date" not in b.assumptions  # the traveller named the day they leave
+        if not going_home and not chosen_day:  # leaving the evening before is fine too
             rides += [r for r in search(arrive[i] - timedelta(days=1)) if r["start"][11:] >= "18:00"]
         rides = [r for r in rides if not b.not_before or r["start"][:10] >= b.not_before.isoformat()]
         if any(r["mode"] == "flight" and r["source"] == "estimated" and not r["via"] for r in rides):
@@ -165,19 +167,22 @@ class Proposal(BaseModel):
     trip: Trip | None = None
     warnings: list[str] = []
     problem: str | None = None
+    budget_gap: float | None = None  # the least extra money that makes a plan possible
     can_change: bool = True  # False when no change to the request would help
 
 
-def combine(b: Brief, routes: list[list[dict]], levels: list[int], ranking: list[Place]) -> tuple[Trip | None, Report]:
+def combine(b: Brief, routes: list[list[dict]], levels: list[int], ranking: list[Place]) -> tuple[Trip | None, Report, float | None]:
     """The first valid plan: keep the hotel level if we can, then the best route."""
-    places, last = load_places(), Report()
+    places, last, gaps = load_places(), Report(), []
     for level in levels:
         for rides in routes:
             trip = build(b, rides, level, ranking)
             last = verify(trip, places)
             if last.ok and any(i.type == "activity" for i in trip.items):
-                return trip, last
-    return None, last
+                return trip, last, None
+            if last.problems and all(p.rule == "budget" for p in last.problems) and any(i.type == "activity" for i in trip.items):
+                gaps.append(sum(p.shortfall for p in last.problems))
+    return None, last, min(gaps, default=None)
 
 
 def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, note: None) -> Proposal:
@@ -220,7 +225,10 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
     ranking = [places[i] for i in [*b.must_visit, *ids, *places] if i in places]
     ranking = list({p.id: p for p in ranking}.values())
 
-    trip, report = combine(b, chosen, order, ranking)
+    trip, report, gap = combine(b, chosen, order, ranking)
+    if trip is None and gap:
+        return Proposal(budget_gap=gap, problem=f"Your budget of ₹{b.budget:,.0f} is ₹{gap:,.0f} too small. "
+                        "We tried every hotel level up to yours, the best routes we found, and leaving out paid visits.")
     if trip is None:
         reasons = "; ".join(dict.fromkeys(p.message for p in report.problems)) or "there is no time left to visit anything"
         return Proposal(problem=f"We could not make a valid plan: {reasons}.")
@@ -239,9 +247,12 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
     return Proposal(trip=trip, warnings=list(dict.fromkeys(warnings)))
 
 
-def ways_out(b: Brief) -> list[dict]:
+def ways_out(b: Brief, gap: float | None = None) -> list[dict]:
     """Changes that really lead to a valid plan. Each one is tried first."""
     ideas = []
+    if gap:
+        more = math.ceil(gap / 100) * 100
+        ideas.append((f"Add ₹{more:,.0f} to the budget", {"budget": b.budget + more}))
     if b.days > MAX_DAYS:
         ideas.append((f"Make it {MAX_DAYS} days", {"days": MAX_DAYS}))
     if b.days > len(b.destinations):

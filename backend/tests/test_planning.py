@@ -6,6 +6,7 @@ from fakes import ScriptedLLM
 from payanam.agents.planning import propose, ways_out
 from payanam.agents.request import fill_in, next_weekend, questions, to_brief, understand
 from payanam.core.places import load_places
+from payanam.core.trust import trust
 from payanam.core.verifier import verify
 from payanam.llm.provider import LLM
 
@@ -36,13 +37,27 @@ def test_never_asks_what_was_already_said():
     assert not {"days", "people", "start_date", "likes", "budget"} & set(fill_in(b, TODAY).assumptions)
 
 
+@pytest.mark.parametrize("said, day", [
+    ("on 7 January", date(2027, 1, 7)), ("on Jan 7th", date(2027, 1, 7)), ("from 7th jan 2027", date(2027, 1, 7)),
+    ("7/1/2027", date(2027, 1, 7)), ("2027-01-07", date(2027, 1, 7)), ("on 31 December", date(2026, 12, 31)), ("on 45 January", None)])
+def test_typed_dates_are_understood(said, day):
+    b = brief(f"Chennai to Paris {said} for 5 days, 2 people")
+    assert (b.start_date, b.days, b.people, b.budget, b.destinations) == (day, 5, 2, None, ["Paris"])
+
+
+def test_we_never_leave_before_the_day_the_traveller_chose():
+    for where in ("Paris", "Madurai"):
+        b = fill_in(brief(f"Chennai to {where} on 7 January for 5 days, 2 people"), TODAY)
+        assert propose(b, RULES).trip.item("leg-1").start.date() == date(2027, 1, 7)
+
+
 def test_never_more_than_three_questions():
     assert len(questions(brief("plan me something"), TODAY)) == 3
 
 
 @pytest.mark.parametrize("text, reason", [
     ("Coimbatore to Madurai, Rameswaram and Chennai in 1 day", "3 cities in 1 day"),
-    ("Chennai to Madurai, 2 days, 2 people, budget 1500", "over budget"),
+    ("Chennai to Madurai, 2 days, 2 people, budget 1500", "too small"),
     ("Chennai to Madurai for 12 days", "up to 10 days")])
 def test_impossible_requests_get_choices_that_work(text, reason):
     b = fill_in(brief(text), TODAY)
@@ -52,6 +67,22 @@ def test_impossible_requests_get_choices_that_work(text, reason):
     assert choices
     for c in choices:
         assert propose(b.model_copy(update=c["patch"]), RULES).trip
+
+
+@pytest.mark.parametrize("text", ["Chennai to Madurai, 2 days, 2 people, budget 1500", "Chennai to Paris for 5 days, 2 people, budget 100000"])
+def test_the_budget_gap_is_exact(text):
+    b = fill_in(brief(text), TODAY)
+    gap = propose(b, RULES).budget_gap
+    assert propose(b.model_copy(update={"budget": b.budget + gap}), RULES).trip
+    assert propose(b.model_copy(update={"budget": b.budget + gap - 1}), RULES).trip is None
+    assert ways_out(b, gap)[0]["patch"]["budget"] - b.budget - gap < 100
+
+
+def test_trust_reports_facts_only():
+    trip = propose(fill_in(brief("Chennai to Paris for 5 days, 2 people"), TODAY), RULES).trip
+    found = trust(trip, load_places())
+    assert found["live_share"] == 0
+    assert [(r["part"], r["label"]) for r in found["rows"]] == [("Travel", "Estimated"), ("Hotels", "Estimated"), ("Places", "Real places")]
 
 
 def test_fixed_rules_reach_the_plan():

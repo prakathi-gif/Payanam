@@ -73,7 +73,7 @@ Only the agents use a language model. The Supervisor, Coordinator and Verifier a
 loss = 5 * share of visits lost + 3 * hotel level dropped + 4 * (hours late / 10, at most 1)
 ```
 
-6. If nothing fits, the agents hear the exact reason, such as "1,500 over budget". After 3 rounds, Payanam asks you what to loosen.
+6. If nothing fits, the agents hear the exact reason, such as "1,500 over budget". After 3 rounds, Payanam says why nothing fits, gives the exact budget gap if money alone would fix it, and asks you what to loosen.
 
 **Example.** The budget is 15,000 and the train is cancelled. A flight alone is 1,500 over budget. The flight without the boat tour loses 2, the flight with a simpler hotel loses 3, and a late bus loses 5. The first one wins. If visits matter twice as much, the simpler hotel wins instead.
 

@@ -99,10 +99,10 @@ def test_nothing_fits_then_a_bigger_budget_helps(world):
     run = s.new_repair(trip_id, cancel(s, trip_id))
     view = s.view(run)
     assert view["waiting_for"]["type"] == "relax" and view["state"]["round"] <= 3
-    for _ in range(9):  # each time the budget grows by what is missing, or by 20%
-        s.reply(run, {"action": "relax", "id": "budget"})
-        if s.view(run)["waiting_for"]["type"] == "approve_repair":
-            break
+    found, option = view["state"]["diagnosis"], view["waiting_for"]["options"][0]
+    assert found["budget_gap"] > 0 and found["with"] and found["broken"][0] == {"rule": "Budget", "times": found["tried"]}
+    assert 0 <= option["rules"]["budget"] - trip.rules.budget - found["budget_gap"] < 100
+    s.reply(run, {"action": "relax", "id": "budget"})  # the exact gap is enough, the first time
     assert s.view(run)["waiting_for"]["type"] == "approve_repair"
 
 

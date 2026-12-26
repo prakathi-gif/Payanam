@@ -381,7 +381,8 @@ def ways(origin: str, destination: str) -> list[dict]:
 WORDS_NOT_CITIES = {"of", "and", "the", "a", "in", "is", "to", "from", "by", "no", "my", "we", "me", "for", "with", "budget", "trip", "plan",
                     "visit", "days", "day", "people", "temple", "museum", "nature", "history", "food", "hotel", "bus", "train", "flight", "date",
                     "beach", "sun", "sat", "mon", "may", "march", "january", "june", "july", "august", "of us", "us", "relaxed", "comfort", "central",
-                    "most", "best", "home", "return", "start", "nature", "shopping", "adults", "kids", "friends", "family", "la", "male", "split", "same"}
+                    "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "february", "april", "september", "october",
+                    "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "most", "best", "home", "return", "start", "nature", "shopping", "adults", "kids", "friends", "family", "la", "male", "split", "same"}
 
 
 def mentioned(text: str) -> list[tuple[int, int, str]]:

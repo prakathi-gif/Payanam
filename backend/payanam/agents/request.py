@@ -121,6 +121,30 @@ def understand(llm: LLM, text: str, today: date) -> Brief:
     return to_brief(found, text, today, how)
 
 
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+_MONTH = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+_DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
+
+
+def read_date(low: str, today: date) -> tuple[date | None, str]:
+    """A typed date such as 2027-01-07, 7/1/2027, 7 January or Jan 7th, and the text without it."""
+    for pattern, order in ((r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b", "ymd"), (r"\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\b", "dmy"),
+                           (rf"\b{_DAY}\s+(?:of\s+)?{_MONTH}(?:\s+(\d{{4}}))?\b", "dmy"), (rf"\b{_MONTH}\s+{_DAY}(?:\s+(\d{{4}}))?\b", "mdy")):
+        m = re.search(pattern, low)
+        if not m:
+            continue
+        part = dict(zip(order, m.groups()))
+        month = MONTHS.index(part["m"]) + 1 if part["m"] in MONTHS else int(part["m"])
+        try:
+            found = date(int(part["y"] or today.year), month, int(part["d"]))
+            if not part["y"] and found < today:  # no year means the next time it comes round
+                found = found.replace(year=today.year + 1)
+        except ValueError:
+            continue
+        return found, low[:m.start()] + " " + low[m.end():]
+    return None, low
+
+
 def read_with_rules(text: str, today: date) -> Extracted:
     """The stand-in without a model. Covers plain phrasing only."""
     low = text.lower().replace(",", "")
@@ -131,13 +155,14 @@ def read_with_rules(text: str, today: date) -> Extracted:
         origin = cities[0]
     look_up([c for c in cities if c != origin])
 
+    day, low = read_date(low, today)
+
     def number(pattern, cast=int):
         m = re.search(pattern, low)
         return cast(m.group(1)) if m else None
     budget = number(r"(?:budget(?: of| is)?|rs\.?|₹|inr|under|within)\s*₹?\s*(\d{3,8})", float) or \
         number(r"\b(\d{4,8})\b(?!-)", float)
-    iso = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", low)
-    start = iso.group(1) if iso else None
+    start = day.isoformat() if day else None
     if not start and "tomorrow" in low:
         start = (today + timedelta(days=1)).isoformat()
     if not start and "weekend" in low:

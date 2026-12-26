@@ -201,6 +201,7 @@ class Offer(Strict):
     offer_id: str
     description: str
     changes: list[Change] = []
+    source: Source | None = None  # where its price and times come from
     # The agent's own estimates. Shown for comparison, never used to choose.
     cost_delta: float = 0
     arrival_delay_hours: float = 0

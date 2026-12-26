@@ -71,6 +71,23 @@ export function Ways({ ways }) {
   )
 }
 
+export function Trust({ trust }) {
+  if (!trust?.rows.length) return null
+  return (
+    <Card title="How sure is this plan?">
+      <Stack gap="xs">
+        {trust.rows.map((r) => (
+          <div key={r.part + r.label}>
+            <Group gap="xs"><Text size="sm" fw={600}>{r.part}</Text><Badge size="sm" variant="default" tt="none">{r.label}</Badge>{r.cost > 0 && <Text size="sm" className="num">{rupees(r.cost)}</Text>}</Group>
+            <Text size="sm" c="gray.7">{r.why}</Text>
+          </div>
+        ))}
+        <Text size="sm">{trust.live_share ? `${trust.live_share}% of the travel and hotel cost is a live price.` : 'None of the prices are live, so check them before you decide.'}</Text>
+      </Stack>
+    </Card>
+  )
+}
+
 export function Tips({ tips }) {
   if (!tips?.length) return null
   return <Card title="Before you go"><List size="sm">{tips.map((t) => <List.Item key={t}>{t}</List.Item>)}</List></Card>

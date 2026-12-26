@@ -6,6 +6,8 @@ from itertools import groupby
 from fpdf import FPDF
 
 from .core.models import Item, Trip
+from .core.places import load_places
+from .core.trust import trust
 
 GREY, GREEN, BLACK = (95, 95, 95), (11, 114, 101), (25, 25, 25)
 
@@ -114,6 +116,9 @@ def trip_pdf(trip: Trip) -> bytes:
                 codes = f" ({' > '.join(w.airports)})" if w.airports else ""
                 _line(pdf, f"{how}{codes}: about {_hours(w.minutes)}, {money(w.price_low)} to {money(w.price_high)} a person one way", indent=4)
             pdf.ln(1)
+    _heading(pdf, "How sure is this plan?")
+    for row in trust(trip, load_places())["rows"]:
+        _line(pdf, f"{row['part']}: {row['label']}. {row['why']}.")
     _heading(pdf, "Before you go")
     for tip in trip.tips or ["Trains, buses, hotels and prices in this plan are simulated."]:
         _line(pdf, f"- {tip}")

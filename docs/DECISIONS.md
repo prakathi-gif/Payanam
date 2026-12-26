@@ -33,5 +33,8 @@
 - **A direct flight always comes first.** Routes with changes are planned only without one, but they stay available as repairs when a flight is cancelled.
 - **Times are kept local to each city and compared in UTC,** so a flight that lands "before" it leaves is still handled correctly.
 - **The evaluation finished on the code it started with** (commit ad93d1b), so the worldwide changes could not affect the comparison.
+- **When nothing fits, the exact reason is shown.** The smallest budget gap comes from combinations where only the budget failed, so adding that amount is known to work.
+- **There is no confidence score.** Any single number would be invented, so the plan lists where each price came from instead.
+- **A live fare source can replace the estimates in one place:** the `search_transport` and `find_routes` tools in the travel-data server. The agents, Coordinator and Verifier would not change.
 - **fpdf2 and tzdata were added** for the PDF and for time zones on Windows.
 - **Kochi has no opening hours,** because the official pages we could read do not state them.

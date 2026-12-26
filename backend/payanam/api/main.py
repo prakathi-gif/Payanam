@@ -16,6 +16,7 @@ from ..config import ROOT, mode
 from ..core.models import Disruption, Trip, Weights
 from ..core import world
 from ..core.places import load_places
+from ..core.trust import trust
 from ..llm.provider import LLM
 from ..pdf import trip_pdf
 from ..risk import risk
@@ -154,7 +155,7 @@ def trips(svc: Svc):
 @app.get("/api/trips/{trip_id}")
 def get_trip(trip_id: str, svc: Svc):
     trip = _trip(svc, trip_id)
-    return {"id": trip_id, "trip": trip.model_dump(mode="json"), "total": trip.total}
+    return {"id": trip_id, "trip": trip.model_dump(mode="json"), "total": trip.total, "trust": trust(trip, load_places())}
 
 
 @app.get("/api/trips/{trip_id}/pdf")

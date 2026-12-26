@@ -10,6 +10,8 @@ from pydantic import ValidationError
 from ..agents.planning import propose, ways_out
 from ..agents.request import Brief, fill_in, questions, understand
 from ..core.models import Trip
+from ..core.places import load_places
+from ..core.trust import trust
 from ..llm.provider import LLM
 from .repair_graph import note
 from .store import Store
@@ -25,6 +27,7 @@ class PlanState(TypedDict, total=False):
     brief: dict
     questions: list[dict]
     trip: dict | None
+    trust: dict | None
     problem: str | None
     choices: list[dict]
     warnings: list[str]
@@ -88,9 +91,9 @@ class Planner:
         out = {"brief": brief.model_dump(mode="json"), "log": log, "llm_calls": llm.calls, "llm_tokens": llm.tokens}
         if made.trip:
             log.append(note("verifier", "The plan passed every check."))
-            return {**out, "trip": made.trip.model_dump(mode="json"), "warnings": made.warnings, "problem": None,
+            return {**out, "trip": made.trip.model_dump(mode="json"), "trust": trust(made.trip, load_places()), "warnings": made.warnings, "problem": None,
                     "choices": [], "status": "approving"}
-        return {**out, "trip": None, "problem": made.problem, "choices": ways_out(brief) if made.can_change else [], "warnings": [], "status": "impossible"}
+        return {**out, "trip": None, "problem": made.problem, "choices": ways_out(brief, made.budget_gap) if made.can_change else [], "warnings": [], "status": "impossible"}
 
     def approve(self, state: PlanState) -> dict:
         reply = interrupt({"type": "approve_plan"})

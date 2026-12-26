@@ -43,13 +43,13 @@ def transport_fixes(before: Trip, damaged: Trip) -> Found:
         change = Change(item_id=old.id, action="replace", option_id=option_id)
         late = (new.end - old.end).total_seconds() / 3600
         text = f"{new.mode.title()}{' via ' + ' and '.join(new.via) if new.via else ''} {new.start:%d %b %H:%M} to {new.end:%d %b %H:%M}, ₹{new.cost:,.0f}"
-        offers[option_id] = Offer(agent="transport", offer_id=option_id, description=text,
+        offers[option_id] = Offer(agent="transport", offer_id=option_id, description=text, source=new.source,
                                   changes=[change], cost_delta=new.cost - old.cost, arrival_delay_hours=max(0, late))
         missed = _missed(damaged, new)
         if missed:
             offers[option_id + "+miss"] = Offer(
                 agent="transport", offer_id=option_id + "+miss",
-                description=f"{text}, missing {_names(missed)}",
+                description=f"{text}, missing {_names(missed)}", source=new.source,
                 changes=[change, *(Change(item_id=i.id, action="miss") for i in missed)],
                 cost_delta=new.cost - old.cost, arrival_delay_hours=max(0, late))
     if event.kind == "transport_delayed":
@@ -119,7 +119,7 @@ def hotel_fixes(before: Trip, damaged: Trip, transport: list[Offer], catalogue: 
                     key = f"{h['hotel_id']}@{checkin:%d}x{nights}{'-late' if late else ''}"
                     options[key] = new
                     offers[key] = Offer(
-                        agent="hotel", offer_id=key, cost_delta=new.cost - old.cost,
+                        agent="hotel", offer_id=key, source=new.source, cost_delta=new.cost - old.cost,
                         hotel_levels_dropped=old.level - new.level, changes=[Change(item_id=old.id, action="replace", option_id=key)],
                         description=f"{new.name}, {nights} night{'s' * (nights > 1)}{', late check-in' if late else ''}, ₹{new.cost:,.0f}")
     # Keeping the level costs the traveller less than dropping it, unless money is short.

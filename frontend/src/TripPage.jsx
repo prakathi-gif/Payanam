@@ -1,7 +1,7 @@
 import { Accordion, Alert, Button, Checkbox, Group, List, Modal, NumberInput, Select, Stack, Tabs, Text, Textarea, Title } from '@mantine/core'
 import { useState } from 'react'
 import { api, go, rupees, useLoad } from './api.js'
-import { Budget, Card, Loading, Problem, Timeline, Tips, Ways } from './parts.jsx'
+import { Budget, Card, Loading, Problem, Timeline, Tips, Trust, Ways } from './parts.jsx'
 
 export default function TripPage({ id }) {
   const { data, error, reload } = useLoad(`/trips/${id}`)
@@ -40,7 +40,7 @@ export default function TripPage({ id }) {
       <Card><Budget total={data.total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
       <Tabs defaultValue="plan" keepMounted={false}>
         <Tabs.List mb="md"><Tabs.Tab value="plan">Plan</Tabs.Tab><Tabs.Tab value="risk">Weak points</Tabs.Tab><Tabs.Tab value="history">History</Tabs.Tab></Tabs.List>
-        <Tabs.Panel value="plan"><Stack><Card><Timeline items={trip.items} /></Card><Ways ways={trip.ways} /><Tips tips={trip.tips} /></Stack></Tabs.Panel>
+        <Tabs.Panel value="plan"><Stack><Card><Timeline items={trip.items} /></Card><Ways ways={trip.ways} /><Trust trust={data.trust} /><Tips tips={trip.tips} /></Stack></Tabs.Panel>
         <Tabs.Panel value="risk"><Risk {...risk} /></Tabs.Panel>
         <Tabs.Panel value="history"><History trip={trip} /></Tabs.Panel>
       </Tabs>
