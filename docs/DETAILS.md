@@ -35,19 +35,9 @@
 - Langfuse tracing, the Telegram bot and live AeroDataBox checks have not been tried with real accounts.
 - The TripTide data was not public when this was built, so its adapter is untested on real records.
 
-## How it extends TripTide
-
-| Limit of TripTide | What Payanam does |
-|---|---|
-| Each plan is revised once | Repairs several disruptions in a row on a saved trip |
-| Fixes can miss dependent activities | A dependency graph finds them |
-| Some fixes are cosmetic | A Python verifier rejects them |
-| Synthetic disruptions | Can also check live weather and flight status |
-| One model does the planning | Specialised agents with structured negotiation |
-
 ## Credits
 
-- *TripTide: A Benchmark for Adaptive Travel Planning under Disruptions*, Findings of ACL 2026. [Paper](https://aclanthology.org/2026.findings-acl.2002.pdf)
+- Research paper: Priyanshu Karmakar, Soumyabrata Chaudhuri, Shubhojit Mallick, Manish Gupta, Abhik Jana and Shreya Ghosh, *TripTide: A Benchmark for Adaptive Travel Planning under Disruptions*, Findings of ACL 2026. [Paper](https://aclanthology.org/2026.findings-acl.2002.pdf)
 - [Weather data by Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We select daily values and add our own "bad weather" flag.
 - [Flight data by AeroDataBox](https://aerodatabox.com/)
 - Cities: [GeoNames](https://www.geonames.org/), CC BY 4.0. Flight links and airline names: [OpenFlights](https://openflights.org/data), ODbL. Sights: [Wikidata](https://www.wikidata.org/), CC0. Hotel names and roads (through [OSRM](https://project-osrm.org/)): data from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Price levels: [World Bank](https://data.worldbank.org/), CC BY 4.0. We select and shorten this data.
