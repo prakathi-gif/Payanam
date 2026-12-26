@@ -34,37 +34,54 @@ export function PlanCards({ plans, value, onChange, saved }) {
   )
 }
 
-const range = (x) => (x.low === x.high ? rupees(x.low) : `${rupees(x.low)} to ${rupees(x.high)}`)
+const usual = (x) => (x.low === x.high ? null : <>Typical range {rupees(x.low)} to {rupees(x.high)}</>)
+
+function Stars({ n }) {
+  if (!n) return <small>Stars not known</small>
+  return <small className="stars" role="img" aria-label={`${n} star${n > 1 ? 's' : ''}`}>{'\u2605'.repeat(n)}</small>
+}
 
 function Hotels({ city, level }) {
   const { data, error } = useLoad(`/hotels?city=${encodeURIComponent(city)}&level=${level}`)
   if (error) return <p>We could not load hotel names just now.</p>
   if (!data) return <p role="status">Looking for hotel names</p>
   if (!data.length) return <p>We found no hotel names for this city.</p>
-  return <ul className="tags">{data.map((n) => <li key={n.name}>{n.name}{n.stars ? `, ${n.stars} star${n.stars > 1 ? 's' : ''}` : ', stars not known'}</li>)}</ul>
+  return <ul className="hotel-cards">{data.map((n) => <li key={n.name}><b>{n.name}</b><Stars n={n.stars} /></li>)}</ul>
+}
+
+function Airlines({ links }) {
+  // The same airline all the way needs one line, not one for each part.
+  const same = new Set(links.map((l) => l.airlines.join())).size === 1
+  const rows = same ? [{ label: 'Airline', airlines: links[0].airlines }] : links.map((l) => ({ label: `${l.from} to ${l.to}`, airlines: l.airlines }))
+  return <dl>{rows.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.airlines.join(', ') || 'Not known'}</dd></div>)}</dl>
 }
 
 export function LookUp({ names }) {
   if (!names || !(names.flights.length + names.hotels.length)) return null
   return (
-    <Card title="Flights and hotels to look up">
+    <Card title={names.flights.length ? 'Flights and hotels to look up' : 'Hotels to look up'}>
       <div className="lookup">
-        {names.flights.map((f) => (
-          <div key={f.name}>
-            <h3><Icon name="flight" size={20} /> {f.name}</h3>
-            <p><b className="num">{range(f)}</b> a person, {f.seat.toLowerCase()}. We planned {rupees(f.planned)}.</p>
-            {f.links.map((l) => <p key={l.from + l.to}>{l.from} to {l.to}: {l.airlines.length ? l.airlines.join(', ') : 'we do not know the airline'}</p>)}
-          </div>
-        ))}
+        {names.flights.map((f) => {
+          const stops = f.links.slice(1).map((l) => l.from)
+          return (
+            <section key={f.name} className="look">
+              <header><Icon name="flight" size={22} /><div><h3>{f.links[0].from} to {f.links.at(-1).to}</h3><small>{f.seat}, {stops.length ? `change in ${stops.join(' and ')}` : 'direct'}</small></div></header>
+              <p className="look-price num"><b>{rupees(f.planned)}</b> a person<small>{usual(f)}</small></p>
+              <Airlines links={f.links} />
+            </section>
+          )
+        })}
         {names.hotels.map((h) => (
-          <div key={h.city + h.level}>
-            <h3><Icon name="hotel" size={20} /> {h.level} hotel in {h.city}</h3>
-            <p><b className="num">{range(h)}</b> a room a night.{h.low !== h.high && ` We planned ${rupees(h.planned)}.`}</p>
+          <section key={h.city + h.level} className="look wide">
+            <div>
+              <header><Icon name="hotel" size={22} /><div><h3>{h.city}</h3><small>{h.level} hotel</small></div></header>
+              <p className="look-price num"><b>{rupees(h.planned)}</b> a room a night<small>{usual(h)}</small></p>
+            </div>
             <Hotels city={h.city} level={h.number} />
-          </div>
+          </section>
         ))}
       </div>
-      <Text size="sm" mt="md" c="#3c5564">These are real names, but the prices are typical ranges, not the price of each airline or hotel. The airline list is from 2014. Check seats, rooms and prices before you book.</Text>
+      <Text size="sm" mt="md" c="#3c5564">Real names, typical prices. {names.flights.length > 0 && 'The airline list is from 2014. '}Check before you book.</Text>
     </Card>
   )
 }

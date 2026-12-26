@@ -14,6 +14,7 @@ export default function CreditsPage() {
           <Card title="Data">
             <ul>
               <li>Places: <a href="https://www.wikidata.org/">Wikidata</a> (CC0)</li>
+              <li>What places are famous for: <a href="https://en.wikipedia.org/">Wikipedia</a>, one sentence each, shortened (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Food and shopping ideas are our own list.</li>
               <li>Cities: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0)</li>
               <li>Flight links and airlines, from 2014: <a href="https://openflights.org/data">OpenFlights</a> (ODbL)</li>
               <li>Roads and hotel names: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</li>

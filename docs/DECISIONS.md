@@ -52,3 +52,5 @@
 - **Weak points and History left the interface.** The choice of plans took their place. The versions are still saved, because repairs need them.
 - **A hotel can only be cancelled when no night is left there.** The Verifier used to allow a cheaper repair without a bed. The evaluation runs on the older code, which still has this gap.
 - **A fix that only adds pointless changes to a better one is hidden,** so "Reject, show another" gives a really different idea.
+- **Movement is gentle.** The start page photos change every six seconds and wait while you point at a card, tickets move only when you scroll, and everything stays still if the computer is set to reduce motion. There is no pause button, by choice. It is plain CSS, with no animation library.
+- **Each visit shows a fact, and something to eat and buy.** The fact is a sentence picked by code from Wikipedia, so no model can invent it. Food and shopping ideas are for the whole city, come from our own list, and are never repeated in one trip. Cities outside the list show only the fact.

@@ -19,6 +19,7 @@ from ..core.changes import accept
 from ..core.names import hotels_for
 from ..core.overview import overview
 from ..core.plans import choose, compare
+from ..core.famous import famous_in
 from ..core.photos import credits, photos_of
 from ..core.places import load_places
 from ..core.trust import to_check, trust
@@ -109,6 +110,12 @@ def places():
 def cities():
     """Names for the search boxes. Any other city can still be typed."""
     return world.suggestions()
+
+
+@app.get("/api/famous")
+def famous(city: Annotated[list[str], Query(max_length=12)]):
+    """What each place is famous for, and what to eat and buy in its city."""
+    return {name: famous_in(name) for name in dict.fromkeys(city)}
 
 
 @app.get("/api/photos")

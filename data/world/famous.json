@@ -1,0 +1,2892 @@
+{
+"source": "Wikipedia, CC BY-SA 4.0",
+"cities": [
+"Agra",
+"Amsterdam",
+"Bangkok",
+"Barcelona",
+"Bengaluru",
+"Chennai",
+"Coimbatore",
+"Colombo",
+"Denpasar",
+"Dubai",
+"Hyderabad",
+"Istanbul",
+"Jaipur",
+"Kochi",
+"Kolkata",
+"Kuala Lumpur",
+"Kyoto",
+"London",
+"Madurai",
+"Mumbai",
+"New Delhi",
+"New York City",
+"Panjim",
+"Paris",
+"Rameswaram",
+"Rome",
+"Singapore",
+"Sydney",
+"Tokyo"
+],
+"places": {
+"wd-Q171857": {
+"text": "Agra Fort, also known as the Red Fort of Agra or Qila-i-Akbari, is a historic fort in the city of Agra in Uttar Pradesh, India.",
+"page": "https://en.wikipedia.org/wiki/Agra_Fort"
+},
+"wd-Q1820897": {
+"text": "The Amsterdam Museum, known until 2010 as the Amsterdam Historical Museum, is an Amsterdam-based museum dedicated to the city's past and present.",
+"page": "https://en.wikipedia.org/wiki/Amsterdam_Museum"
+},
+"wd-Q130736773": {
+"text": "The Allard Pierson Museum is the archaeological museum of the University of Amsterdam.",
+"page": "https://en.wikipedia.org/wiki/Allard_Pierson_Museum"
+},
+"wd-Q1807688": {
+"text": "It is the largest flower auction in the world.",
+"page": "https://en.wikipedia.org/wiki/Aalsmeer_Flower_Auction"
+},
+"wd-Q2342892": {
+"text": "By the beginning of the 20th century, this had become so chaotic that in 1905, the city government decided to set up a market, at first only held on Saturday evenings.",
+"page": "https://en.wikipedia.org/wiki/Albert_Cuyp_Market"
+},
+"wd-Q40132250": {
+"text": "It is the world's tallest observation wheel, at a height of 250 m, since October 2021.",
+"page": "https://en.wikipedia.org/wiki/Ain_Dubai"
+},
+"wd-Q81650": {
+"text": "The complex is the oldest surviving Turkish architectural structure built in Istanbul, and further gives its name to the neighborhood around it in the city's Beykoz district.",
+"page": "https://en.wikipedia.org/wiki/Anadoluhisar%C4%B1"
+},
+"wd-Q456817": {
+"text": "Amer Fort is known for its artistic style elements.",
+"page": "https://en.wikipedia.org/wiki/Amber_Fort"
+},
+"wd-Q4710411": {
+"text": "The Albert Hall Museum in Jaipur is the oldest museum of the state and functions as the state museum of Rajasthan, India.",
+"page": "https://en.wikipedia.org/wiki/Albert_Hall_Museum"
+},
+"wd-Q117473179": {
+"text": "Amrapali Museum is a museum located in Jaipur, Rajasthan, which is dedicated to Indian jewellery and decorative objects.",
+"page": "https://en.wikipedia.org/wiki/Amrapali_Museum"
+},
+"wd-Q3346386": {
+"text": "The garden houses a wide variety of rare plants boasting of a total collection of over 12,000 specimens spread over 109 hectares.",
+"page": "https://en.wikipedia.org/wiki/Acharya_Jagadish_Chandra_Bose_Indian_Botanic_Garden"
+},
+"wd-Q4702183": {
+"text": "Masjid Jamek Al-Amaniah is a mosque in Selayang, Selangor, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Al-Amaniah_Mosque"
+},
+"wd-Q27962665": {
+"text": "The Al-Rahman Mosque is a mosque in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Al-Rahman_Mosque,_Kuala_Lumpur"
+},
+"wd-Q4703464": {
+"text": "Al Akram Mosque is a mosque in Kampung Datuk Keramat, Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Al_Akram_Mosque"
+},
+"wd-Q8050516": {
+"text": "The Masjid Albukhary KL is a mosque located in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Albukhary_Mosque_(Kuala_Lumpur)"
+},
+"wd-Q4701731": {
+"text": "Aksa Beach is a popular beach and vacation spot in Aksa village, Malad, Mumbai, India.",
+"page": "https://en.wikipedia.org/wiki/Aksa_Beach"
+},
+"wd-Q4700472": {
+"text": "It was built by Akbarabadi Mahal, one of Shah Jahan's wives in 1650.",
+"page": "https://en.wikipedia.org/wiki/Akbarabadi_Mosque"
+},
+"wd-Q217717": {
+"text": "The American Museum of Natural History is a natural history museum on the Upper West Side of Manhattan in New York City.",
+"page": "https://en.wikipedia.org/wiki/American_Museum_of_Natural_History"
+},
+"wd-Q555255": {
+"text": "The palace was originally built as the Imperial Palace for the Crown Prince in 1909.",
+"page": "https://en.wikipedia.org/wiki/Akasaka_Palace"
+},
+"wd-Q165366": {
+"text": "The Anne Frank House is a writer's house and biographical museum dedicated to Jewish wartime diarist Anne Frank.",
+"page": "https://en.wikipedia.org/wiki/Anne_Frank_House"
+},
+"wd-Q713124": {
+"text": "It is the oldest zoo in the Netherlands and fifth oldest zoo in the world that is still operating.",
+"page": "https://en.wikipedia.org/wiki/Artis_(zoo)"
+},
+"wd-Q631075": {
+"text": "It was built by architect Josep Vilaseca i Casanovas as the main access gate for the 1888 Barcelona World Fair.",
+"page": "https://en.wikipedia.org/wiki/Arc_de_Triomf"
+},
+"wd-Q1200948": {
+"text": "Aquarium Barcelona is an aquarium located in Port Vell, a harbor in Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Aquarium_Barcelona"
+},
+"wd-Q29168": {
+"text": "The Aquaria KLCC is an oceanarium located beneath Kuala Lumpur Convention Centre within Kuala Lumpur City Centre in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Aquaria_KLCC"
+},
+"wd-Q16251566": {
+"text": "Archaeological Museum and Portrait Gallery was set up in 1964, NS reorganised in 1981–82.",
+"page": "https://en.wikipedia.org/wiki/Archaeological_Museum_and_Portrait_Gallery"
+},
+"wd-Q9627847": {
+"text": "The arch was built over one of the five principal gates to the ancient fortified City of Goa.",
+"page": "https://en.wikipedia.org/wiki/Arch_of_the_Viceroys"
+},
+"wd-Q64436": {
+"text": "The Arc de Triomphe de l'Étoile, often simply called the Arc de Triomphe, is one of the most famous monuments in Paris, France.",
+"page": "https://en.wikipedia.org/wiki/Arc_de_Triomphe"
+},
+"wd-Q631104": {
+"text": "It was built between 1806 and 1808 to commemorate Napoleon's military victories in the Wars of the Third and Fourth Coalitions.",
+"page": "https://en.wikipedia.org/wiki/Arc_de_Triomphe_du_Carrousel"
+},
+"wd-Q84090": {
+"text": "The only \"archbasilica\" in the world, it lies outside of Vatican City proper, which is located approximately four kilometres northwest.",
+"page": "https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran"
+},
+"wd-Q5786": {
+"text": "The Arch of Constantine is a triumphal arch in Rome dedicated to the emperor Constantine the Great.",
+"page": "https://en.wikipedia.org/wiki/Arch_of_Constantine"
+},
+"wd-Q723887": {
+"text": "It became a symbol of the Jewish diaspora, and the menorah depicted on the arch served as the model for the menorah used as the emblem of the State of Israel.",
+"page": "https://en.wikipedia.org/wiki/Arch_of_Titus"
+},
+"wd-Q623612": {
+"text": "The Ara Pacis Augustae is an altar in Rome dedicated to the Pax Romana.",
+"page": "https://en.wikipedia.org/wiki/Ara_Pacis"
+},
+"wd-Q162353": {
+"text": "The Severan dynasty were avid builders of triumphal or honorary arches, especially in the Roman Empire; the Arch of Septimius Severus in the emperor's hometown of Leptis Magna, Libya was built in the same year.",
+"page": "https://en.wikipedia.org/wiki/Arch_of_Septimius_Severus"
+},
+"wd-Q2744014": {
+"text": "It is the largest private museum in Singapore.",
+"page": "https://en.wikipedia.org/wiki/ArtScience_Museum"
+},
+"wd-Q2660779": {
+"text": "The church was completed in 1835 and consecrated the next year.",
+"page": "https://en.wikipedia.org/wiki/Armenian_Church,_Singapore"
+},
+"wd-Q705551": {
+"text": "It is one of the largest art museums in Australia.",
+"page": "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales"
+},
+"wd-Q844556": {
+"text": "The Art Deco monument was designed by C. Bruce Dellit, with the exterior adorned with monumental figural reliefs and sculptures by Rayner Hoff, and built from 1932 to 1934 by Kell & Rigby.",
+"page": "https://en.wikipedia.org/wiki/Anzac_Memorial"
+},
+"wd-Q295838": {
+"text": "The bridge forms part of the road network leading from the central business district, the Sydney Harbour Bridge, and Cross City Tunnel to the Inner West and Northern Suburbs.",
+"page": "https://en.wikipedia.org/wiki/Anzac_Bridge"
+},
+"wd-Q585241": {
+"text": "It is named after J. F. Archibald, owner and editor of The Bulletin magazine, who bequeathed funds to have it built.",
+"page": "https://en.wikipedia.org/wiki/Archibald_Fountain"
+},
+"wd-Q1255815": {
+"text": "The Bangkok National Museum is the main branch museum of the National museums in Thailand and also one of the largest museums in Southeast Asia.",
+"page": "https://en.wikipedia.org/wiki/Bangkok_National_Museum"
+},
+"wd-Q2495658": {
+"text": "The Assumption Cathedral is the principal Catholic church of Thailand, located at 23 Oriental Avenue, New Road, in the Bang Rak District of Bangkok.",
+"page": "https://en.wikipedia.org/wiki/Assumption_Cathedral,_Bangkok"
+},
+"wd-Q1130188": {
+"text": "Bangkok Art and Culture Centre is a contemporary arts centre in Siam area, Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre"
+},
+"wd-Q17155": {
+"text": "The Cathedral of the Holy Cross and Saint Eulalia, also known as Barcelona Cathedral, is the seat of the archbishop of Barcelona in Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Barcelona_Cathedral"
+},
+"wd-Q791045": {
+"text": "It was originally projected by engineer and urban planner Ildefons Cerdà as one of the city's wide avenues, which along with Avinguda Meridiana would cut the rationalist grid he designed for Eixample.",
+"page": "https://en.wikipedia.org/wiki/Avinguda_Diagonal"
+},
+"wd-Q2588520": {
+"text": "It was founded in 1970 and declared as a national park in 1974.",
+"page": "https://en.wikipedia.org/wiki/Bannerghatta_National_Park"
+},
+"wd-Q1992789": {
+"text": "Established in 1931, it houses collections relating to Balinese art, culture and history.",
+"page": "https://en.wikipedia.org/wiki/Bali_Museum"
+},
+"wd-Q4848938": {
+"text": "The monument was built in 1987, and inaugurated by President Megawati Sukarnoputri on 14 June 2003.",
+"page": "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument"
+},
+"wd-Q15071570": {
+"text": "It cost Rp 2.48 Trillion to construct and was intended to prevent traffic jams on the Ngurah Rai Bypass Road, previously the only road connecting areas of Bali on opposite sites of the airport.",
+"page": "https://en.wikipedia.org/wiki/Bali_Mandara_Toll_Road"
+},
+"wd-Q3396984": {
+"text": "The mosque is situated near the Suria KLCC shopping centre and the Petronas Twin Towers, the tallest twin towers in the world.",
+"page": "https://en.wikipedia.org/wiki/As_Syakirin_Mosque"
+},
+"wd-Q314572": {
+"text": "It contains pre-stressed concrete-steel viaducts on either side.",
+"page": "https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link"
+},
+"wd-Q4832042": {
+"text": "Azad Maidan is a public square in the Indian state of Panaji, Goa.",
+"page": "https://en.wikipedia.org/wiki/Azad_Maidan_(public_square)"
+},
+"wd-Q48732688": {
+"text": "It is 3.2 kilometres long, making it the 4th longest cable-stayed bridge in India.",
+"page": "https://en.wikipedia.org/wiki/Atal_Setu,_Goa"
+},
+"wd-Q625149": {
+"text": "The Aurelian Walls are a line of city walls built between AD 271 and AD 275 in Rome, Italy, during the reign of the Roman Emperor Aurelian.",
+"page": "https://en.wikipedia.org/wiki/Aurelian_Walls"
+},
+"wd-Q633033": {
+"text": "The Asian Civilisations Museum is an institution which forms a part of the four museums in Singapore, the other three being the Peranakan Museum, the National Museum of Singapore and the Singapore Art Museum.",
+"page": "https://en.wikipedia.org/wiki/Asian_Civilisations_Museum"
+},
+"wd-Q769416": {
+"text": "With its predecessor originated in 1827, the museum is the oldest natural history museum in Australia and the fifth oldest natural history museum in the world.",
+"page": "https://en.wikipedia.org/wiki/Australian_Museum"
+},
+"wd-Q1492495": {
+"text": "The Auburn Gallipoli Mosque is an Ottoman-style mosque in Auburn, a suburb of Sydney, New South Wales, Australia.",
+"page": "https://en.wikipedia.org/wiki/Auburn_Gallipoli_Mosque"
+},
+"wd-Q844329": {
+"text": "One of six museums directly operated by the federal government, the ANMM is the only one located outside of the Australian Capital Territory.",
+"page": "https://en.wikipedia.org/wiki/Australian_National_Maritime_Museum"
+},
+"wd-Q913808": {
+"text": "The museum was founded in 1952 by the founder of Bridgestone Tire Co., Ishibashi Shojiro.",
+"page": "https://en.wikipedia.org/wiki/Artizon_Museum"
+},
+"wd-Q670049": {
+"text": "One of the only two buildings in the area to survive World War II, it is designated an Important Cultural Property due to its long history.",
+"page": "https://en.wikipedia.org/wiki/Asakusa_Shrine"
+},
+"wd-Q1350750": {
+"text": "The Co-cathedral Basilica of Saint Nicholas is located in the Old Centre district of Amsterdam, Netherlands, very close to Amsterdam's main railway station.",
+"page": "https://en.wikipedia.org/wiki/Basilica_of_Saint_Nicholas,_Amsterdam"
+},
+"wd-Q1067140": {
+"text": "The Barcelona Museum of Contemporary Art is a contemporary art museum situated in the Plaça dels Àngels, in El Raval neighborhood, Ciutat Vella district, in Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Barcelona_Museum_of_Contemporary_Art"
+},
+"wd-Q220013": {
+"text": "The zoo used to be internationally known as the home of Snowflake, the only known albino gorilla, who died in 2003.",
+"page": "https://en.wikipedia.org/wiki/Barcelona_Zoo"
+},
+"wd-Q2037732": {
+"text": "The Basilica of Our Lady of Mercy is a Baroque-style basilica in Barcelona, Catalonia.",
+"page": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Mercy"
+},
+"wd-Q4883488": {
+"text": "It is the largest lake in the city.",
+"page": "https://en.wikipedia.org/wiki/Bellandur_Lake"
+},
+"wd-Q3520057": {
+"text": "It was commissioned by the Maharaja of Mysore, and was completed in 1874.",
+"page": "https://en.wikipedia.org/wiki/Bengaluru_Palace"
+},
+"wd-Q216511": {
+"text": "The Basilica Cistern, or Cisterna Basilica, is the largest of several hundred ancient cisterns that lie beneath the city of Istanbul, Turkey.",
+"page": "https://en.wikipedia.org/wiki/Basilica_Cistern"
+},
+"wd-Q794349": {
+"text": "Sultan Abdulaziz commissioned the palace as a summer residence and a venue for receiving foreign dignitaries.",
+"page": "https://en.wikipedia.org/wiki/Beylerbeyi_Palace"
+},
+"wd-Q853064": {
+"text": "The Bayezid II Mosque is an early 16th-century Ottoman imperial mosque located in Beyazıt Square in Istanbul, Turkey, near the ruins of the Forum of Theodosius of ancient Constantinople.",
+"page": "https://en.wikipedia.org/wiki/Bayezid_II_Mosque,_Istanbul"
+},
+"wd-Q816234": {
+"text": "It is notable for its architecture that fuses Hindu, Buddhist, and Christian art and motifs as a symbol of unity of all religions.",
+"page": "https://en.wikipedia.org/wiki/Belur_Math"
+},
+"wd-Q687629": {
+"text": "The cave complex contains many Hindu temples, the most popular of which is a shrine dedicated to Murugan, and is the focal point of the Tamil Hindu festival of Thaipusam in Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Batu_Caves"
+},
+"wd-Q820738": {
+"text": "Berjaya Times Square is a 48-storey, 203 m twin tower, comprising a hotel, condominium, indoor amusement park, commercial offices and shopping centre complex in Bukit Bintang, Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Berjaya_Times_Square"
+},
+"wd-Q6679799": {
+"text": "It is the tallest statue in Malaysia and the second tallest Murugan statue in the world.",
+"page": "https://en.wikipedia.org/wiki/Batu_Caves_Murugan_Statue"
+},
+"wd-Q3635765": {
+"text": "The shrine is dedicated to the Blessed Virgin Mary under the venerated title of her birth and nativity, annually celebrared on September 8 with a cultural city festival called \"The Bandra Fair\".",
+"page": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_the_Mount,_Bandra"
+},
+"wd-Q2723163": {
+"text": "It is one of the largest convention centres of India.",
+"page": "https://en.wikipedia.org/wiki/Bharat_Mandapam"
+},
+"wd-Q391123": {
+"text": "The church is a pilgrimage centre and recognised by UNESCO as a World Heritage Site.",
+"page": "https://en.wikipedia.org/wiki/Basilica_of_Bom_Jesus"
+},
+"wd-Q184407": {
+"text": "The Basilica of Saint-Denis is a Roman Catholic cathedral that originated as a medieval abbey church.",
+"page": "https://en.wikipedia.org/wiki/Basilica_of_Saint-Denis"
+},
+"wd-Q273593": {
+"text": "The school was founded in 1648 by Charles Le Brun as the famed French academy Académie royale de peinture et de sculpture.",
+"page": "https://en.wikipedia.org/wiki/Beaux-Arts_de_Paris"
+},
+"wd-Q231699": {
+"text": "One of the oldest church sites in Rome, it was constructed outside the city's Aurelian Walls at what tradition holds to be the burial site of Saint Paul.",
+"page": "https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls"
+},
+"wd-Q502098": {
+"text": "Artworks recovered from the ruins include famous sculptures such as the Farnese Bull and the Farnese Hercules.",
+"page": "https://en.wikipedia.org/wiki/Baths_of_Caracalla"
+},
+"wd-Q643079": {
+"text": "The Bloemenmarkt is the world's only floating flower market.",
+"page": "https://en.wikipedia.org/wiki/Bloemenmarkt"
+},
+"wd-Q883126": {
+"text": "The Blauwbrug is a historic bridge in Amsterdam, Netherlands over the river Amstel.",
+"page": "https://en.wikipedia.org/wiki/Blauwbrug"
+},
+"wd-Q855090": {
+"text": "The Bhumibol Bridge, also known as the Industrial Ring Road Bridge is a road bridge in southern Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Bhumibol_Bridge"
+},
+"wd-Q12495": {
+"text": "Designed by Skidmore, Owings & Merrill, it is the world's tallest structure, with a total height of 829.8 m and a roof height of 828 m.",
+"page": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+},
+"wd-Q4984164": {
+"text": "The Buddha Statue of Hyderabad is a monolith located in Hyderabad, Telangana, India.",
+"page": "https://en.wikipedia.org/wiki/Buddha_Statue_of_Hyderabad"
+},
+"wd-Q4916532": {
+"text": "Birla Mandir is a Hindu temple built on a 280 feet high hillock called Naubath Pahad 13 acres plot in Hyderabad, Telangana, India.",
+"page": "https://en.wikipedia.org/wiki/Birla_Mandir,_Hyderabad"
+},
+"wd-Q80541": {
+"text": "It is one of the most iconic and popular monuments of Ottoman architecture.",
+"page": "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul"
+},
+"wd-Q4484": {
+"text": "The bridge extends between Ortaköy and Beylerbeyi.",
+"page": "https://en.wikipedia.org/wiki/Bosphorus_Bridge"
+},
+"wd-Q1003322": {
+"text": "The Palace of Boukoleon or Bucoleon was one of the Byzantine palaces in Constantinople.",
+"page": "https://en.wikipedia.org/wiki/Boukoleon_Palace"
+},
+"wd-Q6373": {
+"text": "In 2025, the museum received 6,440,120 visitors and was the second most visited attraction in the United Kingdom.",
+"page": "https://en.wikipedia.org/wiki/British_Museum"
+},
+"wd-Q42182": {
+"text": "Buckingham Palace is the official residence and administrative headquarters of the monarch of the United Kingdom in London, England.",
+"page": "https://en.wikipedia.org/wiki/Buckingham_Palace"
+},
+"wd-Q41225": {
+"text": "The tower was designed by Augustus Pugin and Sir Charles Barry in the Perpendicular Gothic style and was completed in 1859.",
+"page": "https://en.wikipedia.org/wiki/Big_Ben"
+},
+"wd-Q125006": {
+"text": "It was also the longest suspension bridge in the world when opened, with a main span of 1,595.5 feet and a deck 127 feet above mean high water.",
+"page": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+},
+"wd-Q632682": {
+"text": "At 560,000 square feet, the museum is New York City's second largest and contains an art collection with around 500,000 objects.",
+"page": "https://en.wikipedia.org/wiki/Brooklyn_Museum"
+},
+"wd-Q739792": {
+"text": "It is one of the largest zoos in the United States by area and the largest metropolitan zoo, comprising 265 acres of park lands and naturalistic habitats separated by the Bronx River.",
+"page": "https://en.wikipedia.org/wiki/Bronx_Zoo"
+},
+"wd-Q209626": {
+"text": "It is the second-largest park in Paris, slightly smaller than the Bois de Vincennes on the eastern side of the city.",
+"page": "https://en.wikipedia.org/wiki/Bois_de_Boulogne"
+},
+"wd-Q271639": {
+"text": "The park is known for prostitution after dark.",
+"page": "https://en.wikipedia.org/wiki/Bois_de_Vincennes"
+},
+"wd-Q333906": {
+"text": "Palazzo dei Conservatori and Palazzo Nuovo face each other across Piazza del Campidoglio, the square designed by Michelangelo in 1536 and completed over the course of the following centuries.",
+"page": "https://en.wikipedia.org/wiki/Capitoline_Museums"
+},
+"wd-Q385725": {
+"text": "Today, it is one of the largest patches of primary rainforest left in Singapore.",
+"page": "https://en.wikipedia.org/wiki/Bukit_Timah_Nature_Reserve"
+},
+"wd-Q839965": {
+"text": "The Buddha Tooth Relic Temple and Museum is a Buddhist temple and museum complex located in the Chinatown district of Singapore.",
+"page": "https://en.wikipedia.org/wiki/Buddha_Tooth_Relic_Temple_and_Museum"
+},
+"wd-Q1068311": {
+"text": "The Chatuchak Weekend Market, on Kamphaeng Phet 2 Road, Chatuchak, Bangkok, is the largest market in Thailand.",
+"page": "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market"
+},
+"wd-Q61053357": {
+"text": "Chitralada Royal Villa is a royal villa located within Dusit Palace.",
+"page": "https://en.wikipedia.org/wiki/Chitralada_Royal_Villa"
+},
+"wd-Q3270302": {
+"text": "It is the ninth-largest shopping center in the world.",
+"page": "https://en.wikipedia.org/wiki/CentralWorld"
+},
+"wd-Q1936390": {
+"text": "Chatuchak Park is one of the oldest public parks in Bangkok.",
+"page": "https://en.wikipedia.org/wiki/Chatuchak_Park"
+},
+"wd-Q746333": {
+"text": "The work belongs to the orientalist style, similar to Neo-Mudéjar architecture, although interpreted in Gaudí’s own personal way, with a uniqueness that only he knew how to add to his projects.",
+"page": "https://en.wikipedia.org/wiki/Casa_Vicens"
+},
+"wd-Q1048705": {
+"text": "The Castle of the Three Dragons is the popular name given to the modernisme building built between 1887 and 1888 as a Café-Restaurant for the 1888 Universal Exposition of Barcelona by Lluís Domènech i Montaner.",
+"page": "https://en.wikipedia.org/wiki/Castle_of_the_Three_Dragons"
+},
+"wd-Q1771696": {
+"text": "Constructed in 1591, the landmark is a symbol of Hyderabad and officially incorporated in the emblem of Telangana.",
+"page": "https://en.wikipedia.org/wiki/Charminar"
+},
+"wd-Q1041262": {
+"text": "Central Market Kuala Lumpur is a market in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Central_Market,_Kuala_Lumpur"
+},
+"wd-Q873645": {
+"text": "The vast compounds of Chion-in include the site where Hōnen settled to disseminate his teachings and the site where he died.",
+"page": "https://en.wikipedia.org/wiki/Chion-in"
+},
+"wd-Q216185": {
+"text": "The medieval monumental cross, the Charing Cross, was the largest and most ornate instance of a chain of medieval Eleanor crosses running from Lincoln to this location.",
+"page": "https://en.wikipedia.org/wiki/Charing_Cross"
+},
+"wd-Q1071500": {
+"text": "The building is built in the Indo-Saracenic style of architecture, incorporating elements of other styles of architecture like the Mughal, Maratha and Jain.",
+"page": "https://en.wikipedia.org/wiki/Chhatrapati_Shivaji_Maharaj_Vastu_Sangrahalaya"
+},
+"wd-Q855497": {
+"text": "The cathedral is located in the Colaba area of South Bombay, built in the Gothic Revival style that was favoured by British architects.",
+"page": "https://en.wikipedia.org/wiki/Cathedral_of_the_Holy_Name,_Mumbai"
+},
+"wd-Q160409": {
+"text": "It is the sixth-largest park in the city, containing 843 acres, and the most visited urban park in the United States, with an estimated 42 million visitors annually as of 2016.",
+"page": "https://en.wikipedia.org/wiki/Central_Park"
+},
+"wd-Q865655": {
+"text": "The cathedral is an unfinished building, with only two-thirds of the proposed building completed, due to several major stylistic changes, work interruptions, and unstable ground on the site.",
+"page": "https://en.wikipedia.org/wiki/Cathedral_of_St._John_the_Divine"
+},
+"wd-Q28041245": {
+"text": "It is one of the oldest churches in the city and was built between 1510 and 1519.",
+"page": "https://en.wikipedia.org/wiki/Chapel_of_Our_Lady_of_the_Mount"
+},
+"wd-Q550": {
+"text": "It is known for its theatres, cafés, and luxury shops; as the finish of the Tour de France cycling race; and for its annual Bastille Day military parade.",
+"page": "https://en.wikipedia.org/wiki/Champs-%C3%89lys%C3%A9es"
+},
+"wd-Q217925": {
+"text": "The park is named after the Campus Martius in Rome, which was dedicated to the god Mars.",
+"page": "https://en.wikipedia.org/wiki/Champ_de_Mars"
+},
+"wd-Q28924": {
+"text": "The Catacombs of Paris are underground ossuaries in Paris, France, which hold the remains of more than six million people.",
+"page": "https://en.wikipedia.org/wiki/Catacombs_of_Paris"
+},
+"wd-Q486382": {
+"text": "The structure was once the tallest building in Rome.",
+"page": "https://en.wikipedia.org/wiki/Castel_Sant%27Angelo"
+},
+"wd-Q1068032": {
+"text": "It was designed by Guangzhou Garden Planning & Building Design Institute, Tsang & Lee, and Edmond Bull & Corkery.",
+"page": "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship"
+},
+"wd-Q2288815": {
+"text": "The Columbus Monument is a 60 m tall monument to Christopher Columbus at the lower end of La Rambla, Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Columbus_Monument,_Barcelona"
+},
+"wd-Q2160663": {
+"text": "The Church is one of the seven properties Gaudí built near Barcelona that are UNESCO World Heritage Sites.",
+"page": "https://en.wikipedia.org/wiki/Church_of_Col%C3%B2nia_G%C3%BCell"
+},
+"wd-Q2625747": {
+"text": "CosmoCaixa Barcelona is a science museum located in Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/CosmoCaixa_Barcelona"
+},
+"wd-Q2033487": {
+"text": "The Colombo National Museum, also known as the Sri Lanka National Museum, is a museum in Colombo and the largest in Sri Lanka.",
+"page": "https://en.wikipedia.org/wiki/Colombo_National_Museum"
+},
+"wd-Q3380670": {
+"text": "Chowmahalla Palace or Chowmahallat is the palace of the Nizams of Hyderabad State located in Hyderabad, Telangana, India.",
+"page": "https://en.wikipedia.org/wiki/Chowmahalla_Palace"
+},
+"wd-Q2723395": {
+"text": "It now houses the Maharaja Sawai Man Singh II Museum, and continues to be the home of the Jaipur royal family.",
+"page": "https://en.wikipedia.org/wiki/City_Palace,_Jaipur"
+},
+"wd-Q127787701": {
+"text": "City Park is located in Mansarovar, Jaipur's largest residential colony.",
+"page": "https://en.wikipedia.org/wiki/City_Park,_Jaipur"
+},
+"wd-Q11274": {
+"text": "Located at the intersection of 42nd Street and Lexington Avenue, it is the tallest steel-framed brick building in the world.",
+"page": "https://en.wikipedia.org/wiki/Chrysler_Building"
+},
+"wd-Q628201": {
+"text": "By the mid-19th century it had become a seaside resort, and by the late 19th century, amusement parks had also been built at the location.",
+"page": "https://en.wikipedia.org/wiki/Coney_Island"
+},
+"wd-Q15726428": {
+"text": "Churches and Convents of Goa is the name given by UNESCO to a set of religious monuments located in Goa Velha, in the state of Goa, India, which were declared a World Heritage Site in 1986.",
+"page": "https://en.wikipedia.org/wiki/Churches_and_convents_of_Goa"
+},
+"wd-Q20047855": {
+"text": "The Church of Our Lady of the Rosary is a Catholic church built between 1544 and 1547, in Old Goa, State of Goa, India.",
+"page": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Rosary,_Goa"
+},
+"wd-Q5117224": {
+"text": "It is part of the UNESCO World Heritage Site, Churches and convents of Goa.",
+"page": "https://en.wikipedia.org/wiki/Church_and_Convent_of_St._Francis_of_Assisi"
+},
+"wd-Q5170732": {
+"text": "Fort Assunção or Corjuem Fort is a fortress situated 4 kilometres from the village of Aldona on the river island of Corjuem, Goa.",
+"page": "https://en.wikipedia.org/wiki/Corjuem_Fort"
+},
+"wd-Q5117203": {
+"text": "The 17th century church is a major example of the colonial Portuguese Baroque architecture built in Portuguese India.",
+"page": "https://en.wikipedia.org/wiki/Church_of_St._Anne,_Talaulim"
+},
+"wd-Q30753669": {
+"text": "Church and Convent of Our Lady of Grace was the principle Augustinian house in Asia on Monte Santo at the City of Goa, and one of the largest religious complexes in Asia.",
+"page": "https://en.wikipedia.org/wiki/Convent_of_Our_Lady_of_Grace,_City_of_Goa"
+},
+"wd-Q663673": {
+"text": "It was largely built between 1361 and 1369, and was a preferred residence, after the Palais de la Cité, of French kings from the 14th to 16th century.",
+"page": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Vincennes"
+},
+"wd-Q10285": {
+"text": "It is the largest ancient amphitheatre ever built, and is the largest standing amphitheatre in the world.",
+"page": "https://en.wikipedia.org/wiki/Colosseum"
+},
+"wd-Q207808": {
+"text": "In the valley between the Aventine and Palatine hills, it was the first and largest stadium in ancient Rome and its later Empire.",
+"page": "https://en.wikipedia.org/wiki/Circus_Maximus"
+},
+"wd-Q719794": {
+"text": "The Church of the Gesù, officially named Chiesa del Santissimo Nome di Gesù, is a church located at Piazza del Gesù in the Pigna rione of Rome, Italy.",
+"page": "https://en.wikipedia.org/wiki/Church_of_the_Ges%C3%B9"
+},
+"wd-Q746102": {
+"text": "The Cloaca Maxima or, less often, Maxima Cloaca, is one of the world's earliest sewage systems.",
+"page": "https://en.wikipedia.org/wiki/Cloaca_Maxima"
+},
+"wd-Q839050": {
+"text": "Dam Square, also known as the Dam, is a town square in Amsterdam, the capital and most populous city of the Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Dam_Square"
+},
+"wd-Q1186076": {
+"text": "The Democracy Monument is a public monument in the city centre of Bangkok, capital of Thailand.",
+"page": "https://en.wikipedia.org/wiki/Democracy_Monument"
+},
+"wd-Q3633776": {
+"text": "It has a rich recorded history of abundant flora and fauna plantations coupled with numerous impressive and aesthetically located buildings and statues of famous personages, in its precincts.",
+"page": "https://en.wikipedia.org/wiki/Cubbon_Park"
+},
+"wd-Q2065042": {
+"text": "Shri Dharmaraya Swamy Temple is one of the oldest and most famous Hindu temples of the city of Bengaluru, in Karnataka, India.",
+"page": "https://en.wikipedia.org/wiki/Dharmaraya_Swamy_Temple"
+},
+"wd-Q1133309": {
+"text": "Dubai Mall is the largest shopping mall in Dubai.",
+"page": "https://en.wikipedia.org/wiki/Dubai_Mall"
+},
+"wd-Q2384491": {
+"text": "As of 2025, it is the world's largest choreographed fountain.",
+"page": "https://en.wikipedia.org/wiki/Dubai_Fountain"
+},
+"wd-Q1262899": {
+"text": "Dubai Internet City is a neighborhood and an information technology and business park created by the Government of Dubai as a free economic zone in Dubai, United Arab Emirates.",
+"page": "https://en.wikipedia.org/wiki/Dubai_Internet_City"
+},
+"wd-Q21036724": {
+"text": "The Dubai Miracle Garden is a flower garden located in the district of Dubailand, Dubai, United Arab Emirates.",
+"page": "https://en.wikipedia.org/wiki/Dubai_Miracle_Garden"
+},
+"wd-Q2913336": {
+"text": "Dubai Opera is a 2,000-seat, multi-format, performing arts centre located within The Opera District in Downtown Dubai.",
+"page": "https://en.wikipedia.org/wiki/Dubai_Opera"
+},
+"wd-Q5310637": {
+"text": "It was the oldest zoo in the Arabian Peninsula.",
+"page": "https://en.wikipedia.org/wiki/Dubai_Zoo"
+},
+"wd-Q2086068": {
+"text": "From 1956 to 1960 the mosque provided a venue for the Naval Museum, only resuming prayer services in 1967.",
+"page": "https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Mosque"
+},
+"wd-Q1157765": {
+"text": "The temple was built in 1855 by Rani Rashmoni, a zamindar of the Janbazar Raj, and a devotee of Kali.",
+"page": "https://en.wikipedia.org/wiki/Dakshineswar_Kali_Temple"
+},
+"wd-Q1157535": {
+"text": "Daigo-ji is a Buddhist temple located in Fushimi-ku, Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/Daigo-ji"
+},
+"wd-Q901256": {
+"text": "Daitokuji has produced many famous monks and has a deep connection with the tea ceremony culture, making it a temple that has had a great influence on Japanese culture.",
+"page": "https://en.wikipedia.org/wiki/Daitoku-ji"
+},
+"wd-Q171255": {
+"text": "Cutty Sark is a British clipper ship.",
+"page": "https://en.wikipedia.org/wiki/Cutty_Sark"
+},
+"wd-Q5182895": {
+"text": "Crawford Market is one of South Mumbai's most famous markets.",
+"page": "https://en.wikipedia.org/wiki/Crawford_Market"
+},
+"wd-Q510109": {
+"text": "The crew suffered acute radiation syndrome for a number of weeks after the Bravo test in March.",
+"page": "https://en.wikipedia.org/wiki/Daigo_Fukury%C5%AB_Maru"
+},
+"wd-Q865607": {
+"text": "The museum opened in November 1985.",
+"page": "https://en.wikipedia.org/wiki/Currency_Museum_of_the_Bank_of_Japan"
+},
+"rmm-dhanushkodi": {
+"text": "Dhanushkodi is an abandoned town at the south-eastern tip of Pamban Island of the state of Tamil Nadu in India.",
+"page": "https://en.wikipedia.org/wiki/Dhanushkodi"
+},
+"wd-Q2089016": {
+"text": "Dusit Palace is a compound of royal residences in Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Dusit_Palace"
+},
+"wd-Q1235886": {
+"text": "The Erawan Shrine, formally the Thao Maha Phrom Shrine, is a shrine in Bangkok, Thailand, which houses a statue of Phra Phrom, the Thai representation of Brahma, the Hindu god of creation.",
+"page": "https://en.wikipedia.org/wiki/Erawan_Shrine"
+},
+"wd-Q1267646": {
+"text": "Located at Khao Din Park in Bangkok's Dusit District next to the old parliament house and Dusit Palace, it was the oldest zoo in Thailand.",
+"page": "https://en.wikipedia.org/wiki/Dusit_Zoo"
+},
+"wd-Q616238": {
+"text": "The first section includes a collection of photos, documents and trophies detailing the club's history on an interactive glass wall, allowing visitors to touch the screens and see information wall.",
+"page": "https://en.wikipedia.org/wiki/FC_Barcelona_Museum"
+},
+"wd-Q2263539": {
+"text": "At the time of its completion in 1893, it was the tallest building in Hyderabad.",
+"page": "https://en.wikipedia.org/wiki/Falaknuma_Palace"
+},
+"wd-Q369967": {
+"text": "When completed in 1988, it was the 5th-longest suspension bridge span in the world.",
+"page": "https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge"
+},
+"wd-Q756189": {
+"text": "It was founded by the Turkic astronomer Ali Qushji who had been invited by Mehmed to his court in Istanbul.",
+"page": "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul"
+},
+"wd-Q956677": {
+"text": "The Eyüp Sultan Mosque is a mosque in Eyüp district of Istanbul, Turkey.",
+"page": "https://en.wikipedia.org/wiki/Ey%C3%BCp_Sultan_Mosque"
+},
+"wd-Q2474998": {
+"text": "The Federal Territory Mosque is a Sunni mosque, located in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Federal_Territory_Mosque"
+},
+"wd-Q917195": {
+"text": "As such, it is part of the UNESCO World Heritage Site \"Historic Monuments of Ancient Kyoto\".",
+"page": "https://en.wikipedia.org/wiki/Enryaku-ji"
+},
+"wd-Q1650914": {
+"text": "The park was one of the largest amusement parks in India.",
+"page": "https://en.wikipedia.org/wiki/EsselWorld"
+},
+"wd-Q1110101": {
+"text": "The Fatehpuri Mosque, also Fatehpuri Masjid, is a 17th-century Sunni mosque, located at the western end of the oldest street of Chandni Chowk, in the Old Delhi neighbourhood of Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Fatehpuri_Mosque"
+},
+"wd-Q9188": {
+"text": "As of 2025, the building is the eighth-tallest building in New York City, the tenth-tallest completed skyscraper in the United States, and the 59th-tallest completed skyscraper in the world.",
+"page": "https://en.wikipedia.org/wiki/Empire_State_Building"
+},
+"wd-Q109858": {
+"text": "Fifth Avenue is a major thoroughfare in the borough of Manhattan in New York City.",
+"page": "https://en.wikipedia.org/wiki/Fifth_Avenue"
+},
+"wd-Q745296": {
+"text": "Flushing Meadows–Corona Park is the fourth-largest public park in New York City, with a total area of 897 acres.",
+"page": "https://en.wikipedia.org/wiki/Flushing_Meadows%E2%80%93Corona_Park"
+},
+"wd-Q243": {
+"text": "The Eiffel Tower is the most visited monument with an entrance fee in the world: 6.91 million people ascended it in 2015.",
+"page": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+},
+"wd-Q559113": {
+"text": "Esplanade – Theatres on the Bay is a performing arts centre located in the Downtown Core of Singapore near the mouth of the Singapore River.",
+"page": "https://en.wikipedia.org/wiki/Esplanade_%E2%80%93_Theatres_on_the_Bay"
+},
+"wd-Q3521764": {
+"text": "Themed \"Recreation for All\", it not only serves the needs of communities in the east, other Singapore residents do also visit the park for sports, recreation, and food.",
+"page": "https://en.wikipedia.org/wiki/East_Coast_Park"
+},
+"wd-Q1191042": {
+"text": "It was the first museum built dedicated to the history of Tokyo.",
+"page": "https://en.wikipedia.org/wiki/Edo-Tokyo_Museum"
+},
+"wd-Q1051229": {
+"text": "The Edo-Tokyo Open Air Architectural Museum is an open-air museum located within Koganei Park, Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/Edo-Tokyo_Open_Air_Architectural_Museum"
+},
+"wd-Q867072": {
+"text": "The Fundació Joan Miró is a modern art museum honoring the life and work of the Spanish artist Joan Miró, located on the hill called Montjuïc in Barcelona, Catalonia.",
+"page": "https://en.wikipedia.org/wiki/Fundaci%C3%B3_Joan_Mir%C3%B3"
+},
+"wd-Q2723971": {
+"text": "Font de Canaletes is an ornate fountain, crowned by a lamp post, in Barcelona, Catalonia, in Rambla de Canaletes, the upper part of La Rambla, near Plaça de Catalunya.",
+"page": "https://en.wikipedia.org/wiki/Font_de_Canaletes"
+},
+"wd-Q1492279": {
+"text": "Galle Face Green is a 5 ha ocean-side urban park, which stretches for 500 m along the coast, in the heart of Colombo, the financial and business capital of Sri Lanka.",
+"page": "https://en.wikipedia.org/wiki/Galle_Face_Green"
+},
+"wd-Q5521071": {
+"text": "Gangaramaya Temple is one of the most important temples in Colombo, Sri Lanka, being a mix of modern architecture and cultural essence.",
+"page": "https://en.wikipedia.org/wiki/Gangaramaya_Temple"
+},
+"wd-Q91274": {
+"text": "Galata Tower, or Galata Tower Museum, its name since it began to be used as a museum, is a tower located in the Beyoğlu district of Istanbul.",
+"page": "https://en.wikipedia.org/wiki/Galata_Tower"
+},
+"wd-Q81523": {
+"text": "The current bridge, the fifth on the same site, was built in 1994.",
+"page": "https://en.wikipedia.org/wiki/Galata_Bridge"
+},
+"wd-Q2750027": {
+"text": "The fort was named after King William III. In front of the Fort is the Maidan, the largest park in the country.",
+"page": "https://en.wikipedia.org/wiki/Fort_William,_West_Bengal"
+},
+"wd-Q714828": {
+"text": "The shrine was formally founded in 711 CE by the Hata clan, an influential immigrant group from the Korean Peninsula.",
+"page": "https://en.wikipedia.org/wiki/Fushimi_Inari-taisha"
+},
+"wd-Q1196273": {
+"text": "Fushimi Castle, also known as Momoyama Castle or Fushimi-Momoyama Castle, is a Japanese castle located in Fushimi Ward, Kyoto.",
+"page": "https://en.wikipedia.org/wiki/Fushimi_Castle"
+},
+"wd-Q1381516": {
+"text": "Gandhi Smriti, formerly known as Birla House or Birla Bhavan, is a museum dedicated to Mahatma Gandhi, situated on Tees January Road, formerly Albuquerque Road, in New Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Gandhi_Smriti"
+},
+"wd-Q682827": {
+"text": "It was established in 1935 to preserve the collection of the industrialist Henry Clay Frick.",
+"page": "https://en.wikipedia.org/wiki/Frick_Collection"
+},
+"wd-Q4991900": {
+"text": "Fort Aguada is a seventeenth-century Portuguese-era fort, built in 1612, along with a lighthouse, standing in Goa, India, on Sinquerim Beach, overlooking the Arabian Sea.",
+"page": "https://en.wikipedia.org/wiki/Fort_Aguada"
+},
+"wd-Q10284074": {
+"text": "The Fort of São Tiago of Banastarim in India, also known as Fort St.",
+"page": "https://en.wikipedia.org/wiki/Fort_of_S%C3%A3o_Tiago_of_Banastarim"
+},
+"wd-Q10284063": {
+"text": "Currently, most of it is in ruins and barely visible.",
+"page": "https://en.wikipedia.org/wiki/Fortaleza_de_S%C3%A3o_Sebasti%C3%A3o"
+},
+"wd-Q841506": {
+"text": "The Galleria Borghese or Borghese Gallery is an art gallery in Rome, Italy, housed in the former Villa Borghese Pinciana.",
+"page": "https://en.wikipedia.org/wiki/Galleria_Borghese"
+},
+"wd-Q630135": {
+"text": "The largest of the gardens at 54 hectares is the Bay South Garden, designed by Grant Associates.",
+"page": "https://en.wikipedia.org/wiki/Gardens_by_the_Bay"
+},
+"wd-Q4419293": {
+"text": "Fort Siloso is a decommissioned coastal artillery battery in Sentosa, Singapore.",
+"page": "https://en.wikipedia.org/wiki/Fort_Siloso"
+},
+"wd-Q1438470": {
+"text": "The hill has a long history intertwined with that of the country due to its location as the highest elevation within walking distance to the city's civic district, which sits within the adjacent Downtown Core.",
+"page": "https://en.wikipedia.org/wiki/Fort_Canning_Hill"
+},
+"mdu-gandhi-museum": {
+"text": "Gandhi Memorial Museum, established in 1959, is a memorial museum for Mahatma Gandhi located in the city of Madurai in Tamil Nadu, India.",
+"page": "https://en.wikipedia.org/wiki/Gandhi_Memorial_Museum,_Madurai"
+},
+"wd-Q873769": {
+"text": "The palace is one of the most popular tourist attractions in Thailand, with over eight million people visiting each year.",
+"page": "https://en.wikipedia.org/wiki/Grand_Palace"
+},
+"wd-Q1279344": {
+"text": "Located in front of Wat Suthat, it was formerly used in a traditional Brahmin ceremony and is now one of Bangkok's notable tourist attractions.",
+"page": "https://en.wikipedia.org/wiki/Giant_Swing"
+},
+"wd-Q263293": {
+"text": "With a length of 13.1 km, it is the longest street in Catalonia and the 2nd longest in Spain, after Gran Vía de la Manga, in La Manga del Mar Menor.",
+"page": "https://en.wikipedia.org/wiki/Gran_Via_de_les_Corts_Catalanes"
+},
+"wd-Q1968399": {
+"text": "On 28 September 1963 it opened as a historic home museum.",
+"page": "https://en.wikipedia.org/wiki/Gaud%C3%AD_House_Museum"
+},
+"wd-Q4141623": {
+"text": "The complex was put by UNESCO on its \"tentative list\" to become a World Heritage Site in 2014, with other forts in the region, under the name Monuments and Forts of the Deccan Sultanate.",
+"page": "https://en.wikipedia.org/wiki/Golconda"
+},
+"wd-Q505954": {
+"text": "In 2014, it was listed No.1 among the world's most-visited tourist attractions with 91,250,000 annual visitors.",
+"page": "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul"
+},
+"wd-Q5589834": {
+"text": "The Govind Dev Ji Temple is a significant Hindu temple dedicated to Radha and Krishna, located within the City Palace complex, in Jaipur, Rajasthan, India.",
+"page": "https://en.wikipedia.org/wiki/Govind_Dev_Ji_Temple"
+},
+"wd-Q5523215": {
+"text": "The temple was built by Maharaja Sawai Jai Singh II when he performed the Ashwamedha Yagya before the establishment of Jaipur.",
+"page": "https://en.wikipedia.org/wiki/Garh_Ganesh_Temple"
+},
+"wd-Q257473": {
+"text": "Ginkaku-ji, officially named Jishō-ji, is a Zen temple in the Sakyo ward of Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/Ginkaku-ji"
+},
+"wd-Q864862": {
+"text": "The final design of the monument by architect George Wittet was sanctioned only in 1914, and construction was completed in 1924.",
+"page": "https://en.wikipedia.org/wiki/Gateway_of_India"
+},
+"wd-Q16900896": {
+"text": "The Golden Mosque, or Sunehri Masjid, is a mosque in the Chandni Chowk neighbourhood of Old Delhi, in Central Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Golden_Mosque_(Red_Fort)"
+},
+"wd-Q125821": {
+"text": "The George Washington Bridge is the world's busiest motor vehicle bridge, carrying a traffic volume of over 101 million motor vehicles in 2025, and is the world's only suspension bridge with 14 vehicular lanes.",
+"page": "https://en.wikipedia.org/wiki/George_Washington_Bridge"
+},
+"wd-Q5575115": {
+"text": "Established in 1977, it contains departments including Ancient History and Archaeology, Art and Craft, and Geology.",
+"page": "https://en.wikipedia.org/wiki/Goa_State_Museum"
+},
+"wd-Q5575103": {
+"text": "The Goa Science Centre is a science museum, located on New Marine Highway, Miramar, Panjim.",
+"page": "https://en.wikipedia.org/wiki/Goa_Science_Centre"
+},
+"wd-Q392564": {
+"text": "The Grand Mosque of Paris, also known as the Great Mosque of Paris or simply the Paris Mosque, located in the 5th arrondissement of Paris, is one of the largest mosques in France.",
+"page": "https://en.wikipedia.org/wiki/Grand_Mosque_of_Paris"
+},
+"wd-Q944803": {
+"text": "The Garigal National Park is a protected national park that is located within the North Shore and Forest District regions of Sydney, New South Wales, in eastern Australia.",
+"page": "https://en.wikipedia.org/wiki/Garigal_National_Park"
+},
+"wd-Q947907": {
+"text": "The museum combines features of a children's museum, technology museum, and a fine arts museum and is dedicated to the art and technique of animation.",
+"page": "https://en.wikipedia.org/wiki/Ghibli_Museum"
+},
+"maa-government-museum": {
+"text": "Built in Indo-Saracenic style, it houses rare European and Asian paintings by renowned artists, including Raja Ravi Varma.",
+"page": "https://en.wikipedia.org/wiki/Government_Museum,_Chennai"
+},
+"cbe-gedee-car-museum": {
+"text": "Gedee Car Museum is a private vintage car museum in Coimbatore, India.",
+"page": "https://en.wikipedia.org/wiki/Gedee_Car_Museum"
+},
+"cbe-gass-museum": {
+"text": "Gass Forest Museum is a government run natural history museum situated at Coimbatore, Tamil Nadu, India.",
+"page": "https://en.wikipedia.org/wiki/Gass_Forest_Museum"
+},
+"wd-Q1350009": {
+"text": "H'ART Museum is an art museum located on the banks of the Amstel river in Amsterdam.",
+"page": "https://en.wikipedia.org/wiki/H%27ART_Museum"
+},
+"wd-Q1616123": {
+"text": "The Maritime Museum formerly Nederlands Scheepvaartmuseum Amsterdam is a maritime museum in Amsterdam in the Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Het_Scheepvaartmuseum"
+},
+"wd-Q5686078": {
+"text": "The Hayat Bakshi Mosque also Hayat Bakshi Begum Masjid is a mosque located in Hayathnagar, near Hyderabad, in the Hyderabad district of the state of Telangana, India.",
+"page": "https://en.wikipedia.org/wiki/Hayat_Bakshi_Mosque,_Hayathnagar"
+},
+"wd-Q12506": {
+"text": "Hagia Sophia, officially the Hagia Sophia Grand Mosque, is a mosque and a major cultural and historical site in Istanbul, Turkey.",
+"page": "https://en.wikipedia.org/wiki/Hagia_Sophia"
+},
+"wd-Q736676": {
+"text": "Hagia Irene or Hagia Eirene, sometimes known also as Saint Irene, is a former Eastern Orthodox church located in the outer courtyard of Topkapı Palace in Istanbul.",
+"page": "https://en.wikipedia.org/wiki/Hagia_Irene"
+},
+"wd-Q836531": {
+"text": "The palace is known for its honeycomb-like façade, featuring numerous small windows and balconies.",
+"page": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+},
+"wd-Q385141": {
+"text": "The Heian Shrine is a Shinto shrine located in Sakyō-ku, Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/Heian_Shrine"
+},
+"wd-Q304501": {
+"text": "The Heian Palace also known as Daidairi, was the original imperial palace of Heian-kyō, then the capital of Japan.",
+"page": "https://en.wikipedia.org/wiki/Heian_Palace"
+},
+"wd-Q205666": {
+"text": "Hampton Court Palace is a Grade I listed royal palace in the London Borough of Richmond upon Thames, 12 miles southwest and upstream of central London on the River Thames.",
+"page": "https://en.wikipedia.org/wiki/Hampton_Court_Palace"
+},
+"wd-Q332474": {
+"text": "Harrods is one of the most famous department stores worldwide, attracting 15 million visitors annually as of 2023.",
+"page": "https://en.wikipedia.org/wiki/Harrods"
+},
+"wd-Q542756": {
+"text": "An example of Indo-Islamic architecture, associated with legends about doomed lovers, the dargah contains the tomb of Haji Ali Shah Bukhari.",
+"page": "https://en.wikipedia.org/wiki/Haji_Ali_Dargah"
+},
+"wd-Q2375435": {
+"text": "In the same year, there was reconstruction of nine Sikh shrines in Delhi.",
+"page": "https://en.wikipedia.org/wiki/Gurdwara_Bangla_Sahib"
+},
+"wd-Q2983384": {
+"text": "The site is also known for its evening qawwali devotional music sessions.",
+"page": "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin_Dargah"
+},
+"wd-Q5620491": {
+"text": "The Sikh regiment of the Indian army salute the Sis Ganj Gurudwara before saluting the president of India since 1979, the only instance of saluting twice in the Republic Day parade by a regiment of Indian army.",
+"page": "https://en.wikipedia.org/wiki/Gurdwara_Sis_Ganj_Sahib"
+},
+"wd-Q216357": {
+"text": "La Grande Arche de la Défense, originally called La Grande Arche de la Fraternité, is a monument and building in the business district of La Défense and in the commune of Puteaux, to the west of Paris, France.",
+"page": "https://en.wikipedia.org/wiki/Grande_Arche"
+},
+"wd-Q2681107": {
+"text": "It was officially opened on 24 April 2010; however, only half was opened due to ongoing construction at the Marina Bay Sands.",
+"page": "https://en.wikipedia.org/wiki/Helix_Bridge"
+},
+"wd-Q1018484": {
+"text": "The park contains over 1,000 statues and 150 giant dioramas depicting scenes from Chinese literature, folklore, legends, history, and statuary of key Chinese religions, Taoism, Buddhism and Confucianism.",
+"page": "https://en.wikipedia.org/wiki/Haw_Par_Villa"
+},
+"wd-Q721087": {
+"text": "HMAS Vampire was the third of three Australian-built Daring-class destroyers serving in the Royal Australian Navy.",
+"page": "https://en.wikipedia.org/wiki/HMAS_Vampire_(D11)"
+},
+"wd-Q1033333": {
+"text": "Hama-rikyū Gardens is a metropolitan garden in Chūō ward, Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/Hama-riky%C5%AB_Gardens"
+},
+"cok-hill-palace": {
+"text": "It is the largest archeological museum in the state and was the royal administrative office and official residence of the Cochin Maharaja.",
+"page": "https://en.wikipedia.org/wiki/Hill_Palace,_Kochi"
+},
+"wd-Q1653947": {
+"text": "The IJmeer is a 'bordering lake' in the Netherlands straddling the provinces of North Holland and Flevoland.",
+"page": "https://en.wikipedia.org/wiki/IJmeer"
+},
+"wd-Q1576733": {
+"text": "It is one of the world's oldest botanical gardens.",
+"page": "https://en.wikipedia.org/wiki/Hortus_Botanicus_(Amsterdam)"
+},
+"wd-Q19745990": {
+"text": "The present structure was built between 1993 and 1998.",
+"page": "https://en.wikipedia.org/wiki/Holy_Spirit_Cathedral,_Denpasar"
+},
+"wd-Q511504": {
+"text": "The Ibn Battuta Mall is a shopping mall on the Sheikh Zayed Road in Dubai, UAE, close to Interchange 6 for Jabal Ali 1 in southwest Dubai. opened in 2005, it contains more than 300 stores.",
+"page": "https://en.wikipedia.org/wiki/Ibn_Battuta_Mall"
+},
+"wd-Q1364900": {
+"text": "It is the ninth oldest museum in the world and the oldest, as well as the largest museum in Asia, by size of collection.",
+"page": "https://en.wikipedia.org/wiki/Indian_Museum"
+},
+"wd-Q739641": {
+"text": "The bridge is one of four on the Hooghly River and is a famous symbol of Kolkata and West Bengal.",
+"page": "https://en.wikipedia.org/wiki/Howrah_Bridge"
+},
+"wd-Q5052457": {
+"text": "It is also known as the Murgihata Church and was founded in 1799.",
+"page": "https://en.wikipedia.org/wiki/Holy_Rosary_Cathedral,_Kolkata"
+},
+"wd-Q3043065": {
+"text": "Independence Square is a square located in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Independence_Square_(Kuala_Lumpur)"
+},
+"wd-Q3330187": {
+"text": "The museum is the largest museum of Islamic arts in Southeast Asia with more than seven thousands artifacts from the Islamic world.",
+"page": "https://en.wikipedia.org/wiki/Islamic_Arts_Museum_Malaysia"
+},
+"wd-Q576601": {
+"text": "It is located in the heart of Kuala Lumpur city, next to the National Art Gallery.",
+"page": "https://en.wikipedia.org/wiki/Istana_Budaya"
+},
+"wd-Q626535": {
+"text": "Honnō-ji is a temple of the Nichiren branch of Buddhism located in Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/Honn%C5%8D-ji"
+},
+"wd-Q1045971": {
+"text": "Hideyoshi would complete the initial phase of his project in only three years.",
+"page": "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%8D-ji_(Kyoto)"
+},
+"wd-Q123738": {
+"text": "Hyde Park is a 350-acre, historic Grade I-listed urban park in Westminster, Greater London.",
+"page": "https://en.wikipedia.org/wiki/Hyde_Park,_London"
+},
+"wd-Q189648": {
+"text": "The tomb was declared a UNESCO World Heritage Site in 1993, and has, thereafter, undergone extensive restoration work that has since concluded.",
+"page": "https://en.wikipedia.org/wiki/Humayun%27s_tomb"
+},
+"wd-Q245347": {
+"text": "Following the Indo-Pakistani war of 1971, a structure consisting of a black marble plinth with a reversed rifle, capped by a war helmet and bounded by four eternal flames, was built beneath the archway.",
+"page": "https://en.wikipedia.org/wiki/India_Gate"
+},
+"wd-Q543419": {
+"text": "The iron pillar of Delhi is a metal structure 7.21 metres high with a 41-centimetre diameter that was constructed by Chandragupta II, and now stands in the Qutb complex at Mehrauli in Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi"
+},
+"wd-Q15228644": {
+"text": "The museum was the only one of its kind in India until the opening of the Naval Aviation Museum in Goa in 1998 and HAL Aerospace Museum in Bangalore in 2001.",
+"page": "https://en.wikipedia.org/wiki/Indian_Air_Force_Museum,_Palam"
+},
+"wd-Q1144894": {
+"text": "It is the oldest public parkland in Australia.",
+"page": "https://en.wikipedia.org/wiki/Hyde_Park,_Sydney"
+},
+"wd-Q1577600": {
+"text": "Originally constructed between 1817 and 1819 as a brick building and compound to house convict men and boys, it was designed by convict architect Francis Greenway.",
+"page": "https://en.wikipedia.org/wiki/Hyde_Park_Barracks,_Sydney"
+},
+"wd-Q1200884": {
+"text": "Inokashira Park is a park which straddles Musashino and Mitaka in western Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/Inokashira_Park"
+},
+"wd-Q1318766": {
+"text": "Built between 1622 and 1628, it was commissioned by the Mughal empress Nur Jahan for her father, Mirza Ghiyas Beg, who had been given the title I'timād-ud-Daulah by Emperor Jahangir.",
+"page": "https://en.wikipedia.org/wiki/Itmad_Ud_Daulah"
+},
+"wd-Q6127147": {
+"text": "It was built by Jahanara Begum, the eldest daughter of Mughal Emperor Shah Jahan, during the latter's reign.",
+"page": "https://en.wikipedia.org/wiki/Jama_Masjid,_Agra"
+},
+"wd-Q702726": {
+"text": "It is the only museum in the Netherlands dedicated to Jewish history.",
+"page": "https://en.wikipedia.org/wiki/Joods_Historisch_Museum"
+},
+"wd-Q2916351": {
+"text": "In 1958, he began what was to be the pinnacle of his architectural achievement, a new home to live in and to showcase his art collection.",
+"page": "https://en.wikipedia.org/wiki/Jim_Thompson_House"
+},
+"wd-Q2667449": {
+"text": "It is one of the oldest mosques in Colombo and a popular tourist site in the city.",
+"page": "https://en.wikipedia.org/wiki/Jami_Ul-Alfar_Mosque"
+},
+"wd-Q2298717": {
+"text": "Construction began in 1975 and the mosque opened in 1979; the mosque is built in a combination of historical Islamic architectural styles, including Fatimid and Mamluk.",
+"page": "https://en.wikipedia.org/wiki/Jumeirah_Mosque"
+},
+"wd-Q6310943": {
+"text": "Jumeira Beach is a white sand beach that is located and named after the Jumeirah district of Dubai, United Arab Emirates, on the coast of the Persian Gulf.",
+"page": "https://en.wikipedia.org/wiki/Jumeirah_Beach"
+},
+"wd-Q636978": {
+"text": "The Istanbul Archaeology Museums are a group of three archaeological museums located in the Eminönü quarter of Istanbul, Turkey, near Gülhane Park and Topkapı Palace.",
+"page": "https://en.wikipedia.org/wiki/Istanbul_Archaeology_Museums"
+},
+"wd-Q2757538": {
+"text": "Jal Mahal is a historical palace in the middle of Man Sagar Lake in the city of Jaipur, capital of the Indian state of Rajasthan.",
+"page": "https://en.wikipedia.org/wiki/Jal_Mahal"
+},
+"wd-Q2722759": {
+"text": "The fort features a cannon named \"Jaivana\", which was manufactured in the fort precincts and was then the world's largest cannon on wheels.",
+"page": "https://en.wikipedia.org/wiki/Jaigarh_Fort"
+},
+"wd-Q6165903": {
+"text": "It was built by the Government of Rajasthan to preserve Rajasthani arts and crafts.",
+"page": "https://en.wikipedia.org/wiki/Jawahar_Kala_Kendra"
+},
+"wd-Q21503605": {
+"text": "It was constructed between 1599 and 1608 AD by Queen Kanakwati, who was the wife of King Man Singh I The temple was built in the memory of their son Jagat Singh.",
+"page": "https://en.wikipedia.org/wiki/Jagat_Shiromani_Temple,_Amer"
+},
+"wd-Q6165899": {
+"text": "The Jawahar Circle is a garden traffic circle and heavily trafficked intersection in the city of Jaipur, India built by the Jaipur Development Authority.",
+"page": "https://en.wikipedia.org/wiki/Jawahar_Circle"
+},
+"wd-Q15229182": {
+"text": "In 1999, the ghariyal breeding farm was established which is fourth largest breeding farm in India.",
+"page": "https://en.wikipedia.org/wiki/Jaipur_Zoo"
+},
+"wd-Q3347163": {
+"text": "Jorasanko Thakur Bari is a Haveli in Jorasanko, North Kolkata, West Bengal, India, is the ancestral home of the Tagore family.",
+"page": "https://en.wikipedia.org/wiki/Jorasanko_Thakur_Bari"
+},
+"wd-Q1143296": {
+"text": "Jamek Mosque, officially Sultan Abdul Samad Jamek Mosque is one of the oldest mosques in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Jamek_Mosque"
+},
+"wd-Q233678": {
+"text": "It remains in active use, and is one of Delhi's most iconic sites, closely identified with the methods of Old Delhi.",
+"page": "https://en.wikipedia.org/wiki/Jama_Masjid,_Delhi"
+},
+"wd-Q309458": {
+"text": "It covers 23 hectares and is known for its lawns, tree-lined promenades, tennis courts, flowerbeds, model sailboats on its octagonal Grand Bassin, as well as the picturesque Medici Fountain, built in 1620.",
+"page": "https://en.wikipedia.org/wiki/Jardin_du_Luxembourg"
+},
+"wd-Q28419359": {
+"text": "Its centrepiece is the world's tallest indoor waterfall, the Rain Vortex, which is surrounded by a terraced forest setting.",
+"page": "https://en.wikipedia.org/wiki/Jewel_Changi_Airport"
+},
+"wd-Q5965853": {
+"text": "Jurong Lake Gardens is the name used to refer to the three interconnected gardens located in and around Jurong Lake in western Singapore, these being the Chinese, Japanese, and Lakeside gardens.",
+"page": "https://en.wikipedia.org/wiki/Jurong_Lake_Gardens"
+},
+"wd-Q1723648": {
+"text": "The bridge was designed by Parsons Brinckerhoff.",
+"page": "https://en.wikipedia.org/wiki/Kanchanaphisek_Bridge"
+},
+"wd-Q969593": {
+"text": "Kasu Brahmananda Reddy National Park is a national park located in Jubilee Hills and Banjara Hills in Hyderabad, Telangana, India.",
+"page": "https://en.wikipedia.org/wiki/Kasu_Brahmananda_Reddy_National_Park"
+},
+"wd-Q55615608": {
+"text": "Kalki Mandir is a Hindu temple in Jaipur, Rajasthan, India, which was built by Jai Singh II in the 18th century.",
+"page": "https://en.wikipedia.org/wiki/Kalki_Mandir"
+},
+"wd-Q12417933": {
+"text": "It is built in a valley surrounded by the Aravali Hills and is located on the way to the Amer Fort at the bottom of the Nahargarh hill.",
+"page": "https://en.wikipedia.org/wiki/Kanak_Vrindavan"
+},
+"wd-Q535970": {
+"text": "The temple is one of the 51 Shakti Pithas in India.",
+"page": "https://en.wikipedia.org/wiki/Kalighat_Temple"
+},
+"wd-Q6332465": {
+"text": "The park has been designed to provide greenery to the Petronas Twin Towers and to the areas surrounding it.",
+"page": "https://en.wikipedia.org/wiki/KLCC_Park"
+},
+"wd-Q270983": {
+"text": "It is designated as a World Heritage Site, a National Special Historic Site, a National Special Landscape, and one of the 17 Historic Monuments of Ancient Kyoto.",
+"page": "https://en.wikipedia.org/wiki/Kinkaku-ji"
+},
+"wd-Q700448": {
+"text": "It is one of the oldest Shinto shrines in Japan and one of the seventeen Historic Monuments of Ancient Kyoto which have been designated by UNESCO as a World Heritage Site.",
+"page": "https://en.wikipedia.org/wiki/Kamigamo_Shrine"
+},
+"wd-Q662176": {
+"text": "Kitano Tenmangū is a Shinto shrine in Kamigyō-ku, Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/Kitano_Tenmang%C5%AB"
+},
+"wd-Q1306606": {
+"text": "Kamo Shrine is a general term for an important Shinto sanctuary complex on both banks of the Kamo River in northeast Kyoto.",
+"page": "https://en.wikipedia.org/wiki/Kamo_shrines"
+},
+"wd-Q1736808": {
+"text": "Tea ceremony houses within the strolling gardens and the main villa itself are all sited to maximize appreciation of varied foliage and changing seasonal vistas.",
+"page": "https://en.wikipedia.org/wiki/Katsura_Imperial_Villa"
+},
+"wd-Q207385": {
+"text": "Kensington Palace is a royal residence situated within Kensington Gardens in the Royal Borough of Kensington and Chelsea in London, England.",
+"page": "https://en.wikipedia.org/wiki/Kensington_Palace"
+},
+"wd-Q188617": {
+"text": "Kew Gardens is a botanic garden in southwest London founded in 1759 that houses the \"largest and most diverse botanical and mycological collections in the world\".",
+"page": "https://en.wikipedia.org/wiki/Kew_Gardens"
+},
+"wd-Q6353337": {
+"text": "Kalkaji Mandir is a Hindu temple dedicated to Kali, a Hindu goddess.",
+"page": "https://en.wikipedia.org/wiki/Kalkaji_Mandir"
+},
+"wd-Q1547682": {
+"text": "Opened in 1971, it was the largest bird park in Asia during its operations, covering an area of 0.2 square kilometres on the western slope of Jurong Hill.",
+"page": "https://en.wikipedia.org/wiki/Jurong_Bird_Park"
+},
+"wd-Q647955": {
+"text": "Kent Ridge Park is a 47-hectare public park located in Kent Ridge, Singapore, between the National University of Singapore and the Singapore Science Park.",
+"page": "https://en.wikipedia.org/wiki/Kent_Ridge_Park"
+},
+"wd-Q894672": {
+"text": "It is also included in a UNESCO World Heritage serial nomination \"The Rise of Systemic Biology\".",
+"page": "https://en.wikipedia.org/wiki/Kamay_Botany_Bay_National_Park"
+},
+"wd-Q1038727": {
+"text": "It is the second-largest park in the 23 wards of Tokyo.",
+"page": "https://en.wikipedia.org/wiki/Kasai_Rinkai_Park"
+},
+"maa-kapaleeshwarar": {
+"text": "The Kapaleeshwarar Temple is a Hindu temple dedicated to the god Shiva.",
+"page": "https://en.wikipedia.org/wiki/Kapaleeshwarar_Temple"
+},
+"wd-Q949446": {
+"text": "It was the third bridge to be built across the Chao Phraya river.",
+"page": "https://en.wikipedia.org/wiki/Krungthep_Bridge"
+},
+"wd-Q1334899": {
+"text": "The market has a very diverse selection of goods.",
+"page": "https://en.wikipedia.org/wiki/La_Boqueria"
+},
+"wd-Q200711": {
+"text": "It was originally built by Hyder Ali in 1760, during the Sultanate of Mysore.",
+"page": "https://en.wikipedia.org/wiki/Lal_Bagh"
+},
+"wd-Q60775650": {
+"text": "It was built in the 17th century by Kulsum Begum, daughter of Sultan Muhammad Qutb Shah.",
+"page": "https://en.wikipedia.org/wiki/Kulsum_Begum_Masjid"
+},
+"wd-Q590900": {
+"text": "The Laleli Mosque is an 18th-century Ottoman imperial mosque located in Laleli, Fatih, Istanbul, Turkey.",
+"page": "https://en.wikipedia.org/wiki/Laleli_Mosque"
+},
+"wd-Q2660049": {
+"text": "It is one of the world's largest covered bird parks, located adjacent to the 60-hectare Perdana Botanical Gardens, Kuala Lumpur Butterfly Park, the National Mosque, and the Royal Malaysian Police Museum.",
+"page": "https://en.wikipedia.org/wiki/Kuala_Lumpur_Bird_Park"
+},
+"wd-Q221716": {
+"text": "It is a famous tourist destination in Kyoto City, attracting many pilgrims throughout the year.",
+"page": "https://en.wikipedia.org/wiki/Kiyomizu-dera"
+},
+"wd-Q1202239": {
+"text": "The Kyōto Imperial Palace, also known as Dairi or Kinri, is the former palace of the Emperor of Japan from 1331 to 1869 located in Kamigyō-ku, Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/Kyoto_Imperial_Palace"
+},
+"wd-Q147286": {
+"text": "The Kyoto National Museum is one of the major art museums in Japan.",
+"page": "https://en.wikipedia.org/wiki/Kyoto_National_Museum"
+},
+"wd-Q1201304": {
+"text": "The steel tower is the tallest structure in Kyoto with its observation deck at 100 metres and its spire at 131 metres.",
+"page": "https://en.wikipedia.org/wiki/Kyoto_Tower"
+},
+"wd-Q986750": {
+"text": "The temple was founded by the Shingon scholar and monk Myōe and is renowned for its numerous national treasures and important cultural properties.",
+"page": "https://en.wikipedia.org/wiki/K%C5%8Dzan-ji"
+},
+"wd-Q783923": {
+"text": "The Kyoto International Manga Museum is located in Nakagyō-ku, Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/Kyoto_International_Manga_Museum"
+},
+"wd-Q2702064": {
+"text": "The gardens of Kōdai-ji were designed by Kobori Enshū and are a nationally designated Place of Scenic Beauty.",
+"page": "https://en.wikipedia.org/wiki/K%C5%8Ddai-ji"
+},
+"wd-Q6421993": {
+"text": "Completed in 1884, it is the second oldest Sephardic synagogue in Mumbai.",
+"page": "https://en.wikipedia.org/wiki/Knesset_Eliyahoo_Synagogue"
+},
+"wd-Q6480077": {
+"text": "The Lal Masjid of Delhi, also known as the Fakr-ul Masjid or Sikandar Sahib's Masjid, is a mosque located in Bara Bazaar, near the Kashmiri Gate in Old Delhi, in Central Delhi, in India.",
+"page": "https://en.wikipedia.org/wiki/Lal_Masjid,_Delhi"
+},
+"wd-Q6480027": {
+"text": "Lal Bangla are two imperial late-Mughal mausoleums located in New Delhi in Delhi, India, that are protected monuments under the Archaeological Survey of India.",
+"page": "https://en.wikipedia.org/wiki/Lal_Bangla"
+},
+"wd-Q330564": {
+"text": "The interior is noted for its frescoes on the domed ceiling, and monumental sculptures by François Rude, Carlo Marochetti and other prominent 19th-century French artists.",
+"page": "https://en.wikipedia.org/wiki/La_Madeleine,_Paris"
+},
+"wd-Q848394": {
+"text": "The palace also houses the offices of the Diocese of Rome, as well as the residential apartments of the Cardinal Vicar, the pope's delegate for the daily administration of the diocese.",
+"page": "https://en.wikipedia.org/wiki/Lateran_Palace"
+},
+"wd-Q835267": {
+"text": "The Lane Cove National Park is a protected national park that is located within metropolitan Sydney, in New South Wales, Australia.",
+"page": "https://en.wikipedia.org/wiki/Lane_Cove_National_Park"
+},
+"wd-Q24242": {
+"text": "Owned and managed by the Lebanese Muslim Association, Lakemba Mosque and the LMA offices are situated contiguously at the same address.",
+"page": "https://en.wikipedia.org/wiki/Lakemba_Mosque"
+},
+"wd-Q1409805": {
+"text": "Leidseplein is a square in central Amsterdam, Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Leidseplein"
+},
+"wd-Q977437": {
+"text": "Officially, cycling is only permitted during the day between the times of 10:00 am to 03:00 pm.",
+"page": "https://en.wikipedia.org/wiki/Lumphini_Park"
+},
+"wd-Q1926372": {
+"text": "At eight storeys, the center contains around 2,000 shops, restaurants and service outlets.",
+"page": "https://en.wikipedia.org/wiki/MBK_Center"
+},
+"wd-Q1130050": {
+"text": "Situated on La Rambla, it is the city's oldest theater building still in use for its original purpose.",
+"page": "https://en.wikipedia.org/wiki/Liceu"
+},
+"wd-Q1144576": {
+"text": "The Little Hagia Sophia mosque, formerly the Church of Saints Sergius and Bacchus, is a former Greek Orthodox church dedicated to the Syrian Christian Saints Sergius and Bacchus in Constantinople.",
+"page": "https://en.wikipedia.org/wiki/Little_Hagia_Sophia"
+},
+"wd-Q130206": {
+"text": "The current crossing, which opened to traffic in 1973, is a box girder bridge built from concrete and steel.",
+"page": "https://en.wikipedia.org/wiki/London_Bridge"
+},
+"wd-Q160659": {
+"text": "It is the world's tallest cantilevered observation wheel, and the most popular paid tourist attraction in the United Kingdom with more than three million visitors annually.",
+"page": "https://en.wikipedia.org/wiki/London_Eye"
+},
+"wd-Q186309": {
+"text": "A major tourist attraction in London since the Victorian era, Madame Tussauds displays the waxworks of famous and historical figures, as well as popular film and television characters played by famous actors.",
+"page": "https://en.wikipedia.org/wiki/Madame_Tussauds"
+},
+"wd-Q270263": {
+"text": "London Zoo, previously known as ZSL London Zoo or London Zoological Gardens and sometimes called Regent's Park Zoo, is the world's oldest scientific zoo.",
+"page": "https://en.wikipedia.org/wiki/London_Zoo"
+},
+"wd-Q848912": {
+"text": "The nearby Prince Charles Cinema is known for its screenings of cult films and marathon film runs.",
+"page": "https://en.wikipedia.org/wiki/Leicester_Square"
+},
+"wd-Q940843": {
+"text": "The temple is among the most visited sites in India, drawing several million visitors a year and, by 2014, more than 100 million in all.",
+"page": "https://en.wikipedia.org/wiki/Lotus_Temple"
+},
+"wd-Q2426584": {
+"text": "Dedicated to Lakshmi and Vishnu in the dual representation of Lakshmi Narayana, it was built by the industrialist Jugal Kishore Birla between 1933 and 1939 and inaugurated by Mahatma Gandhi.",
+"page": "https://en.wikipedia.org/wiki/Laxminarayan_Temple"
+},
+"wd-Q2985076": {
+"text": "Spread over 90 acres, it contains Muhammad Shah's tomb, the tomb of Sikandar Lodi, the Shisha Gumbad and the Bara Gumbad.",
+"page": "https://en.wikipedia.org/wiki/Lodi_Gardens"
+},
+"wd-Q109849": {
+"text": "Madison Avenue is a north–south avenue in the borough of Manhattan in New York City, New York, that carries northbound one-way traffic.",
+"page": "https://en.wikipedia.org/wiki/Madison_Avenue"
+},
+"wd-Q109739": {
+"text": "Lexington Avenue, often colloquially abbreviated as \"Lex\", is an avenue on the East Side of Manhattan in New York City.",
+"page": "https://en.wikipedia.org/wiki/Lexington_Avenue"
+},
+"wd-Q19675": {
+"text": "The museum is housed in the Louvre Palace, originally built in the late 12th to 13th century under Philip II. Remnants of the Medieval Louvre fortress are visible in the basement of the museum.",
+"page": "https://en.wikipedia.org/wiki/Louvre"
+},
+"wd-Q329852": {
+"text": "The Luxembourg Palace is at 15 Rue de Vaugirard in the 6th arrondissement of Paris, France.",
+"page": "https://en.wikipedia.org/wiki/Luxembourg_Palace"
+},
+"wd-Q270273": {
+"text": "In the first century BC, the settlement was conquered by Romans and a city began to be built.",
+"page": "https://en.wikipedia.org/wiki/Lutetia"
+},
+"wd-Q1075988": {
+"text": "Originally a defensive castle, it has served several government-related functions in the past, including intermittently as a royal residence between the 14th and 18th centuries.",
+"page": "https://en.wikipedia.org/wiki/Louvre_Palace"
+},
+"wd-Q1165470": {
+"text": "It is one of Sydney's most famous landmarks and has had a significant impact on culture through the years, including being featured as a filming location for several movies and television shows.",
+"page": "https://en.wikipedia.org/wiki/Luna_Park_Sydney"
+},
+"wd-Q1344400": {
+"text": "The present bridge was built in 1934.",
+"page": "https://en.wikipedia.org/wiki/Magere_Brug"
+},
+"wd-Q1414600": {
+"text": "The Magic Fountain of Montjuïc is a fountain located at the head of Avinguda Maria Cristina in the Montjuïc neighborhood of Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Magic_Fountain_of_Montju%C3%AFc"
+},
+"wd-Q1286354": {
+"text": "The Maritime Museum of Barcelona is located in the building of Drassanes Reials de Barcelona, the royal arsenal of Barcelona, dedicated to shipbuilding between the thirteenth century and eighteenth century.",
+"page": "https://en.wikipedia.org/wiki/Maritime_Museum_of_Barcelona"
+},
+"wd-Q1066448": {
+"text": "It also hosts family leisure activities including Ski Dubai, the 500-seat capacity Dubai Community Theatre and Arts Centre and Magic planet, one of the largest indoor family entertainment centers in Dubai.",
+"page": "https://en.wikipedia.org/wiki/Mall_of_the_Emirates"
+},
+"wd-Q536288": {
+"text": "It is the largest mosque in the city, and one of the largest in the country, with a capacity of 10,000 worshippers.",
+"page": "https://en.wikipedia.org/wiki/Makkah_Masjid,_Hyderabad"
+},
+"wd-Q3092314": {
+"text": "It is the largest green lung space in the city of Hyderabad.",
+"page": "https://en.wikipedia.org/wiki/Mahavir_Harina_Vanasthali_National_Park"
+},
+"wd-Q848397": {
+"text": "The Maiden's Tower, also known as Leander's Tower since the Byzantine period, is a tower on a small islet at the southern entrance of the Bosphorus strait, 200 m from the coast of Üsküdar in Istanbul, Turkey.",
+"page": "https://en.wikipedia.org/wiki/Maiden%27s_Tower"
+},
+"wd-Q24930625": {
+"text": "Maota Lake is located in Amber, in the Indian state of Rajasthan.",
+"page": "https://en.wikipedia.org/wiki/Maota_Lake"
+},
+"wd-Q19893629": {
+"text": "Man Sagar Lake is an artificial lake, situated in Jaipur, the capital city of the state of Rajasthan in India.",
+"page": "https://en.wikipedia.org/wiki/Man_Sagar_Lake"
+},
+"wd-Q987578": {
+"text": "Its vast stretch of field that includes numerous sporting grounds, including the famous cricketing venue Eden Gardens, several football stadiums and the Kolkata Race Course.",
+"page": "https://en.wikipedia.org/wiki/Maidan_(Kolkata)"
+},
+"wd-Q6755210": {
+"text": "The mansion is famous for its marble walls, floors, and sculptures, from which it derives its name.",
+"page": "https://en.wikipedia.org/wiki/Marble_Palace_(Kolkata)"
+},
+"wd-Q3633207": {
+"text": "The Mahim Fort is a fort in Mahim in Mumbai, Maharashtra state, India.",
+"page": "https://en.wikipedia.org/wiki/Mahim_Fort"
+},
+"wd-Q3634413": {
+"text": "Mani Bhavan is a museum and historical building dedicated to Gandhi, situated at Laburnum Road in the Gamdevi precinct of Mumbai.",
+"page": "https://en.wikipedia.org/wiki/Mani_Bhavan"
+},
+"wd-Q125050": {
+"text": "The Manhattan Bridge is a suspension bridge that crosses the East River in New York City, connecting Lower Manhattan at Canal Street with Downtown Brooklyn at the Flatbush Avenue Extension.",
+"page": "https://en.wikipedia.org/wiki/Manhattan_Bridge"
+},
+"wd-Q110000": {
+"text": "Madison Square is probably best known around the world for providing the name of a sports arena called Madison Square Garden.",
+"page": "https://en.wikipedia.org/wiki/Madison_Square_and_Madison_Square_Park"
+},
+"wd-Q6754242": {
+"text": "The market has 5 blocks along with many stalls with 1000 shops, some of which have been sub-divided, so bringing the total to 1060+. It is open every day and is particularly world famous for Friday Market.",
+"page": "https://en.wikipedia.org/wiki/Mapusa_Municipal_Market"
+},
+"wd-Q2577683": {
+"text": "Constructed in 1878, it is the oldest and largest Jewish synagogue in Southeast Asia and the second largest in Asia itself, outside of Israel.",
+"page": "https://en.wikipedia.org/wiki/Maghain_Aboth_Synagogue"
+},
+"wd-Q3271969": {
+"text": "Manly Beach is a beach situated among the Northern Beaches of Sydney, Australia.",
+"page": "https://en.wikipedia.org/wiki/Manly_Beach"
+},
+"maa-marina-beach": {
+"text": "Marina Beach, or simply the Marina, is a natural urban beach in Chennai, Tamil Nadu, India, along the Bay of Bengal.",
+"page": "https://en.wikipedia.org/wiki/Marina_Beach"
+},
+"wd-Q1519969": {
+"text": "The Memorial Bridge is a bascule bridge over the Chao Phraya River in Bangkok, Thailand, connecting the districts of Phra Nakhon and Thonburi.",
+"page": "https://en.wikipedia.org/wiki/Memorial_Bridge_(Bangkok)"
+},
+"wd-Q1581190": {
+"text": "It was commissioned by Mihrimah Sultan, the daughter of Suleiman the Magnificent and Hürrem Sultan, and designed by the chief imperial architect Mimar Sinan.",
+"page": "https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque,_Edirnekap%C4%B1"
+},
+"wd-Q1756307": {
+"text": "It is a short distance from both Kyoto, and Lake Biwa, Japan's largest lake.",
+"page": "https://en.wikipedia.org/wiki/Mii-dera"
+},
+"wd-Q707668": {
+"text": "It is dedicated to the sliced noses of killed Korean soldiers and civilians, as well as those of Ming Chinese troops, taken as war trophies during the Imjin War.",
+"page": "https://en.wikipedia.org/wiki/Mimizuka"
+},
+"wd-Q44057": {
+"text": "The Millennium Bridge, officially known as the London Millennium Footbridge, is a steel suspension bridge for pedestrians crossing the River Thames in London, England, linking Bankside with the City of London.",
+"page": "https://en.wikipedia.org/wiki/Millennium_Bridge,_London"
+},
+"wd-Q160236": {
+"text": "With 5,727,258 visitors in fiscal year 2025, it was the most-visited museum in the United States and the fifth-most visited art museum in the world.",
+"page": "https://en.wikipedia.org/wiki/Metropolitan_Museum_of_Art"
+},
+"wd-Q6872686": {
+"text": "Miramar is the beach area of the Goan capital of Panjim, also known as Panaji and is one of the most visited beaches of Goa.",
+"page": "https://en.wikipedia.org/wiki/Miramar,_Goa"
+},
+"wd-Q770847": {
+"text": "The Mausoleum of Augustus is a large tomb built by the Roman emperor Augustus in 28 BC on the Campus Martius in Rome, Italy.",
+"page": "https://en.wikipedia.org/wiki/Mausoleum_of_Augustus"
+},
+"wd-Q6819812": {
+"text": "Merlion Park is a famous Singapore landmark and a major tourist attraction, located at One Fullerton, Singapore, near the Central Business District.",
+"page": "https://en.wikipedia.org/wiki/Merlion_Park"
+},
+"wd-Q2993428": {
+"text": "The Jamae Mosque is a historic congregational mosque located along South Bridge Road in Chinatown, Singapore.",
+"page": "https://en.wikipedia.org/wiki/Masjid_Jamae"
+},
+"wd-Q2667415": {
+"text": "It was built in the 1840s by a Muslim noblewoman named Hajjah Fatimah.",
+"page": "https://en.wikipedia.org/wiki/Masjid_Hajjah_Fatimah"
+},
+"wd-Q2477275": {
+"text": "The Malabar Mosque, also known as the Blue Mosque, is a historic mosque located at the junction of Victoria Street and Jalan Sultan in the Kampong Glam district of Rochor, Singapore.",
+"page": "https://en.wikipedia.org/wiki/Masjid_Malabar"
+},
+"wd-Q2477287": {
+"text": "Formerly known as the Dunlop Street Mosque, it was built in 1910 by Shaik Abdul Gaffoor on the site of a smaller wooden mosque which stood in the area.",
+"page": "https://en.wikipedia.org/wiki/Masjid_Abdul_Gaffoor"
+},
+"wd-Q2478845": {
+"text": "Masjid Omar Kampong Melaka is a historic mosque located along Keng Cheow Street and off Havelock Road in Chinatown, Singapore.",
+"page": "https://en.wikipedia.org/wiki/Masjid_Omar_Kampong_Melaka"
+},
+"wd-Q6783326": {
+"text": "It was built in 1934 and named for Ahmad Yahya, who was its main benefactor.",
+"page": "https://en.wikipedia.org/wiki/Masjid_Ahmad"
+},
+"wd-Q2477258": {
+"text": "It is one of the major mosques in the Bedok area, especially in central Bedok, as well as the only mosque in the Chai Chee locality.",
+"page": "https://en.wikipedia.org/wiki/Masjid_Al-Ansar"
+},
+"wd-Q287165": {
+"text": "Meiji Shrine is a Shinto shrine in Shibuya, Tokyo, that is dedicated to the deified spirits of Emperor Meiji and his wife, Empress Shōken.",
+"page": "https://en.wikipedia.org/wiki/Meiji_Shrine"
+},
+"wd-Q656957": {
+"text": "It is situated in a purpose-built building in the Odaiba District of Tokyo.",
+"page": "https://en.wikipedia.org/wiki/Miraikan"
+},
+"cok-mattancherry-palace": {
+"text": "The palace was included in the tentative list of UNESCO World Heritage Sites.",
+"page": "https://en.wikipedia.org/wiki/Mattancherry_Palace"
+},
+"mdu-meenakshi": {
+"text": "It is dedicated to Meenakshi, a form of Parvati, and her consort Sundareswarar.",
+"page": "https://en.wikipedia.org/wiki/Meenakshi_Temple"
+},
+"wd-Q4179295": {
+"text": "The Moti Masjid is a Sunni Friday mosque, situated in the Agra Fort, a UNESCO World Heritage Site, located in Agra, in the state of Uttar Pradesh, India.",
+"page": "https://en.wikipedia.org/wiki/Moti_Masjid_(Agra_Fort)"
+},
+"wd-Q2426916": {
+"text": "Muiden Castle is a castle in the Netherlands, located at the mouth of the Vecht river, some 15 kilometers southeast of Amsterdam, in Muiden, where it flows into what used to be the Zuiderzee.",
+"page": "https://en.wikipedia.org/wiki/Muiden_Castle"
+},
+"wd-Q1429748": {
+"text": "The Munttoren or Munt is a tower in Amsterdam, Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Munttoren"
+},
+"wd-Q683180": {
+"text": "The Muntplein is a square in the centre of Amsterdam.",
+"page": "https://en.wikipedia.org/wiki/Muntplein,_Amsterdam"
+},
+"wd-Q861252": {
+"text": "The Museu Nacional d'Art de Catalunya, abbreviated as MNAC, is a museum of Catalan visual art in Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Museu_Nacional_d%27Art_de_Catalunya"
+},
+"wd-Q1050032": {
+"text": "It opened to the public on 9 March 1963, becoming the first museum dedicated to Picasso's work and the only one created during his lifetime.",
+"page": "https://en.wikipedia.org/wiki/Museu_Picasso"
+},
+"wd-Q2890127": {
+"text": "Many of the displays are chocolate sculptures, including various well-known Barcelona buildings, and illustrations from various stories.",
+"page": "https://en.wikipedia.org/wiki/Museu_de_la_Xocolata"
+},
+"wd-Q1321526": {
+"text": "The Monastery of Pedralbes, otherwise the Royal Monastery of Santa Maria de Pedralbes is a Gothic convent in Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Monastery_of_Pedralbes"
+},
+"wd-Q3092307": {
+"text": "Mrugavani National Park is a national park located in Hyderabad, Telangana State, India.",
+"page": "https://en.wikipedia.org/wiki/Mrugavani_National_Park"
+},
+"wd-Q1551419": {
+"text": "It was founded in 462 by the consul Flavius Studius, a Roman patrician who had settled in Constantinople, and was consecrated to Saint John the Baptist.",
+"page": "https://en.wikipedia.org/wiki/Monastery_of_Stoudios"
+},
+"wd-Q28154167": {
+"text": "Moti Dungri is a Hindu temple complex dedicated to Lord Ganesha in Jaipur, Rajasthan.",
+"page": "https://en.wikipedia.org/wiki/Moti_Dungri"
+},
+"wd-Q3520892": {
+"text": "Mumba Devi Temple is a Hindu temple in Mumbai, Maharashtra, India, dedicated to the goddess Mumbā, the local incarnation of the Parvati.",
+"page": "https://en.wikipedia.org/wiki/Mumba_Devi_Temple"
+},
+"wd-Q2723192": {
+"text": "It is the longest sea bridge in India, and the world's 12th longest sea bridge.",
+"page": "https://en.wikipedia.org/wiki/Mumbai_Trans_Harbour_Link"
+},
+"wd-Q2991448": {
+"text": "It was built by Mughal emperor Aurangzeb, damaged during the Siege of Delhi, and subsequently restored by the British.",
+"page": "https://en.wikipedia.org/wiki/Moti_Masjid_(Red_Fort)"
+},
+"wd-Q1478423": {
+"text": "The Morgan Library & Museum is a museum and research library in New York City, New York, United States.",
+"page": "https://en.wikipedia.org/wiki/Morgan_Library_%26_Museum"
+},
+"wd-Q24942720": {
+"text": "It was founded by Goan artist Subodh Kerkar.",
+"page": "https://en.wikipedia.org/wiki/Museum_of_Goa"
+},
+"wd-Q6940795": {
+"text": "The Museum of Christian Art is an Indian museum of Christian art, located in the Convent of Santa Monica in the former colonial capital of Old Goa, Goa.",
+"page": "https://en.wikipedia.org/wiki/Museum_of_Christian_Art"
+},
+"wd-Q10283625": {
+"text": "The Mormugão fort was located on the southern tip of the mouth of the Zuari river in Mormugao in the state of Goa on the west coast of India.",
+"page": "https://en.wikipedia.org/wiki/Mormug%C3%A3o_fort"
+},
+"wd-Q690242": {
+"text": "The works, along with others acquired with the money, were exhibited mainly as a travelling collection in the decades afterward, stored in two different university buildings.",
+"page": "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Australia"
+},
+"wd-Q1030463": {
+"text": "The building was designed by a team led by Paul Noritaka Tange, the son of Kenzo Tange.",
+"page": "https://en.wikipedia.org/wiki/Mode_Gakuen_Cocoon_Tower"
+},
+"wd-Q6958835": {
+"text": "The Nagina Masjid, also known as the Gem Mosque and the Jewel Mosque, is a Sunni mosque, situated in the Agra Fort, a UNESCO World Heritage Site, located in Agra, in the state of Uttar Pradesh, India.",
+"page": "https://en.wikipedia.org/wiki/Nagina_Masjid,_Agra_Fort"
+},
+"wd-Q1422000": {
+"text": "It attracts around 728,000 visitors annually, which makes it the seventh most visited museum in the Netherlands.",
+"page": "https://en.wikipedia.org/wiki/NEMO_(museum)"
+},
+"wd-Q639321": {
+"text": "The Museumplein is a public space in the Museumkwartier neighbourhood of the Amsterdam-Zuid borough in Amsterdam, Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Museumplein"
+},
+"wd-Q3571337": {
+"text": "The museum's headquarters are located on Plaça del Rei, in the Barcelona Gothic Quarter.",
+"page": "https://en.wikipedia.org/wiki/Museum_of_the_History_of_Barcelona"
+},
+"wd-Q6958784": {
+"text": "The Nageshvara temple complex is located in Begur, a small town within the Bangalore urban district of Karnataka state, India.",
+"page": "https://en.wikipedia.org/wiki/Nageshvara_Temple,_Begur"
+},
+"wd-Q22948398": {
+"text": "Museum of the Future is a museum located in the Financial District of Dubai, UAE. The museum, with 7 floors, explores the future of science, technology, and innovation.",
+"page": "https://en.wikipedia.org/wiki/Museum_of_the_Future"
+},
+"wd-Q2723401": {
+"text": "Nahargarh Fort stands on the edge of the Aravalli Hills, overlooking the city of Jaipur in the Indian state of Rajasthan.",
+"page": "https://en.wikipedia.org/wiki/Nahargarh_Fort"
+},
+"wd-Q12062296": {
+"text": "The Nakhoda Masjid is a Sunni mosque, located in Kolkata, in the state of West Bengal, India.",
+"page": "https://en.wikipedia.org/wiki/Nakhoda_Mosque"
+},
+"wd-Q1052803": {
+"text": "Nagaoka-kyō was the capital of Japan from 784 to 794.",
+"page": "https://en.wikipedia.org/wiki/Nagaoka-ky%C5%8D"
+},
+"wd-Q1089767": {
+"text": "Nanzen-ji, or Zuiryusan Nanzen-ji, formerly Zenrin-ji, is a Zen Buddhist temple in Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/Nanzen-ji"
+},
+"wd-Q376288": {
+"text": "Myōshin-ji is a temple complex in Kyoto, Japan, which serves as the head temple of the associated branch of Rinzai Zen Buddhism.",
+"page": "https://en.wikipedia.org/wiki/My%C5%8Dshin-ji"
+},
+"wd-Q180788": {
+"text": "Founded in 1824, it houses a collection of more than 2,300 paintings dating from the mid-13th century to 1900.",
+"page": "https://en.wikipedia.org/wiki/National_Gallery"
+},
+"wd-Q188740": {
+"text": "Under Barr's leadership, the museum's collection rapidly expanded, beginning with an inaugural exhibition of works by European modernists.",
+"page": "https://en.wikipedia.org/wiki/Museum_of_Modern_Art"
+},
+"wd-Q23402": {
+"text": "One of the largest art museums in Europe, it is housed in the former Gare d'Orsay, a Beaux-Arts railway station built from 1898 to 1900.",
+"page": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay"
+},
+"wd-Q857276": {
+"text": "It is located at 11, Avenue du Président Wilson in the 16th arrondissement of Paris.",
+"page": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Art_Moderne_de_Paris"
+},
+"wd-Q1327886": {
+"text": "A number of Impressionist works by other painters are also displayed; the museum hosts the largest Berthe Morisot public collection in the world.",
+"page": "https://en.wikipedia.org/wiki/Mus%C3%A9e_Marmottan_Monet"
+},
+"wd-Q910232": {
+"text": "The Museum of Sydney is a museum in Sydney that was built on the ruins of the house of New South Wales' first Governor, Arthur Phillip, on the present-day corner of Phillip and Bridge Street.",
+"page": "https://en.wikipedia.org/wiki/Museum_of_Sydney"
+},
+"wd-Q1338856": {
+"text": "The National Diet Building is the building where both houses of the National Diet of Japan meet.",
+"page": "https://en.wikipedia.org/wiki/National_Diet_Building"
+},
+"wd-Q2090752": {
+"text": "At 240 meters tall, it is the ninth tallest building in Tokyo.",
+"page": "https://en.wikipedia.org/wiki/NTT_Docomo_Yoyogi_Building"
+},
+"wd-Q1356818": {
+"text": "The National Mosque of Malaysia is a mosque in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/National_Mosque_of_Malaysia"
+},
+"wd-Q917630": {
+"text": "The National Museum is a public museum in Kuala Lumpur, Malaysia dedicated to Malaysian art, culture, and history.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_(Malaysia)"
+},
+"wd-Q1142942": {
+"text": "The National Zoo is a Malaysian zoo located on 110 acres of land in Ulu Klang, Gombak District, Selangor, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/National_Zoo_of_Malaysia"
+},
+"wd-Q724745": {
+"text": "It is the world's tallest bronze freestanding sculpture grouping.",
+"page": "https://en.wikipedia.org/wiki/National_Monument_(Malaysia)"
+},
+"wd-Q924297": {
+"text": "The National Planetarium is the national planetarium of Malaysia.",
+"page": "https://en.wikipedia.org/wiki/National_Planetarium"
+},
+"wd-Q1055628": {
+"text": "The National Museum of Modern Art, Kyoto is an art museum in Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_of_Modern_Art,_Kyoto"
+},
+"wd-Q238587": {
+"text": "The National Portrait Gallery is an art gallery in London that houses a collection of portraits of historically important and famous British people.",
+"page": "https://en.wikipedia.org/wiki/National_Portrait_Gallery,_London"
+},
+"wd-Q1356138": {
+"text": "The National Museum, New Delhi, also known as the National Museum of India, is one of the largest museums in India.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_of_India"
+},
+"wd-Q6974487": {
+"text": "On 26 April 2016, the museum building and much of its collection were destroyed by a fire.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History,_New_Delhi"
+},
+"wd-Q2991098": {
+"text": "The National Gandhi Museum or Gandhi Memorial Museum is a museum located in New Delhi, India showcasing the life and principles of Mahatma Gandhi.",
+"page": "https://en.wikipedia.org/wiki/National_Gandhi_Museum"
+},
+"wd-Q1338832": {
+"text": "Some of the oldest works preserved here date back to 1857.",
+"page": "https://en.wikipedia.org/wiki/National_Gallery_of_Modern_Art"
+},
+"wd-Q1138924": {
+"text": "The National Rail Museum in Chanakyapuri, New Delhi, displays exhibits on the history of rail transport in India.",
+"page": "https://en.wikipedia.org/wiki/National_Rail_Museum,_New_Delhi"
+},
+"wd-Q1136137": {
+"text": "The memorial is located at the World Trade Center site, the former location of the Twin Towers that were destroyed during the September 11 attacks.",
+"page": "https://en.wikipedia.org/wiki/National_September_11_Memorial_%26_Museum"
+},
+"wd-Q838691": {
+"text": "It was formally founded in 1793, during the French Revolution, but was begun even earlier in 1635 as the royal garden of medicinal plants.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History,_France"
+},
+"wd-Q632689": {
+"text": "The National Museum of Singapore is a public museum dedicated to Singaporean art, culture and history.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_of_Singapore"
+},
+"wd-Q6970475": {
+"text": "It houses a collection of Singaporean and Southeast Asian art spanning the 19th century to the present, with more than 9,000 artworks.",
+"page": "https://en.wikipedia.org/wiki/National_Gallery_Singapore"
+},
+"wd-Q1362629": {
+"text": "The National Museum of Western Art is the premier public art gallery in Japan specializing in art from the Western tradition.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_of_Western_Art"
+},
+"wd-Q74940": {
+"text": "The National Museum of Nature and Science is in the northeast corner of Ueno Park in Tokyo.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_of_Nature_and_Science"
+},
+"wd-Q1359908": {
+"text": "The museum, in Chiyoda, Tokyo, Japan, is known for its collection of 20th-century art and includes Western-style and Nihonga artists.",
+"page": "https://en.wikipedia.org/wiki/National_Museum_of_Modern_Art,_Tokyo"
+},
+"wd-Q1419675": {
+"text": "The Nieuwe Kerk is a 15th-century church in Amsterdam located on Dam Square, next to the Royal Palace.",
+"page": "https://en.wikipedia.org/wiki/Nieuwe_Kerk,_Amsterdam"
+},
+"wd-Q623558": {
+"text": "The Oude Kerk is a Reformed church in Amsterdam, Netherlands, being the oldest parish church in the city.",
+"page": "https://en.wikipedia.org/wiki/Oude_Kerk,_Amsterdam"
+},
+"wd-Q1568693": {
+"text": "Nieuwmarkt is a square in the centre of Amsterdam, Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Nieuwmarkt"
+},
+"wd-Q493160": {
+"text": "The Catholic church was built on the top three floors of the canal house during the 1660s.",
+"page": "https://en.wikipedia.org/wiki/Ons%27_Lieve_Heer_op_Solder"
+},
+"wd-Q613854": {
+"text": "The architect was Hendrick de Keyser, who also designed the Zuiderkerk and Westerkerk, among others.",
+"page": "https://en.wikipedia.org/wiki/Noorderkerk"
+},
+"wd-Q911720": {
+"text": "The New Mosque and later New Valide Sultan Mosque after its partial reconstruction and completion between 1660 and 1665, is an Ottoman imperial mosque located in the Eminönü quarter of Istanbul, Turkey.",
+"page": "https://en.wikipedia.org/wiki/New_Mosque,_Istanbul"
+},
+"wd-Q176380": {
+"text": "Ortaköy Mosque, formally the Büyük Mecidiye Camii in Beşiktaş, Istanbul, Turkey, is a mosque situated at the waterside of the Ortaköy pier square, one of the most popular locations on the Bosphorus.",
+"page": "https://en.wikipedia.org/wiki/Ortak%C3%B6y_Mosque"
+},
+"wd-Q1430090": {
+"text": "The dome of the mosque is one of the largest in Istanbul.",
+"page": "https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque"
+},
+"wd-Q1013399": {
+"text": "It is one of the seventeen Historic Monuments of Ancient Kyoto which have been designated by UNESCO as a World Heritage Site.",
+"page": "https://en.wikipedia.org/wiki/Nij%C5%8D_Castle"
+},
+"wd-Q1202871": {
+"text": "It is also a famous sakura viewing location in spring, attracting many visitors.",
+"page": "https://en.wikipedia.org/wiki/Ninna-ji"
+},
+"wd-Q1146038": {
+"text": "Nishi Hongan-ji was designated a World Heritage Site in 1994 as part of the Historic Monuments of Ancient Kyoto.",
+"page": "https://en.wikipedia.org/wiki/Nishi_Hongan-ji"
+},
+"wd-Q309388": {
+"text": "The Natural History Museum in London, England, is a museum that exhibits a vast range of specimens from various segments of natural history.",
+"page": "https://en.wikipedia.org/wiki/Natural_History_Museum,_London"
+},
+"wd-Q15275136": {
+"text": "The building was designed by British architects Edwin Lutyens and Herbert Baker and was constructed between 1921 and 1927.",
+"page": "https://en.wikipedia.org/wiki/Old_Parliament_House,_New_Delhi"
+},
+"wd-Q11245": {
+"text": "Designed by David Childs of Skidmore, Owings & Merrill, One World Trade Center is the tallest building in the United States, the tallest building in the Western Hemisphere, and the seventh-tallest in the world.",
+"page": "https://en.wikipedia.org/wiki/One_World_Trade_Center"
+},
+"wd-Q12063607": {
+"text": "The Naval Aviation Museum is a military aviation museum located in Bogmalo, 6 kilometres from Vasco da Gama, Goa, India focused on the history of the Indian Naval Air Arm.",
+"page": "https://en.wikipedia.org/wiki/Naval_Aviation_Museum_(Goa)"
+},
+"wd-Q115972287": {
+"text": "Opened in 2022, with a total length of 640 metres, New Zuari Bridge is the second longest cable-stayed bridge in India.",
+"page": "https://en.wikipedia.org/wiki/New_Zuari_Bridge"
+},
+"wd-Q2981": {
+"text": "The cathedral, dedicated to the Virgin Mary, is considered one of the finest examples of French Gothic architecture.",
+"page": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+},
+"wd-Q638423": {
+"text": "It can seat 2,723 people in total, with a main theatre, concert hall and studio theatre, making it the largest opera house in Europe.",
+"page": "https://en.wikipedia.org/wiki/Op%C3%A9ra_Bastille"
+},
+"wd-Q2234723": {
+"text": "The Night Safari currently houses over 900 animals representing over 100 species, of which 41% are threatened species.",
+"page": "https://en.wikipedia.org/wiki/Night_Safari,_Singapore"
+},
+"wd-Q1205090": {
+"text": "Omotesandō is a zelkova tree-lined avenue located in Shibuya and Minato, Tokyo, stretching from the Meiji Shrine entrance to Aoyama-dōri, where Omotesandō Station can be found.",
+"page": "https://en.wikipedia.org/wiki/Omotesand%C5%8D"
+},
+"wd-Q924769": {
+"text": "In 1996, UNESCO designated the entire Defence Line with its 42 forts a World Heritage Site.",
+"page": "https://en.wikipedia.org/wiki/Pampus"
+},
+"wd-Q212867": {
+"text": "Park Güell is a complex of parks and gardens in Barcelona with architectural elements, located in the La Salut neighborhood of the Gràcia district in Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Park_G%C3%BCell"
+},
+"wd-Q597051": {
+"text": "It is part of the UNESCO World Heritage Site \"Works of Antoni Gaudí\".",
+"page": "https://en.wikipedia.org/wiki/Palau_G%C3%BCell"
+},
+"wd-Q301135": {
+"text": "For decades following its creation in the mid-19th century, this park was the city's only green space.",
+"page": "https://en.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+},
+"wd-Q1435468": {
+"text": "The Parc del Laberint d'Horta is a historical garden in the Horta-Guinardó district in Barcelona and the oldest of its kind in the city.",
+"page": "https://en.wikipedia.org/wiki/Parc_del_Laberint_d%27Horta"
+},
+"wd-Q1420984": {
+"text": "One of the most important examples of Constantinople's Palaiologan architecture, the mosque contains the largest quantity of Byzantine mosaics in Istanbul after the Hagia Sophia and The Chora.",
+"page": "https://en.wikipedia.org/wiki/Pammakaristos_Church"
+},
+"wd-Q7155871": {
+"text": "Pavilion Kuala Lumpur, also known as Pavilion KL, is a shopping centre situated in the Bukit Bintang district in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Pavilion_Kuala_Lumpur"
+},
+"wd-Q62408": {
+"text": "The palace has been a Grade I listed building since 1970 and part of a UNESCO World Heritage Site since 1987.",
+"page": "https://en.wikipedia.org/wiki/Palace_of_Westminster"
+},
+"wd-Q209714": {
+"text": "Oxford Street is a major road in the City of Westminster in the West End of London, running between Marble Arch and Tottenham Court Road via Oxford Circus.",
+"page": "https://en.wikipedia.org/wiki/Oxford_Street"
+},
+"wd-Q106103956": {
+"text": "It houses the Lok Sabha and the Rajya Sabha, which are the lower and upper houses respectively in India's bicameral parliament.",
+"page": "https://en.wikipedia.org/wiki/Parliament_House,_New_Delhi"
+},
+"wd-Q109711": {
+"text": "Park Avenue is a boulevard in New York City that carries north and southbound traffic in the boroughs of Manhattan and the Bronx.",
+"page": "https://en.wikipedia.org/wiki/Park_Avenue"
+},
+"wd-Q7111015": {
+"text": "The Our Lady of the Immaculate Conception Church is located in Panjim, Goa, India.",
+"page": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Immaculate_Conception_Church,_Goa"
+},
+"wd-Q187840": {
+"text": "The Palais Garnier has been called \"probably the most famous opera house in the world, a symbol of Paris like Notre Dame Cathedral, the Louvre, or the Sacré Coeur Basilica\".",
+"page": "https://en.wikipedia.org/wiki/Palais_Garnier"
+},
+"wd-Q188856": {
+"text": "The Panthéon is a monument in the 5th arrondissement of Paris, France.",
+"page": "https://en.wikipedia.org/wiki/Panth%C3%A9on"
+},
+"wd-Q329948": {
+"text": "Originally called the Palais-Cardinal, it was built for Cardinal Richelieu from about 1633 to 1639 by architect Jacques Lemercier.",
+"page": "https://en.wikipedia.org/wiki/Palais-Royal"
+},
+"wd-Q936633": {
+"text": "The original palace was built beginning in 1722 for Louise Françoise de Bourbon, Duchess of Bourbon, the legitimised daughter of Louis XIV and the Marquise de Montespan.",
+"page": "https://en.wikipedia.org/wiki/Palais_Bourbon"
+},
+"wd-Q99309": {
+"text": "Almost two thousand years after it was built, the Pantheon's dome is still the world's largest unreinforced concrete dome.",
+"page": "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+},
+"wd-Q200642": {
+"text": "The site is now mainly a large open-air museum and the Palatine Museum houses many finds from the excavations here and from other ancient Italian sites.",
+"page": "https://en.wikipedia.org/wiki/Palatine_Hill"
+},
+"wd-Q848386": {
+"text": "The famous Farnese sculpture collection, now in the National Archeological Museum of Naples, as well as other Farnese collections, now mostly in Capodimonte Museum in Naples, were accommodated in the palace.",
+"page": "https://en.wikipedia.org/wiki/Palazzo_Farnese"
+},
+"cok-paradesi-synagogue": {
+"text": "It is the oldest active synagogue in the Commonwealth of Nations.",
+"page": "https://en.wikipedia.org/wiki/Paradesi_Synagogue"
+},
+"wd-Q822881": {
+"text": "Plaça de Catalunya is a large square in central Barcelona that is generally considered to be both its city centre and the place where the old city and the 19th century-built Eixample meet.",
+"page": "https://en.wikipedia.org/wiki/Pla%C3%A7a_de_Catalunya"
+},
+"wd-Q2013874": {
+"text": "Plaça d'Espanya is one of Barcelona's most important squares, built on the occasion of the 1929 Barcelona International Exposition, held at the foot of Montjuïc, in the Sants-Montjuïc district.",
+"page": "https://en.wikipedia.org/wiki/Pla%C3%A7a_d%27Espanya,_Barcelona"
+},
+"wd-Q2067174": {
+"text": "Plaça del Rei is a 14th-century medieval public square in the Barri Gòtic of Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Pla%C3%A7a_del_Rei"
+},
+"wd-Q2082605": {
+"text": "The Plaça de Sant Jaume is a square at the center of the Old City of Barcelona and the administrative heart of both the city and surrounding Catalonia.",
+"page": "https://en.wikipedia.org/wiki/Pla%C3%A7a_Sant_Jaume"
+},
+"wd-Q83063": {
+"text": "From 1998 to 2004, they were the tallest buildings in the world until they were surpassed by the Taipei 101 skyscraper in Taiwan.",
+"page": "https://en.wikipedia.org/wiki/Petronas_Towers"
+},
+"wd-Q12061078": {
+"text": "It contains large sculpted and manicured gardens and a host of attractions.",
+"page": "https://en.wikipedia.org/wiki/Perdana_Botanical_Gardens"
+},
+"wd-Q7228097": {
+"text": "The bridge is often said to have been the longest in the world at 3.2 km when it was completed in 1634.",
+"page": "https://en.wikipedia.org/wiki/Ponte_Conde_de_Linhares"
+},
+"wd-Q189503": {
+"text": "Measuring 7.6 ha in area, it is the largest square in the city.",
+"page": "https://en.wikipedia.org/wiki/Place_de_la_Concorde"
+},
+"wd-Q820892": {
+"text": "Built for the 1900 Exposition Universelle, it now houses the City of Paris Museum of Fine Arts.",
+"page": "https://en.wikipedia.org/wiki/Petit_Palais"
+},
+"wd-Q390418": {
+"text": "The Pont Alexandre III is a deck arch bridge that spans the Seine in Paris.",
+"page": "https://en.wikipedia.org/wiki/Pont_Alexandre_III"
+},
+"wd-Q335277": {
+"text": "The Pont Neuf is the oldest standing bridge across the river Seine in Paris, France.",
+"page": "https://en.wikipedia.org/wiki/Pont_Neuf"
+},
+"wd-Q778784": {
+"text": "The square straddles three arrondissements of Paris, namely the 4th, 11th and 12th.",
+"page": "https://en.wikipedia.org/wiki/Place_de_la_Bastille"
+},
+"wd-Q643520": {
+"text": "It is the starting point of the Rue de la Paix.",
+"page": "https://en.wikipedia.org/wiki/Place_Vend%C3%B4me"
+},
+"wd-Q390243": {
+"text": "The Place Charles de Gaulle, historically known as the Place de l'Étoile, is a large road junction in Paris, France, the meeting point of twelve straight avenues including the Champs-Élysées.",
+"page": "https://en.wikipedia.org/wiki/Place_Charles_de_Gaulle"
+},
+"wd-Q898629": {
+"text": "The Place des Vosges, originally the Place Royale, is the oldest planned square in Paris, just before the Place Dauphine.",
+"page": "https://en.wikipedia.org/wiki/Place_des_Vosges"
+},
+"wd-Q463400": {
+"text": "It is built on the site of the 1st century AD Stadium of Domitian and follows the form of the open space of the stadium in an elongated oval.",
+"page": "https://en.wikipedia.org/wiki/Piazza_Navona"
+},
+"wd-Q15124814": {
+"text": "The Piazza di Spagna is a square in the centre of Rome, the capital of Italy.",
+"page": "https://en.wikipedia.org/wiki/Piazza_di_Spagna"
+},
+"wd-Q824997": {
+"text": "Piazza del Popolo is a large urban square in Rome.",
+"page": "https://en.wikipedia.org/wiki/Piazza_del_Popolo"
+},
+"wd-Q874832": {
+"text": "It takes its name from the Palazzo Venezia, built by the Venetian Cardinal, Pietro Barbo alongside the church of Saint Mark, the patron saint of Venice.",
+"page": "https://en.wikipedia.org/wiki/Piazza_Venezia"
+},
+"wd-Q3078303": {
+"text": "Conceived in 2006, it is the only museum of its kind in the world, exploring the history of Peranakan cultures in Singapore as well as other Peranakan communities in Southeast Asia.",
+"page": "https://en.wikipedia.org/wiki/Peranakan_Museum"
+},
+"wd-Q1853707": {
+"text": "The Amsterdam Sephardic community was one of the largest and richest Jewish communities in Europe during the Dutch Golden Age, and their very large synagogue reflected this.",
+"page": "https://en.wikipedia.org/wiki/Portuguese_Synagogue_(Amsterdam)"
+},
+"wd-Q1092231": {
+"text": "The bridge has a main span of 300 metres, and was one of the world's largest asymmetrical cable-stayed bridges at the time of its completion.",
+"page": "https://en.wikipedia.org/wiki/Rama_VIII_Bridge"
+},
+"wd-Q1813523": {
+"text": "It was the first cable-stayed bridge in Thailand and had the second-longest cable-stayed span in the world when it opened in 1987.",
+"page": "https://en.wikipedia.org/wiki/Rama_IX_Bridge"
+},
+"wd-Q648038": {
+"text": "Pratunam Market is one of Bangkok's major markets, and is Thailand's largest clothing market.",
+"page": "https://en.wikipedia.org/wiki/Pratunam_Market"
+},
+"wd-Q1028566": {
+"text": "Pura Taman Ayun is a compound of Balinese temple and garden located in Mengwi district in Badung Regency, Bali, Indonesia.",
+"page": "https://en.wikipedia.org/wiki/Pura_Taman_Ayun"
+},
+"wd-Q48730124": {
+"text": "The pura is known for its bare red brick architecture, reminiscent of the architecture of the 13th-century Majapahit Kingdom, hence the name.",
+"page": "https://en.wikipedia.org/wiki/Pura_Maospahit"
+},
+"wd-Q7273006": {
+"text": "The domes were originally overlaid with blue and green tiles, of which only a few pieces now remain.",
+"page": "https://en.wikipedia.org/wiki/Qutb_Shahi_tombs"
+},
+"wd-Q95720868": {
+"text": "Raj Mahal is the palace of the erstwhile Maharaja of Jaipur in Jaipur, Rajasthan.",
+"page": "https://en.wikipedia.org/wiki/Raj_Mahal"
+},
+"wd-Q2770471": {
+"text": "Ram Niwas Garden is a garden situated in Jaipur city in Indian state of Rajasthan, built by Maharaja Sawai Ram Singh of Jaipur in 1868.",
+"page": "https://en.wikipedia.org/wiki/Ram_Niwas_Garden"
+},
+"wd-Q3348756": {
+"text": "Another famous institution, the IIM Mumbai erstwhile known as National Institute of Industrial Engineering, is also located close to the lake.",
+"page": "https://en.wikipedia.org/wiki/Powai_Lake"
+},
+"wd-Q7285587": {
+"text": "The tower is part of The Victorian and Art Deco Ensemble of Mumbai, which was added to the list of World Heritage Sites in 2018.",
+"page": "https://en.wikipedia.org/wiki/Rajabai_Clock_Tower"
+},
+"wd-Q45957": {
+"text": "The Red Fort is a historic Mughal fort located in the Old Delhi area of Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Red_Fort"
+},
+"wd-Q1074330": {
+"text": "The Qutb Minar complex are monuments and buildings from the Delhi Sultanate at Mehrauli in Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+},
+"wd-Q619713": {
+"text": "Pradhanmantri Sangrahalaya or the Prime Ministers' Museum and Library, is a public museum and library in the Teen Murti Bhavan complex in New Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Prime_Ministers%27_Museum_and_Library"
+},
+"wd-Q125157": {
+"text": "The Queensboro, officially the Ed Koch Queensboro Bridge, but known by locals by one of two other names depending on the side, is a cantilever bridge over the East River in New York City.",
+"page": "https://en.wikipedia.org/wiki/Queensboro_Bridge"
+},
+"wd-Q1049632": {
+"text": "Prospect Park is the second-largest public park in Brooklyn, behind Marine Park.",
+"page": "https://en.wikipedia.org/wiki/Prospect_Park_(Brooklyn)"
+},
+"wd-Q1127325": {
+"text": "It was an economically and strategically important bridge in the era of the Roman Empire and was the site of the famous Battle of the Milvian Bridge in 312 AD, which led to the imperial rule of Constantine.",
+"page": "https://en.wikipedia.org/wiki/Ponte_Milvio"
+},
+"wd-Q54518": {
+"text": "The domes were built by Ritchie Brothers, a steel and metal company that also built trains, trams and farm equipment.",
+"page": "https://en.wikipedia.org/wiki/Queen_Victoria_Building"
+},
+"wd-Q1046736": {
+"text": "The Rainbow Bridge is a suspension bridge crossing northern Tokyo Bay between Shibaura Pier and the Odaiba waterfront development in Minato, Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)"
+},
+"rmm-ramanathaswamy": {
+"text": "The temple has the longest corridor among all the Hindu temples of India.",
+"page": "https://en.wikipedia.org/wiki/Ramanathaswamy_Temple"
+},
+"wd-Q190804": {
+"text": "In 2013 and 2014, it was the most visited museum in the Netherlands with record numbers of 2.2 million and 2.47 million visitors.",
+"page": "https://en.wikipedia.org/wiki/Rijksmuseum"
+},
+"wd-Q1056152": {
+"text": "The Royal Palace of Amsterdam in Amsterdam is one of three palaces in the Netherlands which are at the disposal of the monarch by Act of Parliament.",
+"page": "https://en.wikipedia.org/wiki/Royal_Palace_of_Amsterdam"
+},
+"wd-Q277316": {
+"text": "The house was built around 1606 and was renovated around 1627, probably under the supervision of Jacob van Campen.",
+"page": "https://en.wikipedia.org/wiki/Rembrandt_House_Museum"
+},
+"wd-Q1579642": {
+"text": "Rembrandtplein is a major square in central Amsterdam, Netherlands, named after Rembrandt van Rijn who owned a house nearby from 1639 to 1656.",
+"page": "https://en.wikipedia.org/wiki/Rembrandtplein"
+},
+"wd-Q48435": {
+"text": "Designed by the Spanish architect Antoni Gaudí, it is the tallest church in the world.",
+"page": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+},
+"wd-Q1519964": {
+"text": "The plaza hosts many restaurants and some of the city's most famous nightclubs, including Sidecar, Jamboree, Karma and the historic and reinvented speakeasy cocktail bar Nou Pipa Club.",
+"page": "https://en.wikipedia.org/wiki/Royal_Square_(Barcelona)"
+},
+"wd-Q90801": {
+"text": "Rumelihisarı or Boğazkesen Fortress is a medieval Ottoman fortress located in Istanbul, Turkey, on a series of hills on the European banks of the Bosphorus.",
+"page": "https://en.wikipedia.org/wiki/Rumelihisar%C4%B1"
+},
+"wd-Q1137511": {
+"text": "The mosque is noted for the many different designs of İznik tiles that cover almost every vertical surface both in the interior and under the entrance porch.",
+"page": "https://en.wikipedia.org/wiki/R%C3%BCstem_Pasha_Mosque"
+},
+"wd-Q3407638": {
+"text": "The Saidina Abu Bakar As Siddiq Mosque is a prominent mosque in Bangsar, Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Saidina_Abu_Bakar_As_Siddiq_Mosque"
+},
+"wd-Q587371": {
+"text": "The temple and its gardens are listed as one of the Historic Monuments of Ancient Kyoto, and as a UNESCO World Heritage Site.",
+"page": "https://en.wikipedia.org/wiki/Ry%C5%8Dan-ji"
+},
+"wd-Q1516753": {
+"text": "In 1994, Saihō-ji was registered as a UNESCO World Heritage Site, as part of the \"Historic Monuments of Ancient Kyoto\".",
+"page": "https://en.wikipedia.org/wiki/Saih%C5%8D-ji_(Kyoto)"
+},
+"wd-Q192988": {
+"text": "The observatory was commissioned in 1675 by King Charles II, with the foundation stone being laid on 10 August.",
+"page": "https://en.wikipedia.org/wiki/Royal_Observatory,_Greenwich"
+},
+"wd-Q55018": {
+"text": "The Royal Opera House is a theatre in Covent Garden, central London.",
+"page": "https://en.wikipedia.org/wiki/Royal_Opera_House"
+},
+"wd-Q739341": {
+"text": "The park was designed by John Nash and James and Decimus Burton.",
+"page": "https://en.wikipedia.org/wiki/Regent%27s_Park"
+},
+"wd-Q270920": {
+"text": "The Royal Academy of Arts is an art institution based in Burlington House in Piccadilly, London, England.",
+"page": "https://en.wikipedia.org/wiki/Royal_Academy_of_Arts"
+},
+"wd-Q1089554": {
+"text": "The Cathedral of the Sacred Heart is a Catholic cathedral belonging to the Latin Rite and one of the oldest church buildings in New Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Sacred_Heart_Cathedral,_New_Delhi"
+},
+"wd-Q11277": {
+"text": "The 14 original Art Deco buildings, commissioned by the Rockefeller family, span the area between Fifth Avenue and Sixth Avenue, split by a large sunken square and a private street called Rockefeller Plaza.",
+"page": "https://en.wikipedia.org/wiki/Rockefeller_Center"
+},
+"wd-Q28785": {
+"text": "It is the second most popular tourist destination in the capital after the Eiffel Tower.",
+"page": "https://en.wikipedia.org/wiki/Sacr%C3%A9-C%C5%93ur,_Paris"
+},
+"wd-Q180212": {
+"text": "Many of the oldest and most important structures of the ancient city were located on or near the Forum.",
+"page": "https://en.wikipedia.org/wiki/Roman_Forum"
+},
+"wd-Q54489": {
+"text": "Its position on Sydney Harbour, the Sydney Opera House and the large public parklands of The Domain ensure it is one of the most visited attractions in Sydney.",
+"page": "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney"
+},
+"wd-Q767544": {
+"text": "Sanam Luang, officially Thong Sanam Luang, is a 74.5 rai open field and public square in front of Wat Phra Kaew and the Grand Palace, Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Sanam_Luang"
+},
+"wd-Q908802": {
+"text": "Santa Maria del Mar is a church in the Ribera district of Barcelona, Catalonia, Spain, built between 1329 and 1383 at the height of Principality of Catalonia's maritime and mercantile preeminence.",
+"page": "https://en.wikipedia.org/wiki/Santa_Maria_del_Mar,_Barcelona"
+},
+"wd-Q2293331": {
+"text": "Santa Maria del Pi is a 15th-century Gothic church in Barcelona, Catalonia, Spain.",
+"page": "https://en.wikipedia.org/wiki/Santa_Maria_del_Pi,_Barcelona"
+},
+"wd-Q2942382": {
+"text": "Originally a parish church, it was destroyed in the fighting of the Spanish Civil War in the 1930s, and only the bell tower remained.",
+"page": "https://en.wikipedia.org/wiki/Sant_Feliu_de_Llobregat_Cathedral"
+},
+"wd-Q1789991": {
+"text": "Sanur is a coastal stretch of beach east of Denpasar in southeast Bali, which has grown into a little town in its own right.",
+"page": "https://en.wikipedia.org/wiki/Sanur,_Bali"
+},
+"wd-Q1864572": {
+"text": "Originally a private art collection of the Salar Jung family, it was endowed to the nation after the death of Salar Jung III. It was inaugurated on 16 December 1951.",
+"page": "https://en.wikipedia.org/wiki/Salar_Jung_Museum"
+},
+"wd-Q24931166": {
+"text": "Shri Digamber Jain Atishya Kshetra Mandir, Sanghiji is an ancient Jain Temple in Sanganer, Rajasthan made of red stone.",
+"page": "https://en.wikipedia.org/wiki/Sanghiji"
+},
+"wd-Q653319": {
+"text": "The temple was founded in 1164 by Taira no Kiyomori for the cloistered Emperor Go-Shirakawa.",
+"page": "https://en.wikipedia.org/wiki/Sanj%C5%ABsangen-d%C5%8D"
+},
+"wd-Q674773": {
+"text": "It was founded in 1857 and is one of the city's major tourist attractions, recording 2,640,417 visits in 2025.",
+"page": "https://en.wikipedia.org/wiki/Science_Museum,_London"
+},
+"wd-Q2942482": {
+"text": "It is part of the World Heritage Site, Churches and convents of Goa located in Old Goa, India.",
+"page": "https://en.wikipedia.org/wiki/Se_Cathedral"
+},
+"wd-Q2983675": {
+"text": "The only vestige of the original college and of the collegiate church consecrated on 25 January 1543 is the Gate of the College of St. Paul, that can be seen south of St. Cajetan's church.",
+"page": "https://en.wikipedia.org/wiki/Saint_Paul%27s_College,_Goa"
+},
+"wd-Q7421143": {
+"text": "Saptakoteshwar Temple is a Hindu temple, dedicated to Lord Shiva at Narve in Goa, India, is considered to be one of the six great sites of temples of Shiva in the Konkan area.",
+"page": "https://en.wikipedia.org/wiki/Saptakoteshwar_Temple"
+},
+"wd-Q334186": {
+"text": "It is considered the oldest existing church in Paris.",
+"page": "https://en.wikipedia.org/wiki/Saint-Germain-des-Pr%C3%A9s_(church)"
+},
+"wd-Q186282": {
+"text": "The largest Marian church in Rome, it is regarded as the first Marian sanctuary and the mother of all Marian shrines.",
+"page": "https://en.wikipedia.org/wiki/Santa_Maria_Maggiore"
+},
+"wd-Q542070": {
+"text": "San Pietro in Vincoli is a Roman Catholic titular church and minor basilica in Rome, Italy.",
+"page": "https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli"
+},
+"wd-Q281330": {
+"text": "In the 3rd century AD it was superseded by the construction of the larger Aurelian Walls as the city of Rome grew beyond the boundary of the Servian Wall.",
+"page": "https://en.wikipedia.org/wiki/Servian_Wall"
+},
+"wd-Q823685": {
+"text": "Santa Maria sopra Minerva is a minor basilica church and one of the major churches of the Dominican order in Rome, Italy.",
+"page": "https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva"
+},
+"wd-Q2591764": {
+"text": "The aquarium features themed zones, including Jurassic Seas, Discovery Rockpool, Shark Walk, and the world's largest Great Barrier Reef display.",
+"page": "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium"
+},
+"wd-Q615183": {
+"text": "It is Tokyo's oldest established temple and one of its most significant.",
+"page": "https://en.wikipedia.org/wiki/Sens%C5%8D-ji"
+},
+"cok-santa-cruz": {
+"text": "Originally built by the Portuguese in 1505 after securing the permission of the King of Cochin, it was elevated to a cathedral by Pope Paul IV in 1558.",
+"page": "https://en.wikipedia.org/wiki/Santa_Cruz_Cathedral_Basilica,_Kochi"
+},
+"wd-Q3329876": {
+"text": "It had 675,000 visitors in 2015, making it one of the most visited museums in the Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Sexmuseum_Amsterdam"
+},
+"wd-Q972334": {
+"text": "It is one of the largest malls in Thailand, along with Iconsiam.",
+"page": "https://en.wikipedia.org/wiki/Siam_Paragon"
+},
+"wd-Q7573247": {
+"text": "It is also known as the Mosque of the Moors, due to its unique Moorish Revival architectural style and is said to be one-of-its-kind in India.",
+"page": "https://en.wikipedia.org/wiki/Spanish_Mosque"
+},
+"wd-Q668641": {
+"text": "Located in the Eminönü quarter of the Fatih district, it is the most famous covered shopping complex after the Grand Bazaar.",
+"page": "https://en.wikipedia.org/wiki/Spice_Bazaar"
+},
+"wd-Q1572472": {
+"text": "The mosque is noted for the fine quality of the Iznik tiles that decorate the interior walls.",
+"page": "https://en.wikipedia.org/wiki/Sokollu_Mehmed_Pasha_Mosque,_Kad%C4%B1rga"
+},
+"wd-Q7530898": {
+"text": "Sisodia Rani Garden and Palace is a garden also known for its Rajput architecture garden 6 kilometres from Jaipur city in of Rajasthan state in India.",
+"page": "https://en.wikipedia.org/wiki/Sisodiya_Rani_Bagh"
+},
+"wd-Q7496623": {
+"text": "Shila Devi is the famous idol of Durga.",
+"page": "https://en.wikipedia.org/wiki/Shila_Devi"
+},
+"wd-Q701620": {
+"text": "It is one of the oldest Shinto shrines in Japan and is one of the seventeen Historic Monuments of Ancient Kyoto which have been designated by UNESCO as a World Heritage Site.",
+"page": "https://en.wikipedia.org/wiki/Shimogamo_Shrine"
+},
+"wd-Q13115097": {
+"text": "It is one of the most popular Hindu temples in Mumbai.",
+"page": "https://en.wikipedia.org/wiki/Siddhivinayak_Temple,_Mumbai"
+},
+"wd-Q12069185": {
+"text": "Siri Fort, in the city of Delhi, was built during the rule of Alauddin Khalji, second ruler of Khalji Dynasty, of Delhi Sultanate to defend the city from the onslaught of the Mongols.",
+"page": "https://en.wikipedia.org/wiki/Siri_Fort"
+},
+"wd-Q201469": {
+"text": "It hosts a permanent collection of Impressionist, Post-Impressionist, early Modern and contemporary art and also features special exhibitions throughout the year.",
+"page": "https://en.wikipedia.org/wiki/Solomon_R._Guggenheim_Museum"
+},
+"wd-Q109873": {
+"text": "Traffic runs northbound, or uptown, on the avenue.",
+"page": "https://en.wikipedia.org/wiki/Sixth_Avenue"
+},
+"wd-Q7489022": {
+"text": "Shri Shantadurga Temple is a Hindu temple, located 30 km from Panaji at the foothill of Kavalem village in Ponda Taluka, Goa, India.",
+"page": "https://en.wikipedia.org/wiki/Shanta_Durga_Temple"
+},
+"wd-Q2943": {
+"text": "Originally known as the Cappella Magna, it takes its name from Pope Sixtus IV, who had it built between 1473 and 1481.",
+"page": "https://en.wikipedia.org/wiki/Sistine_Chapel"
+},
+"wd-Q848072": {
+"text": "The stairway was designed by the architects Francesco de Sanctis and Alessandro Specchi.",
+"page": "https://en.wikipedia.org/wiki/Spanish_Steps"
+},
+"wd-Q3046409": {
+"text": "It is one of three gardens, and the only tropical garden, to be honoured as a UNESCO World Heritage Site.",
+"page": "https://en.wikipedia.org/wiki/Singapore_Botanic_Gardens"
+},
+"wd-Q752407": {
+"text": "The Flyer has an overall height of 165 metres, making it the world's tallest Ferris wheel upon completion.",
+"page": "https://en.wikipedia.org/wiki/Singapore_Flyer"
+},
+"wd-Q2709506": {
+"text": "Opened in 1973, the zoo was built at a cost of $9 million that was granted by the government of Singapore.",
+"page": "https://en.wikipedia.org/wiki/Singapore_Zoo"
+},
+"wd-Q2032637": {
+"text": "It is the first fully dedicated contemporary visual arts museum in Singapore with public collections by local and Southeast artists.",
+"page": "https://en.wikipedia.org/wiki/Singapore_Art_Museum"
+},
+"wd-Q776863": {
+"text": "Shinjuku Gyo-en or Shinjuku Gyoen National Garden is a large public garden in Shinjuku and Shibuya, Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/Shinjuku_Gyo-en"
+},
+"wd-Q6761807": {
+"text": "It was built in 1879 by Vaithi Padayatchi, a Tamil Hindu immigrant.",
+"page": "https://en.wikipedia.org/wiki/Sri_Maha_Mariamman_Temple,_Bangkok"
+},
+"wd-Q7588004": {
+"text": "St. Francis Xavier's Cathedral is the cathedral of the Roman Catholic Archdiocese of Bangalore in India.",
+"page": "https://en.wikipedia.org/wiki/St._Francis_Xavier%27s_Cathedral,_Bengaluru"
+},
+"wd-Q29075893": {
+"text": "The church is located at Kochchikade, Kotahena, Colombo 13, and is dedicated to Saint Anthony of Padua.",
+"page": "https://en.wikipedia.org/wiki/St._Anthony%27s_Shrine,_Kochchikade"
+},
+"wd-Q4426067": {
+"text": "It traces its origins to a small structure for worship built during the Dutch occupation.",
+"page": "https://en.wikipedia.org/wiki/St._Lucia%27s_Cathedral"
+},
+"wd-Q4704598": {
+"text": "St Joseph's Cathedral is a Roman Catholic Cathedral in Hyderabad, India.",
+"page": "https://en.wikipedia.org/wiki/St_Joseph%27s_Cathedral,_Hyderabad"
+},
+"wd-Q1346546": {
+"text": "The Patriarchal Cathedral Church of St. George is the principal Eastern Orthodox cathedral located in Istanbul, Turkey, formerly Constantinople.",
+"page": "https://en.wikipedia.org/wiki/St._George%27s_Cathedral,_Istanbul"
+},
+"wd-Q5552448": {
+"text": "The building is known for its whitewashed exterior and twin spires at the west front.",
+"page": "https://en.wikipedia.org/wiki/St._John%27s_Cathedral_(Kuala_Lumpur)"
+},
+"wd-Q7586152": {
+"text": "The Sri Maha Mariamman Temple, or Sri Mahamariamman Temple, is the oldest Hindu temple in Kuala Lumpur, Malaysia.",
+"page": "https://en.wikipedia.org/wiki/Sri_Maha_Mariamman_Temple,_Kuala_Lumpur"
+},
+"wd-Q173882": {
+"text": "Its dedication in honour of Paul the Apostle dates back to the original cathedral church on this site, founded in AD 604.",
+"page": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral"
+},
+"wd-Q272162": {
+"text": "St James's Palace is a royal palace in London, England.",
+"page": "https://en.wikipedia.org/wiki/St_James%27s_Palace"
+},
+"wd-Q216914": {
+"text": "A Royal Park, it is at the southernmost end of the St James's area, which was named after a once isolated medieval hospital dedicated to St James the Less, later the site of St James's Palace.",
+"page": "https://en.wikipedia.org/wiki/St_James%27s_Park"
+},
+"wd-Q2985087": {
+"text": "The building, which was built in 1836 for James Skinner, is one of the oldest churches in the city.",
+"page": "https://en.wikipedia.org/wiki/St._James%27_Church,_Delhi"
+},
+"wd-Q20053751": {
+"text": "The church was completed in 1661 and is part of the World Heritage Site, Churches and convents of Goa.",
+"page": "https://en.wikipedia.org/wiki/St._Cajetan_Church"
+},
+"wd-Q2428845": {
+"text": "The Sri Mariamman Temple is Singapore's first and oldest Hindu temple.",
+"page": "https://en.wikipedia.org/wiki/Sri_Mariamman_Temple,_Singapore"
+},
+"wd-Q168806": {
+"text": "Saint Andrew's Cathedral is an Anglican cathedral in Singapore.",
+"page": "https://en.wikipedia.org/wiki/St_Andrew%27s_Cathedral,_Singapore"
+},
+"wd-Q3536077": {
+"text": "Sri Srinivasa Perumal Temple or Sri Perumal Temple is one of the oldest temples in Singapore.",
+"page": "https://en.wikipedia.org/wiki/Sri_Srinivasa_Perumal_Temple"
+},
+"wd-Q971514": {
+"text": "The cathedral is dedicated to the Blessed Virgin Mary under the venerated title of “Our Lady, Help of Christians\" and Patroness of Australia.",
+"page": "https://en.wikipedia.org/wiki/St_Mary%27s_Cathedral,_Sydney"
+},
+"wd-Q648182": {
+"text": "The building is the oldest church extant in Sydney's inner city region.",
+"page": "https://en.wikipedia.org/wiki/St_James%27_Church,_Sydney"
+},
+"wd-Q1088015": {
+"text": "St Andrew's Cathedral is a cathedral church of the Anglican Diocese of Sydney in the Anglican Church of Australia.",
+"page": "https://en.wikipedia.org/wiki/St_Andrew%27s_Cathedral,_Sydney"
+},
+"wd-Q1193480": {
+"text": "St. Mary's Cathedral is the seat of the Roman Catholic Archdiocese of Tokyo.",
+"page": "https://en.wikipedia.org/wiki/St._Mary%27s_Cathedral,_Tokyo"
+},
+"wd-Q9141": {
+"text": "It was commissioned in 1631 by the fifth Mughal emperor, Shah Jahan, to house the tomb of his late wife, Mumtaz Mahal; it also houses the tomb of Shah Jahan himself.",
+"page": "https://en.wikipedia.org/wiki/Taj_Mahal"
+},
+"wd-Q924335": {
+"text": "The 19th-century building was designed by Adriaan Willem Weissman.",
+"page": "https://en.wikipedia.org/wiki/Stedelijk_Museum_Amsterdam"
+},
+"wd-Q515253": {
+"text": "Tanah Lot is a rock formation off the Indonesian island of Bali.",
+"page": "https://en.wikipedia.org/wiki/Tanah_Lot"
+},
+"wd-Q178643": {
+"text": "It is the largest Ottoman-era mosque in the city.",
+"page": "https://en.wikipedia.org/wiki/S%C3%BCleymaniye_Mosque"
+},
+"wd-Q736072": {
+"text": "Taksim Square, situated in Beyoğlu in the European part of Istanbul, Turkey, is a major tourist and leisure district famed for its restaurants, shops, and hotels.",
+"page": "https://en.wikipedia.org/wiki/Taksim_Square"
+},
+"wd-Q1898467": {
+"text": "St. Paul's Cathedral is a Church of North India cathedral of Anglican background in Kolkata, West Bengal, India, noted for its Gothic architecture and dedicated to Paul the Apostle.",
+"page": "https://en.wikipedia.org/wiki/St._Paul%27s_Cathedral,_Kolkata"
+},
+"wd-Q1306924": {
+"text": "Suria KLCC is a 6-storey shopping mall located at the foot of the Petronas Twin Towers.",
+"page": "https://en.wikipedia.org/wiki/Suria_KLCC"
+},
+"wd-Q1849858": {
+"text": "Inspired by Yogiji Maharaj and created by Pramukh Swami Maharaj, it was constructed by BAPS. It is the world's second-largest BAPS Hindu temple, following Akshardham, New Jersey, in the United States.",
+"page": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)"
+},
+"wd-Q16900897": {
+"text": "It was built by Mughal noble Roshan-ud-Daula, during the reign of Emperor Muhammad Shah.",
+"page": "https://en.wikipedia.org/wiki/Sunehri_Masjid_(Chandni_Chowk)"
+},
+"wd-Q9202": {
+"text": "The copper-clad statue, a gift to the United States from the people of France, was designed by French sculptor Frédéric Auguste Bartholdi, and its metal framework built by Gustave Eiffel.",
+"page": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+},
+"wd-Q624556": {
+"text": "Designed by James Renwick Jr., it is the largest Gothic Revival Catholic cathedral in North America.",
+"page": "https://en.wikipedia.org/wiki/St._Patrick%27s_Cathedral_(New_York_City)"
+},
+"wd-Q12512": {
+"text": "Construction of the present basilica began on 18 April 1506 and was completed on 18 November 1626.",
+"page": "https://en.wikipedia.org/wiki/St._Peter%27s_Basilica"
+},
+"wd-Q83425": {
+"text": "Gian Lorenzo Bernini designed the square almost 100 years later, including the massive Tuscan colonnades, four columns deep, which embrace visitors in \"the maternal arms of Mother Church\".",
+"page": "https://en.wikipedia.org/wiki/St._Peter%27s_Square"
+},
+"wd-Q1907146": {
+"text": "First built in 1826 and later rebuilt into its current form in 1932, the Sultan Mosque is one of the national monuments of Singapore and is considered to be the most well-known mosque in the country.",
+"page": "https://en.wikipedia.org/wiki/Sultan_Mosque"
+},
+"wd-Q45178": {
+"text": "Located on the foreshore of Sydney Harbour, it is widely regarded as one of the world's most famous and distinctive buildings, and a masterpiece of 20th-century architecture.",
+"page": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+},
+"wd-Q54495": {
+"text": "The view of the bridge, the harbour, and the nearby Sydney Opera House is widely regarded as an iconic image of Sydney, and of Australia itself.",
+"page": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+},
+"wd-Q7660067": {
+"text": "It was designed by William Weaver and Alexander Dawson and built from 1857 to 1859 by Charles Bingemann & Ebenezer Dewar.",
+"page": "https://en.wikipedia.org/wiki/Sydney_Observatory"
+},
+"wd-Q746452": {
+"text": "The Sydney Harbour National Park is an Australian national park comprising parts of Port Jackson, Sydney and its foreshores and various islands.",
+"page": "https://en.wikipedia.org/wiki/Sydney_Harbour_National_Park"
+},
+"wd-Q1641346": {
+"text": "Located in Sydney's central business district at 10 Macquarie Street, it is near many other famous Australian historical buildings including Hyde Park Barracks, St James' Church and Parliament House.",
+"page": "https://en.wikipedia.org/wiki/Sydney_Mint"
+},
+"wd-Q6133813": {
+"text": "Established in 1869 its collections date back to the Australian Subscription Library established in the colony of New South Wales in 1826.",
+"page": "https://en.wikipedia.org/wiki/State_Library_of_New_South_Wales"
+},
+"wd-Q1189293": {
+"text": "The construction of the church, dedicated to the Sacred Heart of Jesus, lasted from 1902 to 1961.",
+"page": "https://en.wikipedia.org/wiki/Temple_Expiatori_del_Sagrat_Cor"
+},
+"wd-Q4653501": {
+"text": "It is the oldest museum in Hyderabad.",
+"page": "https://en.wikipedia.org/wiki/Telangana_State_Archaeology_Museum"
+},
+"wd-Q849489": {
+"text": "It is famous for its outstanding Late Byzantine mosaics and frescos.",
+"page": "https://en.wikipedia.org/wiki/The_Chora"
+},
+"wd-Q3349172": {
+"text": "The mosque is named after Tipu Sultan, a famous ruler of Mysore.",
+"page": "https://en.wikipedia.org/wiki/Tipu_Sultan_Mosque"
+},
+"wd-Q2639733": {
+"text": "It is one of the largest temples in Southeast Asia.",
+"page": "https://en.wikipedia.org/wiki/Thean_Hou_Temple"
+},
+"wd-Q1759226": {
+"text": "In 1994, it was registered as a UNESCO World Heritage Site as part of the \"Historic Monuments of Ancient Kyoto\".",
+"page": "https://en.wikipedia.org/wiki/Tenry%C5%AB-ji"
+},
+"wd-Q193375": {
+"text": "In 2025, it had 4,514,266 visitors, making it the fourth most popular attraction and the most popular art gallery in the United Kingdom.",
+"page": "https://en.wikipedia.org/wiki/Tate_Modern"
+},
+"wd-Q18536": {
+"text": "Standing 309.6 metres high, The Shard is the tallest building in the United Kingdom and Western Europe; and the seventh-tallest building in Europe.",
+"page": "https://en.wikipedia.org/wiki/The_Shard"
+},
+"wd-Q3595320": {
+"text": "It was built by the British Raj and became the residence of the first Prime Minister of India, Jawaharlal Nehru, who stayed there for 16 years until his death on 27 May 1964.",
+"page": "https://en.wikipedia.org/wiki/Teen_Murti_Bhavan"
+},
+"wd-Q11259": {
+"text": "Times Square is one of the world's most visited tourist attractions, drawing an estimated 50 million visitors annually.",
+"page": "https://en.wikipedia.org/wiki/Times_Square"
+},
+"wd-Q13689": {
+"text": "The park contains attractions such as an early 19th-century fort named Castle Clinton; multiple monuments; and the SeaGlass Carousel.",
+"page": "https://en.wikipedia.org/wiki/The_Battery_(Manhattan)"
+},
+"wd-Q753791": {
+"text": "The Temple of Vesta housed Vesta's holy fire, which was a symbol of Rome's safety and prosperity.",
+"page": "https://en.wikipedia.org/wiki/Temple_of_Vesta"
+},
+"wd-Q843531": {
+"text": "The Istana houses the offices of the President and Prime Minister of Singapore and is a venue for state events and important official functions.",
+"page": "https://en.wikipedia.org/wiki/The_Istana"
+},
+"wd-Q2158122": {
+"text": "It is the oldest and most important temple of the Hokkien people in the country.",
+"page": "https://en.wikipedia.org/wiki/Thian_Hock_Keng_Temple"
+},
+"wd-Q1064813": {
+"text": "Taronga Zoo Sydney is a government-run public zoo located in Sydney, New South Wales, Australia, in the Lower North Shore suburb of Mosman, on the shores of Sydney Harbour.",
+"page": "https://en.wikipedia.org/wiki/Taronga_Zoo"
+},
+"wd-Q844407": {
+"text": "The Domain is a heritage-listed 34-hectare area of open space on the eastern fringe of the Sydney central business district, Australia.",
+"page": "https://en.wikipedia.org/wiki/The_Domain,_Sydney"
+},
+"wd-Q605492": {
+"text": "Tokyo Disneyland was the first Disney theme park to open outside the United States and the complex is the only Disney resort in the world not owned or operated by Disney Experiences in any capacity.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_Disney_Resort"
+},
+"wd-Q1362638": {
+"text": "The National Art Center, Tokyo is a museum in Roppongi, Minato, Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/The_National_Art_Center,_Tokyo"
+},
+"wd-Q1202341": {
+"text": "In 2024, Tokyo DisneySea hosted 12.4 million visitors, making it the seventh-most visited theme park in the world and the third-most visited in Japan.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_DisneySea"
+},
+"mdu-nayakkar-mahal": {
+"text": "It was built by Tirumala Nayaka, a king of the Madurai Nayak dynasty who ruled Madurai from 1623 to 1659, and was completed in 1636.",
+"page": "https://en.wikipedia.org/wiki/Thirumalai_Nayakkar_Mahal"
+},
+"wd-Q416646": {
+"text": "The tomb was built in 1605–1613 by his son, Jahangir and is situated on 119 acres of grounds in Sikandra, a suburb of Agra, Uttar Pradesh, India.",
+"page": "https://en.wikipedia.org/wiki/Tomb_of_Akbar"
+},
+"wd-Q7818627": {
+"text": "The tomb was built by her son Jahangir, in her memory between years 1623–1627 and is located in Agra's Sikandra suburb next to Akbar's tomb, in the direction of Mathura.",
+"page": "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani"
+},
+"wd-Q170495": {
+"text": "The Topkapı Palace or the Seraglio, is a large museum and library in the east of the Fatih district of Istanbul in Turkey.",
+"page": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace"
+},
+"wd-Q62378": {
+"text": "The White Tower, which gives the castle its name, was built by William the Conqueror in 1078 and was initially a resented symbol of oppression.",
+"page": "https://en.wikipedia.org/wiki/Tower_of_London"
+},
+"wd-Q83125": {
+"text": "It crosses the River Thames close to the Tower of London and is one of five London bridges owned and maintained by the City Bridge Foundation, a charitable trust founded in 1282.",
+"page": "https://en.wikipedia.org/wiki/Tower_Bridge"
+},
+"wd-Q129143": {
+"text": "Trafalgar Square is a public square in the City of Westminster in Central London.",
+"page": "https://en.wikipedia.org/wiki/Trafalgar_Square"
+},
+"wd-Q375624": {
+"text": "It was built in 1754 in the late Mughal Empire style for Nawab Safdarjung.",
+"page": "https://en.wikipedia.org/wiki/Tomb_of_Safdar_Jang"
+},
+"wd-Q7818610": {
+"text": "The Tomb of Ghiyas ud din Balban is located in Mehrauli Archaeological Park, Mehrauli, southern part of New Delhi, India.",
+"page": "https://en.wikipedia.org/wiki/Tomb_of_Balban"
+},
+"wd-Q4150017": {
+"text": "The tomb was built in 1562, and lies to the South-West of the Qutub Minar, Mehrauli, Delhi, immediately before one reaches the town of Mehrauli. it is now a protected monument by Archaeological Survey of India.",
+"page": "https://en.wikipedia.org/wiki/Tomb_of_Adham_Khan"
+},
+"wd-Q185382": {
+"text": "Standing 26.3 metres high and 49.15 metres wide, it is the largest Baroque fountain in the world and one of the most famous fountains in the world.",
+"page": "https://en.wikipedia.org/wiki/Trevi_Fountain"
+},
+"wd-Q192784": {
+"text": "Completed and dedicated on 12 May 113 AD, the freestanding column is most famous for its spiral bas relief, which depicts the wars between the Romans and Dacians.",
+"page": "https://en.wikipedia.org/wiki/Trajan%27s_Column"
+},
+"wd-Q211295": {
+"text": "Trajan's Forum was the last of the Imperial fora to be constructed in ancient Rome.",
+"page": "https://en.wikipedia.org/wiki/Trajan%27s_Forum"
+},
+"wd-Q57965": {
+"text": "Tokyo Skytree, a.k.a Tokyo Sky Tree, is a broadcasting and observation tower, located in Sumida, Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_Skytree"
+},
+"wd-Q183536": {
+"text": "At 332.9 meters, it was the tallest tower in Japan until the construction of Tokyo Skytree in 2012.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_Tower"
+},
+"wd-Q653433": {
+"text": "It is considered the oldest national museum and the largest art museum in Japan.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_National_Museum"
+},
+"wd-Q500681": {
+"text": "The 1.15-square-kilometer palace grounds and gardens are built on the site of the old Edo Castle.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace"
+},
+"wd-Q843997": {
+"text": "Tokyo Disneyland and its companion park, Tokyo DisneySea, are the only Disney parks in the world not owned or operated by the Walt Disney Company in any capacity.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_Disneyland"
+},
+"wd-Q1710283": {
+"text": "Originally built in 1938, the current building was completed in 2000.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_Mosque"
+},
+"wd-Q1359892": {
+"text": "Tokyo International Forum was built on the site of the Old City Hall, the former government headquarters which was relocated to the Tokyo Metropolitan Government Building in Nishi-Shinjuku.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_International_Forum"
+},
+"wd-Q864957": {
+"text": "The original building was replaced by one built in 1975 designed by modernist architect Kunio Maekawa.",
+"page": "https://en.wikipedia.org/wiki/Tokyo_Metropolitan_Art_Museum"
+},
+"wd-Q224124": {
+"text": "The museum contains the largest collection of Van Gogh's paintings and drawings in the world.",
+"page": "https://en.wikipedia.org/wiki/Van_Gogh_Museum"
+},
+"wd-Q2063737": {
+"text": "Victory Monument is a military monument in Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Victory_Monument_(Bangkok)"
+},
+"wd-Q525939": {
+"text": "The collection includes notable examples of Islamic calligraphy, tiles, and rugs as well as ethnographic displays on various cultures in Turkey, particularly nomad groups.",
+"page": "https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum"
+},
+"wd-Q1356352": {
+"text": "Possessing prominent features of the Indo-Saracenic architecture, it has evolved into one of the most popular attractions in the city.",
+"page": "https://en.wikipedia.org/wiki/Victoria_Memorial,_Kolkata"
+},
+"wd-Q1046403": {
+"text": "Founded in 796, Tō-ji Temple was one of the only three Buddhist temples allowed in the city at the time it became the capital of Japan.",
+"page": "https://en.wikipedia.org/wiki/T%C5%8D-ji"
+},
+"wd-Q2166743": {
+"text": "Tōfuku-ji is a Buddhist temple in Higashiyama-ku in Kyoto, Japan.",
+"page": "https://en.wikipedia.org/wiki/T%C5%8Dfuku-ji"
+},
+"wd-Q213322": {
+"text": "The Victoria and Albert Museum in the United Kingdom is the world's largest museum of applied arts, decorative arts and design, housing a permanent collection of over 2.8 million objects.",
+"page": "https://en.wikipedia.org/wiki/Victoria_and_Albert_Museum"
+},
+"wd-Q3630420": {
+"text": "It is stated to be the second largest lake in Mumbai and supplies part of the city's potable water.",
+"page": "https://en.wikipedia.org/wiki/Tulsi_Lake"
+},
+"wd-Q2511605": {
+"text": "Ghiyasuddin Tughluq also built the Qutub-Badarpur Road, which connected the new city to the Grand Trunk Road.",
+"page": "https://en.wikipedia.org/wiki/Tughlaqabad_Fort"
+},
+"wd-Q125673": {
+"text": "It is the only fixed crossing of the Narrows.",
+"page": "https://en.wikipedia.org/wiki/Verrazzano%E2%80%93Narrows_Bridge"
+},
+"wd-Q866896": {
+"text": "Trinity Church is a historic parish in the Episcopal Diocese of New York.",
+"page": "https://en.wikipedia.org/wiki/Trinity_Church_(Manhattan)"
+},
+"wd-Q717956": {
+"text": "Commissioned to celebrate the beginning of the Space Age, the Unisphere was conceived and constructed as the theme symbol of the World's Fair.",
+"page": "https://en.wikipedia.org/wiki/Unisphere"
+},
+"wd-Q110007": {
+"text": "Its name denotes that \"here was the union of the two principal thoroughfares of the island\".",
+"page": "https://en.wikipedia.org/wiki/Union_Square,_Manhattan"
+},
+"wd-Q1351288": {
+"text": "USS Intrepid, also known as The Fighting \"I\", is one of 24 Essex-class aircraft carriers built during World War II for the United States Navy.",
+"page": "https://en.wikipedia.org/wiki/USS_Intrepid_(CV-11)"
+},
+"wd-Q3553247": {
+"text": "Vagator Beach a beach in Bardez Taluka, in the state of Goa, India.",
+"page": "https://en.wikipedia.org/wiki/Vagator_Beach"
+},
+"wd-Q182955": {
+"text": "Pope Julius II founded the museums in the early 16th century.",
+"page": "https://en.wikipedia.org/wiki/Vatican_Museums"
+},
+"wd-Q506234": {
+"text": "Because of its great representative value, the entire Vittoriano is often called the Altare della Patria, although the latter constitutes only a part of the monument.",
+"page": "https://en.wikipedia.org/wiki/Victor_Emmanuel_II_Monument"
+},
+"wd-Q1186714": {
+"text": "It is the second Universal Studios theme park in Asia, the first being Universal Studios Japan in Osaka, and the only one in Southeast Asia.",
+"page": "https://en.wikipedia.org/wiki/Universal_Studios_Singapore"
+},
+"wd-Q746216": {
+"text": "In recent times the park and its attractions have drawn over ten million visitors a year, making it Japan's most popular city park.",
+"page": "https://en.wikipedia.org/wiki/Ueno_Park"
+},
+"wd-Q162722": {
+"text": "It is Japan's oldest zoo, opened on March 20, 1882.",
+"page": "https://en.wikipedia.org/wiki/Ueno_Zoo"
+},
+"wd-Q1131589": {
+"text": "The Wereldmuseum is one of the largest museums in Amsterdam.",
+"page": "https://en.wikipedia.org/wiki/Wereldmuseum_Amsterdam"
+},
+"wd-Q1419691": {
+"text": "The Vondelpark is a public urban park of 47 hectares in Amsterdam, Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Vondelpark"
+},
+"wd-Q724970": {
+"text": "Wat Arun is among the best known of Thailand's landmarks.",
+"page": "https://en.wikipedia.org/wiki/Wat_Arun"
+},
+"wd-Q1045876": {
+"text": "It houses the statue of the Emerald Buddha, which is venerated as the country's palladium.",
+"page": "https://en.wikipedia.org/wiki/Wat_Phra_Kaew"
+},
+"wd-Q1059910": {
+"text": "Wat Pho, also spelled Wat Po, is a Buddhist temple complex in the Phra Nakhon District, Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Wat_Pho"
+},
+"wd-Q2165719": {
+"text": "Wat Benchamabophit Dusitvanaram is a Buddhist temple located in the Dusit District of Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Wat_Benchamabophit"
+},
+"wd-Q1479428": {
+"text": "The Vimanmek Mansion is a former royal villa in Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Vimanmek_Mansion"
+},
+"wd-Q2166761": {
+"text": "The temple was originally called \"Wat Maha Sutthawat\" and was built in a grove of Combretum trees.",
+"page": "https://en.wikipedia.org/wiki/Wat_Suthat"
+},
+"wd-Q2063818": {
+"text": "Wat Saket Ratchawora Mahawihan, commonly known as Wat Saket, is a Buddhist temple in the Pom Prap Sattru Phai district of Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Wat_Saket"
+},
+"wd-Q1477699": {
+"text": "Wat Bowaniwet Wihan Ratchaworawihan is a major Buddhist temple in Phra Nakhon district, Bangkok, Thailand.",
+"page": "https://en.wikipedia.org/wiki/Wat_Bowonniwet_Vihara"
+},
+"wd-Q4921712": {
+"text": "Wat Paknam Bhasicharoen is a royal wat located in Phasi Charoen district, Bangkok, at the Chao Phraya River.",
+"page": "https://en.wikipedia.org/wiki/Wat_Paknam_Bhasicharoen"
+},
+"wd-Q1545430": {
+"text": "It is noted for its 32 metres high standing Buddha statue known as Luang Pho To or \"Phra Si Ariyamettrai\" that was erected on the inspiration of the still highly revered abbott Somdej Toh.",
+"page": "https://en.wikipedia.org/wiki/Wat_Intharawihan"
+},
+"wd-Q1111480": {
+"text": "During the rule of King Rama III, a viharn was built in the shape of a Chinese junk, giving the temple the nickname \"the boat temple\".",
+"page": "https://en.wikipedia.org/wiki/Wat_Yannawa"
+},
+"wd-Q1477677": {
+"text": "It is one of only six first-class royal temples of the ratchaworamahawihan grade in Thailand.",
+"page": "https://en.wikipedia.org/wiki/Wat_Mahathat_Yuwaratrangsarit"
+},
+"wd-Q4251312": {
+"text": "It was built by the British colonial administration and is the oldest and largest park of Colombo.",
+"page": "https://en.wikipedia.org/wiki/Viharamahadevi_Park"
+},
+"wd-Q2659361": {
+"text": "Wafi city is an urban development city in Dubai, United Arab Emirates.",
+"page": "https://en.wikipedia.org/wiki/Wafi_City"
+},
+"wd-Q1145433": {
+"text": "Opened in 1992, Vidyasagar Setu was the first and longest cable-stayed bridge in India at the time of its inauguration.",
+"page": "https://en.wikipedia.org/wiki/Vidyasagar_Setu"
+},
+"wd-Q501003": {
+"text": "Waterloo Bridge is a road and foot traffic bridge crossing the River Thames in London, between Blackfriars Bridge and Hungerford Bridge and Golden Jubilee Bridges.",
+"page": "https://en.wikipedia.org/wiki/Waterloo_Bridge"
+},
+"wd-Q7962402": {
+"text": "Walkeshwar Temple, also known as the, is an Ancient Hindu temple, dedicated to Lord Shiva located in Walkeshwar, near Malabar Hill neighbourhood, in South Mumbai precinct of the city of Mumbai, India.",
+"page": "https://en.wikipedia.org/wiki/Walkeshwar_Temple"
+},
+"wd-Q909592": {
+"text": "Many buildings have been built by New York University, while others have been converted from their former uses into academic and residential buildings.",
+"page": "https://en.wikipedia.org/wiki/Washington_Square_Park"
+},
+"wd-Q136661": {
+"text": "It is best known for its collection of historic windmills and wooden houses that were relocated here from the wider region north of Amsterdam for preservation.",
+"page": "https://en.wikipedia.org/wiki/Zaanse_Schans"
+},
+"wd-Q1130722": {
+"text": "The Westerkerk is a Reformed church within Dutch Protestant Calvinism in central Amsterdam, Netherlands.",
+"page": "https://en.wikipedia.org/wiki/Westerkerk"
+},
+"wd-Q16736534": {
+"text": "It is one of the most important Dutch colonial-era buildings in Sri Lanka and is one of the oldest Protestant churches still in use in the country.",
+"page": "https://en.wikipedia.org/wiki/Wolvendaal_Church"
+},
+"wd-Q200856": {
+"text": "The Wild Wadi Water Park is an outdoor water park in Dubai, United Arab Emirates.",
+"page": "https://en.wikipedia.org/wiki/Wild_Wadi_Water_Park"
+},
+"wd-Q644677": {
+"text": "It was commissioned by Suleiman the Magnificent as a memorial to his son Şehzade Mehmed who died in 1543.",
+"page": "https://en.wikipedia.org/wiki/%C5%9Eehzade_Mosque"
+},
+"wd-Q911734": {
+"text": "Yıldız Palace is a vast complex of former imperial Ottoman pavilions and villas in Beşiktaş, Istanbul, Turkey, built in the 19th and early 20th centuries.",
+"page": "https://en.wikipedia.org/wiki/Y%C4%B1ld%C4%B1z_Palace"
+},
+"wd-Q273225": {
+"text": "Çırağan Palace, a former Ottoman palace, is now a five-star hotel in the Kempinski Hotels chain.",
+"page": "https://en.wikipedia.org/wiki/%C3%87%C4%B1ra%C4%9Fan_Palace"
+},
+"wd-Q24907234": {
+"text": "World Trade Park is a shopping mall in Malviya Nagar, Jaipur, Rajasthan, India.",
+"page": "https://en.wikipedia.org/wiki/World_Trade_Park,_Jaipur"
+},
+"wd-Q692714": {
+"text": "The Yasaka shrine is dedicated to Susanoo in the tradition of the Gion faith as its chief kami, with his consort Kushinadahime on the east, and eight offspring deities on the west.",
+"page": "https://en.wikipedia.org/wiki/Yasaka_Shrine"
+},
+"wd-Q5933": {
+"text": "The church got its first large building from the 1040s, commissioned by King Edward the Confessor, who is buried inside.",
+"page": "https://en.wikipedia.org/wiki/Westminster_Abbey"
+},
+"wd-Q189960": {
+"text": "Westminster is the main settlement of the City of Westminster in Central London, England.",
+"page": "https://en.wikipedia.org/wiki/Westminster"
+},
+"wd-Q456960": {
+"text": "Westminster Bridge is a road-and-foot-traffic bridge crossing over the River Thames in London, linking Westminster on the west side and Lambeth on the east side.",
+"page": "https://en.wikipedia.org/wiki/Westminster_Bridge"
+},
+"wd-Q739364": {
+"text": "The largest Catholic church in the country, it is considered the mother church of the Catholic Church in England and Wales.",
+"page": "https://en.wikipedia.org/wiki/Westminster_Cathedral"
+},
+"wd-Q125068": {
+"text": "At 7,308 feet long, it was the longest suspension bridge span in the world until 1924.",
+"page": "https://en.wikipedia.org/wiki/Williamsburg_Bridge"
+},
+"wd-Q639791": {
+"text": "The institution was founded in 1930 by Gertrude Vanderbilt Whitney, a prominent American socialite, sculptor, and art patron after whom it is named.",
+"page": "https://en.wikipedia.org/wiki/Whitney_Museum_of_American_Art"
+},
+"wd-Q8074900": {
+"text": "The Zuari Bridge is a bridge between North Goa and South Goa, India.",
+"page": "https://en.wikipedia.org/wiki/Zuari_Bridge"
+},
+"wd-Q242803": {
+"text": "The Chinreisha building is a shrine built to inter the souls of all the people who died during World War II, regardless of their nationality.",
+"page": "https://en.wikipedia.org/wiki/Yasukuni_Shrine"
+},
+"wd-Q1204253": {
+"text": "Yoyogi Park is a park in Shibuya, Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/Yoyogi_Park"
+},
+"wd-Q11431452": {
+"text": "Yumenoshima Park is a sports park in Yumenoshima, Kōtō Ward, Tokyo, Japan.",
+"page": "https://en.wikipedia.org/wiki/Yumenoshima_Park"
+},
+"maa-fort-museum": {
+"text": "The fort currently houses the Tamil Nadu legislative assembly and other official buildings.",
+"page": "https://en.wikipedia.org/wiki/Fort_St._George"
+},
+"rmm-kalam-memorial": {
+"text": "A symbol of national integration, the memorial is an amalgamation of Mughal and Indian architecture.",
+"page": "https://en.wikipedia.org/wiki/Dr._A._P._J._Abdul_Kalam_Memorial"
+}
+}
+}

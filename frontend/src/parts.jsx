@@ -1,6 +1,6 @@
 import { Alert, Badge, Button, Group, Paper, Progress, Skeleton, Stack, Text, Title } from '@mantine/core'
 import { clock, dayName, rupees, shortDay } from './api.js'
-import { Icon, Photo } from './photos.jsx'
+import { citiesOf, Icon, Photo, useFamous } from './photos.jsx'
 
 export function Problem({ children, onRetry }) {
   return (
@@ -55,18 +55,17 @@ export function Ways({ ways }) {
         {legs.map(([leg, options]) => (
           <div key={leg}>
             <Title order={3} size="h5" mb={4}>{leg}</Title>
-            {options.some((o) => o.mode === 'flight') && !options.some((o) => o.mode === 'flight' && !o.via.length) && <Text size="sm" mb={4}>We know no direct flight, so these change planes.</Text>}
-            <Stack gap={6}>
+            <ul className="ways">
               {options.map((o) => (
-                <div key={o.mode + o.airports.join()}>
-                  <Text size="sm"><Text span fw={600}>{o.mode === 'bus' ? 'By road' : o.via.length ? `Via ${o.via.join(' and ')}` : 'Direct flight'}</Text><Text span display="block" size="md" className="num">About {hours(o.minutes)}</Text></Text>
-                  <Text size="sm" className="num">{rupees(o.price_low)} to {rupees(o.price_high)}</Text>
-                </div>
+                <li key={o.mode + o.airports.join()}>
+                  <span><b>{o.mode === 'bus' ? 'By road' : o.via.length ? `Via ${o.via.join(' and ')}` : 'Direct flight'}</b>{hours(o.minutes)}</span>
+                  <span className="num"><b>{rupees(o.price_low)}</b>to {rupees(o.price_high)}</span>
+                </li>
               ))}
-            </Stack>
+            </ul>
           </div>
         ))}
-        <Text size="xs" c="#3c5564">Estimated price for one person, one way. Payanam does not book anything.</Text>
+        <Text size="xs" c="#3c5564">Estimates for one person, one way.</Text>
       </Stack>
     </Card>
   )
@@ -77,12 +76,12 @@ export function Trust({ trust }) {
   return (
     <Card title="How sure is this plan?">
       <Stack gap="xs">
-        {trust.rows.map((r) => (
-          <div key={r.part + r.label}>
-            <Group gap="xs"><Text size="sm" fw={600}>{r.part}</Text><Badge size="sm" variant="default" tt="none">{r.label}</Badge>{r.cost > 0 && <Text size="sm" className="num">{rupees(r.cost)}</Text>}</Group>
-            <Text size="sm" c="#3c5564">{r.why}</Text>
-          </div>
-        ))}
+        <ul className="ways">
+          {trust.rows.map((r) => (
+            <li key={r.part + r.label}><span><b>{r.part}</b>{r.label}</span>{r.cost > 0 && <span className="num"><b>{rupees(r.cost)}</b></span>}</li>
+          ))}
+        </ul>
+        {[...new Set(trust.rows.map((r) => r.why))].map((w) => <Text key={w} size="sm" c="#3c5564">{w}.</Text>)}
         <Text size="sm">{trust.live_share ? `${trust.live_share}% of the travel and hotel cost is a live price.` : 'None of the prices are live, so check them before you decide.'}</Text>
       </Stack>
     </Card>
@@ -150,10 +149,34 @@ export function Glance({ overview }) {
   )
 }
 
+const FOOD = 'M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z'
+const BAG = 'M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2z'
+const Small = ({ d }) => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={d} /></svg>
+
+function Famous({ fact, eat, buy, city }) {
+  if (!fact && !eat && !buy) return null
+  return (
+    <div className="famous">
+      {fact && <p>{fact.text} <a href={fact.page} target="_blank" rel="noreferrer">Wikipedia</a></p>}
+      {(eat || buy) && (
+        <ul>
+          {eat && <li><Small d={FOOD} /><span><b>Try in {city}</b>{eat}</span></li>}
+          {buy && <li><Small d={BAG} /><span><b>Buy in {city}</b>{buy}</span></li>}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 export function Timeline({ items, changed = [], hit = [], linked = [], free = [], photos = {}, compact }) {
   // A hotel opens in the afternoon, but the traveller may get there later.
   const shown = (i) => items.filter((r) => i.type === 'hotel' && i.depends_on.includes(r.id) && ['planned', 'delayed'].includes(r.status) && r.end > i.start).at(0)?.end ?? i.start
   const utc = (i) => Date.parse(`${shown(i)}Z`) - (i.start_offset ?? 330) * 60000 + (i.type === 'hotel' ? 1 : 0)
+  const facts = useFamous(compact ? [] : citiesOf(items))
+  // Each visit gets the next idea of its city, and no idea is shown twice.
+  const turn = {}
+  const seen = {}
+  for (const i of [...items].sort((a, b) => utc(a) - utc(b))) if (i.type === 'activity' && ['planned', 'delayed'].includes(i.status)) turn[i.id] = seen[i.city] = (seen[i.city] ?? -1) + 1
   const days = Object.groupBy([...items].sort((a, b) => utc(a) - utc(b)), (i) => shown(i).slice(0, 10))
   for (const day of free) days[day] ??= []
   const all = Object.entries(days).sort(([a], [b]) => a.localeCompare(b))
@@ -178,6 +201,7 @@ export function Timeline({ items, changed = [], hit = [], linked = [], free = []
                     <Text size="sm" className="num">{describe(item)}</Text>
                     {marks}
                   </div>
+                  {item.type === 'activity' && !compact && !gone && facts[item.city] && <Famous city={item.city} fact={facts[item.city].places[item.place_id]} eat={facts[item.city].eat[turn[item.id]]} buy={facts[item.city].buy[turn[item.id]]} />}
                   <Text className="num cost" fw={500} ta="right">{item.cost ? rupees(item.cost) : ''}</Text>
                 </li>
               )

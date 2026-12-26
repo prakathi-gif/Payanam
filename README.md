@@ -4,7 +4,9 @@ Most AI planners make trips. Payanam repairs them when things go wrong.
 
 Payanam (Tamil for "journey") plans trips of 1 to 90 days between cities anywhere in the world, from a plain request. It shows direct flights, or the best routes with changes when there is none, typical hotel prices with real airline and hotel names to look up, and a day-by-day plan you can download as a PDF. You choose between two main plans, business class with a normal hotel, or normal tickets with a luxury hotel and good food, or the lowest price. It is for planning only and never books anything. If a flight is cancelled, a place closes or the weather turns, its agents make offers over one shared budget, and the system picks the valid fix that costs the traveller least. You always decide.
 
-> **Demo GIF:** not recorded yet. Follow [docs/DEMO.md](docs/DEMO.md) and put the file at `docs/demo.gif`.
+![Payanam plans a trip to Paris, then repairs it after a cancelled flight](docs/demo.gif)
+
+[Watch the demo as a video](docs/demo.mp4). It was recorded in replay mode, without the AI model, and has captions but no sound.
 
 ![The Payanam start page](docs/screenshots/1-ask.png)
 
@@ -109,6 +111,8 @@ When two fixes are almost equally good but give up different things, Payanam ask
 | Opening hours and fees | For the five home cities, from official pages where found, not yet verified by hand. Unknown everywhere else |
 | Airline names | Real, from the 2014 list, without airlines we know have closed. They may not fly that route now |
 | Hotel names and stars | Real, from OpenStreetMap. The price is a typical range for that level, not the price of that hotel |
+| Facts about each place | Real: one sentence from its Wikipedia article |
+| What to eat and buy in a city | Our own list of well-known things for 29 cities, not checked against a source |
 | Business class, first class and food costs | Our own assumptions: 3.5 times a normal flight, 2.5 times a normal train |
 
 ## Limitations
@@ -124,6 +128,7 @@ When two fixes are almost equally good but give up different things, Payanam ask
 - Visits are assumed to take 90 minutes, and city travel 20 km/h.
 - There is no food, accessibility or child-specific data. Payanam says so when you ask for it.
 - There is no login. The server listens only on your own computer.
+- Worldwide requests have been tested with the plain rules only, not with the Groq model.
 - Langfuse tracing, the Telegram bot and live AeroDataBox checks have not been tried with real accounts.
 - The TripTide data was not public when this was built, so its adapter is untested on real records.
 
@@ -133,6 +138,7 @@ When two fixes are almost equally good but give up different things, Payanam ask
 - [Weather data by Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We select daily values and add our own "bad weather" flag.
 - [Flight data by AeroDataBox](https://aerodatabox.com/)
 - Cities: [GeoNames](https://www.geonames.org/), CC BY 4.0. Flight links and airline names: [OpenFlights](https://openflights.org/data), ODbL. Sights: [Wikidata](https://www.wikidata.org/), CC0. Hotel names and roads (through [OSRM](https://project-osrm.org/)): data from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Price levels: [World Bank](https://data.worldbank.org/), CC BY 4.0. We select and shorten this data.
+- Facts about places: [Wikipedia](https://en.wikipedia.org/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), one sentence each with a link to the article. We remove text in brackets.
 - Photos: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own free licence. The author, licence and link are on the Credits page of the app and stored in `data/world/photos.json` and `frontend/src/ideas.json`. We resize and crop them. The start page photo is the Pamban Bridge by IM3847, CC BY-SA 4.0, and the screenshots above include these photos.
 - Fonts: Catamaran and Mukta Malar, SIL Open Font License. Icons: Google Material Icons, Apache 2.0.
 - The sources for each place are listed in [docs/CITY_DATA_CHECKLIST.md](docs/CITY_DATA_CHECKLIST.md)

@@ -1,0 +1,435 @@
+{
+ "Agra": {
+  "eat": [
+   "Petha, a soft pumpkin sweet",
+   "Bedai with jalebi",
+   "Mughlai curry",
+   "Dalmoth, a spicy snack"
+  ],
+  "buy": [
+   "Small marble Taj Mahal models",
+   "Marble inlay plates",
+   "Leather shoes",
+   "Bangles"
+  ]
+ },
+ "Amsterdam": {
+  "eat": [
+   "Stroopwafels",
+   "Dutch fries with mayonnaise",
+   "Poffertjes, small pancakes",
+   "Gouda cheese",
+   "Raw herring"
+  ],
+  "buy": [
+   "Tulip bulbs",
+   "Delft blue pottery",
+   "Wooden clogs",
+   "Dutch cheese"
+  ]
+ },
+ "Bangkok": {
+  "eat": [
+   "Pad thai",
+   "Mango sticky rice",
+   "Tom yum soup",
+   "Coconut ice cream",
+   "Thai iced tea"
+  ],
+  "buy": [
+   "Thai silk",
+   "Elephant print clothes",
+   "Wooden carvings",
+   "Herbal balms"
+  ]
+ },
+ "Barcelona": {
+  "eat": [
+   "Tapas",
+   "Paella",
+   "Churros with chocolate",
+   "Crema catalana",
+   "Bread with tomato"
+  ],
+  "buy": [
+   "Mosaic style ceramics",
+   "Espadrilles",
+   "Spanish hand fans",
+   "Turrón, a nut sweet"
+  ]
+ },
+ "Bengaluru": {
+  "eat": [
+   "Masala dosa",
+   "Filter coffee",
+   "Bisi bele bath",
+   "Mysore pak",
+   "Rava idli"
+  ],
+  "buy": [
+   "Mysore silk",
+   "Sandalwood soap",
+   "Channapatna wooden toys",
+   "Coffee powder"
+  ]
+ },
+ "Chennai": {
+  "eat": [
+   "Idli, sambar and chutney",
+   "Filter coffee",
+   "Sundal on the beach",
+   "Chettinad chicken",
+   "Murukku"
+  ],
+  "buy": [
+   "Kanchipuram silk sarees",
+   "Temple jewellery",
+   "Bronze statues",
+   "Fresh jasmine flowers"
+  ]
+ },
+ "Coimbatore": {
+  "eat": [
+   "Kongunadu chicken",
+   "Arisi paruppu sadam",
+   "Kalaan, a spicy mushroom snack",
+   "Ghee Mysore pak",
+   "Tender coconut water"
+  ],
+  "buy": [
+   "Cotton sarees",
+   "Kora silk cotton sarees",
+   "Mysore pak boxes",
+   "Nilgiri tea"
+  ]
+ },
+ "Colombo": {
+  "eat": [
+   "Kottu roti",
+   "Hoppers with egg",
+   "Rice and curry",
+   "Isso wade, prawn fritters",
+   "Ceylon tea"
+  ],
+  "buy": [
+   "Ceylon tea packets",
+   "Sapphires and gems",
+   "Batik cloth",
+   "Cinnamon"
+  ]
+ },
+ "Denpasar": {
+  "eat": [
+   "Babi guling, roast pork",
+   "Nasi campur",
+   "Satay lilit",
+   "Bebek betutu, slow cooked duck",
+   "Fresh coconut"
+  ],
+  "buy": [
+   "Batik sarongs",
+   "Silver bracelets",
+   "Wood carvings",
+   "Woven rattan bags"
+  ]
+ },
+ "Dubai": {
+  "eat": [
+   "Shawarma",
+   "Luqaimat, sweet dumplings",
+   "Camel milk ice cream",
+   "Dates",
+   "Arabic coffee"
+  ],
+  "buy": [
+   "Gold jewellery",
+   "Perfume oils, called attar",
+   "Saffron and spices",
+   "Pashmina shawls"
+  ]
+ },
+ "Hyderabad": {
+  "eat": [
+   "Hyderabadi biryani",
+   "Haleem",
+   "Irani chai with Osmania biscuits",
+   "Double ka meetha",
+   "Mirchi ka salan"
+  ],
+  "buy": [
+   "Lac bangles from Laad Bazaar",
+   "Pearls",
+   "Bidri metal work",
+   "Karachi Bakery fruit biscuits"
+  ]
+ },
+ "Istanbul": {
+  "eat": [
+   "Turkish delight",
+   "Baklava",
+   "Simit, a sesame bread ring",
+   "Döner kebab",
+   "Turkish tea"
+  ],
+  "buy": [
+   "Blue eye bead bracelets",
+   "Mosaic lamps",
+   "Turkish carpets",
+   "Spices"
+  ]
+ },
+ "Jaipur": {
+  "eat": [
+   "Dal baati churma",
+   "Pyaaz kachori",
+   "Ghewar",
+   "Laal maas, a spicy mutton curry",
+   "Kulfi"
+  ],
+  "buy": [
+   "Lac bangles",
+   "Blue pottery",
+   "Block printed cloth",
+   "Mojari shoes"
+  ]
+ },
+ "Kochi": {
+  "eat": [
+   "Karimeen pollichathu, spiced fish",
+   "Appam with stew",
+   "Banana chips",
+   "Puttu and kadala curry",
+   "Sulaimani tea"
+  ],
+  "buy": [
+   "Pepper and cardamom",
+   "Kathakali masks",
+   "Kerala kasavu sarees",
+   "Coir crafts"
+  ]
+ },
+ "Kolkata": {
+  "eat": [
+   "Rosogolla",
+   "Kathi rolls",
+   "Mishti doi",
+   "Puchka",
+   "Kolkata biryani"
+  ],
+  "buy": [
+   "Terracotta jewellery",
+   "Bengal cotton sarees",
+   "Darjeeling tea",
+   "Books from College Street"
+  ]
+ },
+ "Kuala Lumpur": {
+  "eat": [
+   "Nasi lemak",
+   "Satay",
+   "Roti canai",
+   "Cendol, an iced dessert",
+   "Teh tarik, pulled tea"
+  ],
+  "buy": [
+   "Batik cloth",
+   "Pewter gifts",
+   "Petronas Towers models",
+   "White coffee"
+  ]
+ },
+ "Kyoto": {
+  "eat": [
+   "Matcha ice cream",
+   "Yatsuhashi, a cinnamon sweet",
+   "Yudofu, hot tofu",
+   "Kaiseki, a many-course meal",
+   "Matcha tea"
+  ],
+  "buy": [
+   "Folding fans",
+   "Kiyomizu pottery",
+   "Matcha powder",
+   "Good luck charms from temples"
+  ]
+ },
+ "London": {
+  "eat": [
+   "Fish and chips",
+   "Afternoon tea with scones",
+   "Sunday roast",
+   "Pie and mash",
+   "Curry on Brick Lane"
+  ],
+  "buy": [
+   "English tea",
+   "Red bus and phone box models",
+   "Shortbread tins",
+   "Royal souvenirs"
+  ]
+ },
+ "Madurai": {
+  "eat": [
+   "Jigarthanda, a cold milk drink",
+   "Kari dosai",
+   "Paruthi paal, cotton seed milk",
+   "Bun parotta",
+   "Soft idli"
+  ],
+  "buy": [
+   "Sungudi cotton sarees",
+   "Madurai malli, jasmine flowers",
+   "Brass lamps",
+   "Bangles near the temple"
+  ]
+ },
+ "Mumbai": {
+  "eat": [
+   "Vada pav",
+   "Pav bhaji",
+   "Bhel puri",
+   "Bombay sandwich",
+   "Bun maska with Irani chai"
+  ],
+  "buy": [
+   "Fashion jewellery from Colaba Causeway",
+   "Kolhapuri sandals",
+   "Antiques from Chor Bazaar",
+   "Bollywood posters"
+  ]
+ },
+ "New Delhi": {
+  "eat": [
+   "Chole bhature",
+   "Paratha",
+   "Butter chicken",
+   "Chaat",
+   "Kulfi falooda"
+  ],
+  "buy": [
+   "Handicrafts from Dilli Haat",
+   "Bangles and bracelets",
+   "Spices",
+   "Pashmina shawls"
+  ]
+ },
+ "New York City": {
+  "eat": [
+   "Pizza by the slice",
+   "Bagels with cream cheese",
+   "Hot dogs from a street cart",
+   "Cheesecake",
+   "Pastrami sandwich"
+  ],
+  "buy": [
+   "I love NY T-shirts",
+   "Statue of Liberty models",
+   "Broadway souvenirs",
+   "Yankees caps"
+  ]
+ },
+ "Panjim": {
+  "eat": [
+   "Goan fish curry rice",
+   "Bebinca, a layered cake",
+   "Prawn balchão",
+   "Pork vindaloo",
+   "Chorizo pão"
+  ],
+  "buy": [
+   "Cashew nuts",
+   "Shell bracelets and crafts",
+   "Azulejo painted tiles",
+   "Goan spices"
+  ]
+ },
+ "Paris": {
+  "eat": [
+   "Croissants",
+   "Macarons",
+   "Crêpes",
+   "Onion soup",
+   "Fresh baguette with cheese"
+  ],
+  "buy": [
+   "Eiffel Tower keyrings",
+   "French perfume",
+   "Art prints from the Seine book stalls",
+   "Silk scarves"
+  ]
+ },
+ "Rameswaram": {
+  "eat": [
+   "Fresh seafood",
+   "Fish curry meals",
+   "Temple prasadam",
+   "Tender coconut water"
+  ],
+  "buy": [
+   "Conch shells",
+   "Shell bracelets and necklaces",
+   "Palm leaf crafts",
+   "Small temple pictures"
+  ]
+ },
+ "Rome": {
+  "eat": [
+   "Gelato",
+   "Cacio e pepe pasta",
+   "Supplì, fried rice balls",
+   "Pizza al taglio, sold by the slice",
+   "Maritozzo, a cream bun"
+  ],
+  "buy": [
+   "Leather goods",
+   "Rosaries and religious gifts",
+   "Small Colosseum models",
+   "Italian coffee"
+  ]
+ },
+ "Singapore": {
+  "eat": [
+   "Hainanese chicken rice",
+   "Chilli crab",
+   "Kaya toast",
+   "Laksa",
+   "Ice cream sandwich from a street cart"
+  ],
+  "buy": [
+   "Merlion souvenirs",
+   "Kaya jam",
+   "Bak kwa, a sweet dried meat",
+   "Orchid jewellery"
+  ]
+ },
+ "Sydney": {
+  "eat": [
+   "Meat pies",
+   "Fresh oysters and prawns",
+   "Pavlova",
+   "Lamingtons",
+   "Flat white coffee"
+  ],
+  "buy": [
+   "Opal jewellery",
+   "Boomerangs and Aboriginal art",
+   "Koala and kangaroo toys",
+   "Macadamia nuts"
+  ]
+ },
+ "Tokyo": {
+  "eat": [
+   "Sushi",
+   "Ramen",
+   "Taiyaki, a fish shaped cake",
+   "Tempura",
+   "Monjayaki"
+  ],
+  "buy": [
+   "Anime figures",
+   "Chopsticks",
+   "Lucky cat figures",
+   "Japanese stationery"
+  ]
+ }
+}

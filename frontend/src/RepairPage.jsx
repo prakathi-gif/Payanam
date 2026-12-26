@@ -5,7 +5,7 @@ import { Card, changedIds, Loading, Log, Problem, Timeline } from './parts.jsx'
 import { citiesOf, Flying, Hero, usePhotos } from './photos.jsx'
 
 const DONE = {
-  saved: ['peacock', 'Your trip is updated', 'The new plan is saved, and the old one is in the history.'],
+  saved: ['peacock', 'Your trip is updated', 'The new plan is saved.'],
   previewed: ['peacock', 'That was only a preview', 'Your real trip has not changed.'],
   stopped: ['gray', 'Repair stopped', 'Your trip has not changed.'],
   stale: ['orange', 'Your trip changed in the meantime', 'Nothing was saved. Open the trip and start the repair again.'],

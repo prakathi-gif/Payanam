@@ -1,4 +1,4 @@
-import { Alert, Autocomplete, Button, Chip, Container, Group, List, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text, TextInput } from '@mantine/core'
+import { Alert, Autocomplete, Button, Chip, Container, Group, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text, TextInput } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { api, dayName, go, useLoad, useRun } from './api.js'
 import { firstChoice, LookUp, PlanCards } from './Plans.jsx'
@@ -143,7 +143,7 @@ function Review({ state, reply, sending, photos, plans, plan, setPicked }) {
       <PlanCards plans={plans} value={plan?.id} onChange={setPicked} />
       <LookUp names={plan?.names} />
       <Card title="What we assumed">
-        <List size="sm" mb="md">{Object.entries(brief.assumptions).map(([k, v]) => <List.Item key={k}>{v}</List.Item>)}</List>
+        <ul className="tags assumed">{Object.entries(brief.assumptions).map(([k, v]) => <li key={k}>{v}</li>)}</ul>
         <Details state={state} reply={reply} sending={sending} />
       </Card>
       <Glance overview={state.overview} />

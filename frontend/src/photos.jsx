@@ -19,6 +19,22 @@ export function usePhotos(cities) {
   return photos instanceof Promise ? NONE : photos
 }
 
+const keptFacts = new Map()
+
+// What places are famous for. Also a nice extra: without it the plan looks the same as before.
+export function useFamous(cities) {
+  const key = [...new Set(cities)].sort().slice(0, 12).map((c) => `city=${encodeURIComponent(c)}`).join('&')
+  const [facts, setFacts] = useState({})
+  useEffect(() => {
+    if (!key) return undefined
+    let here = true
+    if (!keptFacts.has(key)) keptFacts.set(key, api(`/famous?${key}`).catch(() => { keptFacts.delete(key); return {} }))
+    keptFacts.get(key).then((f) => here && setFacts(f))
+    return () => { here = false }
+  }, [key])
+  return facts
+}
+
 export const citiesOf = (items) => [...new Set(items.filter((i) => i.type === 'activity').map((i) => i.city))]
 
 const sized = (url, width) => url.replace('/960px-', `/${width}px-`)
@@ -33,10 +49,53 @@ export function Credit({ photo }) {
   return <a href={photo.page} target="_blank" rel="noreferrer">{photo.by}, {photo.license}</a>
 }
 
-export function Hero({ photo, title, children, tall, back }) {
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// The start page: the photo changes every few seconds, a small plane crosses the sky, and the next places wait as cards.
+function Slides({ photos, onPick }) {
+  const [at, setAt] = useState(0)
+  const [busy, setBusy] = useState(false) // nothing moves away while you point at a card
+  const n = photos.length
+  useEffect(() => {
+    if (busy || still()) return undefined
+    const timer = setInterval(() => { if (!document.hidden) setAt((i) => (i + 1) % n) }, 6000)
+    return () => clearInterval(timer)
+  }, [busy, n, at])
+  const now = photos[at]
+  return (
+    <>
+      <div className="slides">
+        {/* Only the photos near this one are loaded, so the page opens fast. */}
+        {photos.map((p, i) => [n - 1, 0, 1].includes((i - at + n) % n) && <img key={p.url} className={`hero-photo ${i === at ? 'on' : ''}`} src={p.url} alt="" />)}
+        <svg className="sky" viewBox="0 0 600 240" aria-hidden="true">
+          <path className="trail" d="M10 220 C 150 40, 380 10, 590 70" />
+          <g className="sky-plane"><path transform="rotate(90) translate(-18 -18) scale(1.5)" d={ICONS.flight} /></g>
+        </svg>
+      </div>
+      <div className="next" onMouseEnter={() => setBusy(true)} onMouseLeave={() => setBusy(false)} onFocus={() => setBusy(true)} onBlur={() => setBusy(false)}>
+        <div key={now.city} className="now"><strong>{now.city}</strong><span>{now.request}</span></div>
+        <div className="cards">
+          {photos.map((p, i) => {
+            const place = (i - at + n) % n
+            const seen = place >= 1 && place <= 3
+            return (
+              <button key={p.city} type="button" className="card" tabIndex={seen ? 0 : -1} aria-hidden={!seen} aria-label={`Plan ${p.request}`}
+                style={{ '--place': place === 0 || place === n - 1 ? 1 : Math.min(place, 4), opacity: seen ? 1 : 0, pointerEvents: seen ? 'auto' : 'none' }}
+                onClick={() => { setAt(i); onPick(p.request) }}>
+                <img src={p.small ?? p.url} alt="" loading="lazy" /><b>{p.city}</b>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+    </>
+  )
+}
+
+export function Hero({ photo, slides, onPick, title, children, tall, back }) {
   return (
     <div className={`hero ${tall ? 'tall' : ''}`}>
-      {photo && <Photo photo={photo} width={1280} className="hero-photo" />}
+      {slides ? <Slides photos={slides} onPick={onPick} /> : photo && <Photo photo={photo} width={1280} className="hero-photo settle" />}
       <Container size="lg" className="hero-text">
         {back && (
           <a className="back" href={back.href ?? '#/'} onClick={back.onClick}>

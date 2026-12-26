@@ -44,3 +44,19 @@ def test_the_credits_page_names_everyone():
     listed = {p["page"] for r in rows for p in r["photos"]}
     saved = json.loads(photos.SHIPPED.read_text(encoding="utf-8"))
     assert listed == {p["page"] for e in saved.values() for p in [e["cover"], *e["places"].values()]}
+
+
+def test_the_famous_line_is_a_whole_sentence_from_the_article():
+    from payanam.core.famous import best_line
+    intro = ("The Tower ( TOW-er; Italian: Torre [\u02c8torre]) is a tower in the centre of the city. It opened in 1901 to the public. "
+             "This made it famous. The tower is the tallest building in the country. He liked it.")
+    assert best_line(intro) == "The tower is the tallest building in the country."
+    assert best_line("Too short.") is None
+
+
+def test_famous_things_for_a_saved_city_and_nothing_for_an_unknown_one():
+    from payanam.core.famous import famous_in
+    rome = famous_in("Rome")
+    assert "amphitheatre" in rome["places"]["wd-Q10285"]["text"] and rome["places"]["wd-Q10285"]["page"].startswith("https://en.wikipedia.org/")
+    assert "Gelato" in rome["eat"] and rome["buy"]
+    assert famous_in("Lima") == {"places": {}, "eat": [], "buy": []}

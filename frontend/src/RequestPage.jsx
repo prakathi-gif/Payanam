@@ -5,6 +5,8 @@ import ideas from './ideas.json'
 import { Card, Loading, Problem } from './parts.jsx'
 import { Hero, Photo, usePhotos } from './photos.jsx'
 
+const SLIDES = [{ ...ideas.hero, city: 'Rameswaram', request: 'Chennai to Rameswaram for 3 days, 2 people' }, ...ideas.places.map((p) => ({ ...p, url: p.wide ?? p.url, small: p.url }))]
+
 export default function RequestPage() {
   const [text, setText] = useState(() => localStorage.getItem('draft') ?? '')
   const [error, setError] = useState(null)
@@ -27,7 +29,7 @@ export default function RequestPage() {
 
   return (
     <>
-      <Hero tall title="Where do you want to go?" photo={ideas.hero}>
+      <Hero tall title="Where do you want to go?" slides={SLIDES} onPick={(t) => { write(t); box.current.focus() }}>
         <form className="ask" onSubmit={plan} noValidate>
           <Textarea ref={box} label="Your trip" description="Say it in your own words. We ask about anything important you leave out."
             size="md" autosize minRows={2} maxLength={1000} value={text} error={error} onChange={(e) => write(e.currentTarget.value)} />
