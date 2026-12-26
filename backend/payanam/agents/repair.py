@@ -169,7 +169,7 @@ def itinerary_fixes(before: Trip, damaged: Trip, transport: list[Offer], catalog
         # Swap what cannot be moved for a place we are not visiting yet.
         if dropped:
             swaps, text = list(moved), said[:len(moved)]
-            used = {i.place_id for i in work.items if i.active} | {i.place_id for i in broken}
+            used = set(work.rules.skip) | {i.place_id for i in work.items if i.active} | {i.place_id for i in broken}
             for change in dropped:
                 item = trip.item(change.item_id)
                 spare = sorted((p for p in places.values() if p.city == item.city and p.id not in used),

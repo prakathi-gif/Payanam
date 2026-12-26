@@ -218,6 +218,29 @@ def road(origin: str, destination: str) -> dict | None:
         return None
 
 
+# -- trains ------------------------------------------------------------------
+NO_TRAINS = {"Imphal"}  # has a station building, but the line there is not finished
+
+
+@lru_cache(maxsize=1024)
+def has_station(name: str) -> bool:
+    """A real railway station near the city, from OpenStreetMap. We only have the stations of India."""
+    city = find(name)
+    if city is None or city.code != "IN" or city.name in NO_TRAINS:
+        return False
+    return any(abs(lat - city.lat) < .2 and abs(lon - city.lon) < .2 and km(city.lat, city.lon, lat, lon) <= 15
+               for lat, lon in _file("stations")["IN"])
+
+
+def rail(origin: str, destination: str) -> dict | None:
+    """Both cities have a station. Whether one train links them is not known, so the traveller must check."""
+    a, b = find(origin), find(destination)
+    if a is None or b is None or not (has_station(origin) and has_station(destination)):
+        return None
+    length = km(a.lat, a.lon, b.lat, b.lon) * 1.3  # a railway is about a third longer than a straight line
+    return None if length < 30 else {"km": round(length), "minutes": round(length / 55 * 60 + 45), "fare": round((150 + 1.3 * length) / 50) * 50}
+
+
 # -- places --------------------------------------------------------------------
 PLACES_QUERY = """SELECT ?item ?name ?loc ?links (GROUP_CONCAT(DISTINCT ?kind;separator="|") AS ?kinds) WHERE {
  SERVICE wikibase:around { ?item wdt:P625 ?loc. bd:serviceParam wikibase:center "Point(%s %s)"^^geo:wktLiteral; wikibase:radius "%s". }
@@ -359,6 +382,9 @@ def rides(origin: str, destination: str, day, people: int, modes: list[str]) -> 
             total = BEFORE_FLIGHT + r["flying_minutes"] + CHANGE_OF_PLANE * stops + AFTER_FLIGHT
             for hour in (9, 19, 14, 5)[:r["airlines"]]:  # one airline on a link: one flight a day
                 add("-".join(r["airports"]), "flight", hour, total, r["fare"], via=r["via"], airports=r["airports"])
+    if "train" in modes and (by_rail := rail(a.name, b.name)):
+        for hour in (6, 14, 21):
+            add(f"RAIL-{_slug(a.name)}-{_slug(b.name)}".upper(), "train", hour, by_rail["minutes"], by_rail["fare"])
     if "bus" in modes and (by_road := road(a.name, b.name)):
         factor = (cost_factor(a.name) + cost_factor(b.name)) / 2
         for hour in (7, 13, 21):
@@ -371,6 +397,8 @@ def ways(origin: str, destination: str) -> list[dict]:
     """Every way we know between two cities, direct first, for one person."""
     found = [{"mode": "flight", "via": r["via"], "airports": r["airports"], "fare": r["fare"],
               "minutes": r["flying_minutes"] + CHANGE_OF_PLANE * len(r["via"])} for r in flight_routes(origin, destination)]
+    if by_rail := rail(origin, destination):
+        found.append({"mode": "train", "via": [], "airports": [], "fare": by_rail["fare"], "minutes": by_rail["minutes"]})
     if by_road := road(origin, destination):
         fare = by_road["km"] * (cost_factor(origin) + cost_factor(destination))
         found.append({"mode": "bus", "via": [], "airports": [], "fare": fare, "minutes": round(by_road["minutes"] * 1.2)})

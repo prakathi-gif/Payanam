@@ -23,7 +23,7 @@ def test_main_example_becomes_a_verified_plan():
     b = brief("Coimbatore to Madurai with a budget of 15,000")
     assert (b.origin, b.destinations, b.budget) == ("Coimbatore", ["Madurai"], 15000)
     asked = questions(b, TODAY)
-    assert [q["field"] for q in asked] == ["dates", "people", "likes"]
+    assert [q["field"] for q in asked] == ["dates", "people", "travel", "likes"]
     full = fill_in(b, TODAY)
     assert (full.days, full.people, full.start_date) == (2, 2, next_weekend(TODAY))
     assert {"days", "people", "start_date", "likes", "hotel_level", "pace", "budget_scope"} <= set(full.assumptions)
@@ -52,8 +52,80 @@ def test_we_never_leave_before_the_day_the_traveller_chose():
         assert propose(b, RULES).trip.item("leg-1").start.date() == date(2027, 1, 7)
 
 
-def test_never_more_than_three_questions():
-    assert len(questions(brief("plan me something"), TODAY)) == 3
+def test_never_more_than_five_questions():
+    assert [q["field"] for q in questions(brief("plan me something"), TODAY)] == ["destinations", "dates", "people", "travel", "budget"]
+
+
+@pytest.mark.parametrize("said, allowed", [
+    ("by train", {"train"}), ("I want to travel through bus", {"bus"}), ("only train", {"train"}), ("by train or bus", {"train", "bus"}),
+    ("I don't want to travel by bus and flight", {"train"}), ("not by flight", {"train", "bus"}), ("no buses, train please", {"train"}),
+    ("no flight", {"train", "bus"}), ("by road", {"bus"}), ("by air", {"flight"}), ("temples", {"train", "bus", "flight"}),
+    ("see the railway museum near the bus stand", {"train", "bus", "flight"})])
+def test_everyday_words_for_transport_are_followed(said, allowed):
+    b = brief(f"Chennai to Madurai 3 days, {said}")
+    assert {"train", "bus", "flight"} - set(b.forbidden_modes) == allowed
+    trip = propose(fill_in(b, TODAY), RULES).trip
+    assert {i.mode for i in trip.items if i.type == "transport"} <= allowed
+
+
+def test_a_model_that_misses_the_train_is_corrected():
+    said = {"origin": "Chennai", "destinations": ["Madurai"], "start_date": None, "days": 3, "people": 2, "children": None, "elderly": None,
+            "accessibility": None, "budget": None, "likes": [], "must_visit": [], "avoid": [], "forbidden_modes": [], "hotel_level": None,
+            "pace": None, "food": None}
+    assert understand(ScriptedLLM(said), "Chennai to Madurai by train, 3 days", TODAY).forbidden_modes == ["bus", "flight"]
+
+
+def test_trains_only_between_cities_with_a_station():
+    from payanam.core import world
+    assert world.rail("Chennai", "Mumbai") and world.rail("Chennai", "Munnar") is None and world.rail("Chennai", "Paris") is None
+    trip = propose(fill_in(brief("Chennai to Mumbai 4 days by train, 2 people"), TODAY), RULES).trip
+    rides = [i for i in trip.items if i.type == "transport"]
+    assert {(i.mode, i.source) for i in rides} == {("train", "estimated")} and any("IRCTC" in t for t in trip.tips)
+
+
+@pytest.mark.parametrize("text, reason", [("Chennai to Paris by train, 5 days", "no way to go from Chennai to Paris by train"),
+                                          ("Chennai to Paris by train, 5 days, 2 people, budget 20000", "by train")])
+def test_impossible_transport_gets_one_click_that_works(text, reason):
+    b = fill_in(brief(text), TODAY)
+    made = propose(b, RULES)
+    assert made.trip is None and reason in made.problem
+    first = ways_out(b, made.budget_gap)[0]
+    assert first["label"].startswith("Go by flight instead")
+    from payanam.workflow.plan_graph import patched
+    assert propose(fill_in(patched(b, first["patch"], TODAY), TODAY), RULES).trip
+
+
+def test_a_small_budget_is_offered_the_cheaper_train():
+    b = fill_in(brief("Chennai to Mumbai 4 days, 2 people, budget 15000"), TODAY)
+    made = propose(b, RULES)
+    offers = {c["label"]: c["patch"] for c in ways_out(b, made.budget_gap)}
+    train = next(p for name, p in offers.items() if name.startswith("Go by train"))
+    assert train.get("budget", b.budget) < b.budget + made.budget_gap
+    assert propose(b.model_copy(update=train), RULES).trip.total <= train.get("budget", b.budget)
+
+
+def test_a_repair_keeps_the_wish_for_a_train(tmp_path):
+    from payanam.workflow.service import Service
+    svc = Service(tmp_path, lambda: RULES)
+    run = svc.new_plan("Chennai to Mumbai by train for 5 days, 2 people", TODAY)
+    svc.reply(run, {"just_plan": True})
+    svc.reply(run, {"action": "approve"})
+    from payanam.agents.disruption import make_disruption
+    fix = svc.new_repair(run, make_disruption(svc.store.trip(run), "transport_cancelled", "leg-1"))
+    assert svc.view(fix)["waiting_for"]["type"] == "approve_repair"
+    svc.reply(fix, {"action": "accept", "option": 0})
+    assert {i.mode for i in svc.store.trip(run).items if i.type == "transport" and i.active} == {"train"}
+
+
+def test_our_own_budget_guess_follows_the_choice_but_a_typed_one_stays():
+    from payanam.workflow.plan_graph import patched
+    guess = fill_in(brief("Chennai to Mumbai 4 days, 2 people, by train"), TODAY)
+    fly = fill_in(patched(guess, {"travel_by": ["flight"]}, TODAY), TODAY)
+    assert fly.budget > guess.budget and propose(fly, RULES).trip
+    typed = fill_in(brief("Chennai to Mumbai 4 days, 2 people, by train, budget 30000"), TODAY)
+    assert patched(typed, {"travel_by": []}, TODAY).budget == 30000
+    with pytest.raises(ValueError):
+        patched(typed, {"travel_by": ["boat"]}, TODAY)
 
 
 @pytest.mark.parametrize("text, reason", [
@@ -126,3 +198,47 @@ def test_no_ride_leaves_today():
     """A trip that starts tomorrow must not use a train that may have left."""
     trip = propose(fill_in(brief("Chennai to Madurai 2 days 2 people 15000 on 2026-12-26"), TODAY), RULES).trip
     assert min(i.start for i in trip.items).date() > TODAY
+
+
+def test_a_removed_place_stays_out_and_can_come_back():
+    from payanam.workflow.plan_graph import patched
+    b = fill_in(brief("Coimbatore to Madurai for 3 days, 2 people, budget 20000"), TODAY)
+    first = next(i.place_id for i in propose(b, RULES).trip.items if i.type == "activity")
+    without = patched(b.model_copy(update={"must_visit": [first]}), {"skip": [first]}, TODAY)
+    assert without.must_visit == []  # the newest wish wins
+    trip = propose(without, RULES).trip
+    assert first not in {i.place_id for i in trip.items} and trip.rules.skip == [first]
+    back = patched(without, {"must_visit": [first]}, TODAY)
+    assert back.skip == [] and first in {i.place_id for i in propose(back, RULES).trip.items}
+    with pytest.raises(ValueError):
+        patched(b, {"skip": ["no-such-place"]}, TODAY)
+
+
+def test_removing_every_place_is_explained():
+    b = fill_in(brief("Coimbatore to Madurai for 2 days, 2 people"), TODAY)
+    everything = [p.id for p in load_places("Madurai").values()]
+    made = propose(b.model_copy(update={"skip": everything}), RULES)
+    assert made.trip is None and made.problem
+
+
+def test_a_repair_never_brings_back_a_removed_place(tmp_path):
+    from payanam.agents.disruption import make_disruption
+    from payanam.workflow.service import Service
+    svc = Service(tmp_path, lambda: RULES)
+    run = svc.new_plan("Coimbatore to Madurai for 3 days, 2 people, budget 20000", TODAY)
+    svc.reply(run, {"just_plan": True})
+    first = next(i["place_id"] for i in svc.view(run)["state"]["trip"]["items"] if i["type"] == "activity")
+    svc.reply(run, {"patch": {"skip": [first]}})
+    svc.reply(run, {"action": "approve"})
+    visit = next(i for i in svc.store.trip(run).items if i.type == "activity")
+    fix = svc.new_repair(run, make_disruption(svc.store.trip(run), "place_closed", visit.id))
+    for option in svc.view(fix)["state"]["options"]:
+        assert first not in {i["place_id"] for i in option["trip"]["items"]}
+
+
+def test_leaving_out_a_city_drops_its_must_visit_places():
+    from payanam.workflow.plan_graph import patched
+    b = fill_in(brief("Coimbatore to Madurai and Rameswaram for 4 days, 2 people"), TODAY)
+    place = next(iter(load_places("Rameswaram")))
+    b = patched(b, {"must_visit": [place]}, TODAY)
+    assert patched(b, {"destinations": ["Madurai"]}, TODAY).must_visit == []

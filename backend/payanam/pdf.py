@@ -138,7 +138,7 @@ def trip_pdf(trip: Trip) -> bytes:
         for (a, b), ways in groupby(trip.ways, key=lambda w: (w.from_city, w.to_city)):
             _line(pdf, f"{a} to {b}", bold=True, height=6)
             for w in ways:
-                how = "By road" if w.mode == "bus" else f"Flight via {' and '.join(w.via)}" if w.via else "Direct flight"
+                how = "By road" if w.mode == "bus" else "By train" if w.mode == "train" else f"Flight via {' and '.join(w.via)}" if w.via else "Direct flight"
                 _line(pdf, f"{how}: about {_hours(w.minutes)}, {money(w.price_low)} to {money(w.price_high)} a person one way", indent=4)
             pdf.ln(1)
     _heading(pdf, "Before you go")

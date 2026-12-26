@@ -86,6 +86,7 @@ class Item(Strict):
 class FixedRules(Strict):
     budget: float = Field(gt=0)
     must_visit: list[str] = []  # place ids
+    skip: list[str] = []  # place ids the traveller removed
     forbidden_modes: list[Literal["train", "bus", "flight"]] = []
 
 
@@ -145,7 +146,7 @@ class WayThere(Strict):
     """One possible route between two cities, for the traveller to compare."""
     from_city: str
     to_city: str
-    mode: Literal["flight", "bus"]
+    mode: Literal["flight", "train", "bus"]
     via: list[str] = []
     airports: list[str] = []
     minutes: int

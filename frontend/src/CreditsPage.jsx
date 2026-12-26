@@ -17,7 +17,7 @@ export default function CreditsPage() {
               <li>What places are famous for: <a href="https://en.wikipedia.org/">Wikipedia</a>, one sentence each, shortened (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Food and shopping ideas are our own list.</li>
               <li>Cities: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0)</li>
               <li>Flight links and airlines, from 2014: <a href="https://openflights.org/data">OpenFlights</a> (ODbL)</li>
-              <li>Roads and hotel names: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</li>
+              <li>Roads, railway stations and hotel names: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</li>
               <li>Price levels: <a href="https://data.worldbank.org/">World Bank</a> (CC BY 4.0)</li>
               <li><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
               <li><a href="https://aerodatabox.com/">Flight data by AeroDataBox</a></li>

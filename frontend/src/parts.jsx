@@ -58,7 +58,7 @@ export function Ways({ ways }) {
             <ul className="ways">
               {options.map((o) => (
                 <li key={o.mode + o.airports.join()}>
-                  <span><b>{o.mode === 'bus' ? 'By road' : o.via.length ? `Via ${o.via.join(' and ')}` : 'Direct flight'}</b>{hours(o.minutes)}</span>
+                  <span><b>{o.mode === 'bus' ? 'By road' : o.mode === 'train' ? 'By train' : o.via.length ? `Via ${o.via.join(' and ')}` : 'Direct flight'}</b>{hours(o.minutes)}</span>
                   <span className="num"><b>{rupees(o.price_low)}</b>to {rupees(o.price_high)}</span>
                 </li>
               ))}
@@ -212,7 +212,7 @@ export function Days({ items, free, photos = {} }) {
   )
 }
 
-export function Timeline({ items, changed = [], hit = [], linked = [], free = [], photos = {}, compact }) {
+export function Timeline({ items, changed = [], hit = [], linked = [], free = [], photos = {}, compact, skip }) {
   const { all, number, shown, utc } = byDay(items, free)
   const facts = useFamous(compact ? [] : citiesOf(items))
   // Each visit gets the next idea of its city, and no idea is shown twice.
@@ -225,7 +225,8 @@ export function Timeline({ items, changed = [], hit = [], linked = [], free = []
           {stops.length === 0 && <Text c="#3c5564">Free day. Nothing is planned.</Text>}
           <ul className="stops">
             {stops.map((item) => {
-              const gone = !['planned', 'delayed'].includes(item.status)
+              const removed = skip?.has(item.place_id)
+              const gone = removed || !['planned', 'delayed'].includes(item.status)
               const look = `${gone ? 'gone' : ''} ${changed.includes(item.id) ? 'changed' : ''} ${hit.includes(item.id) ? 'hit' : ''}`
               const marks = <Marks item={item} changed={changed.includes(item.id)} hit={hit.includes(item.id)} linked={linked.includes(item.id)} />
               if (item.type === 'transport') return <Pass key={item.id} item={item} look={look} marks={marks} />
@@ -237,6 +238,7 @@ export function Timeline({ items, changed = [], hit = [], linked = [], free = []
                     <div className="when num">{item.type === 'hotel' ? `Check in at ${clock(shown(item))}` : `${clock(item.start)} to ${clock(item.end)}`}</div>
                     <Text size="sm" className="num">{describe(item)}</Text>
                     {marks}
+                    {skip && item.type === 'activity' && <button type="button" className="swap" aria-label={`${removed ? 'Keep' : 'Remove'} ${item.name}`} onClick={() => skip.toggle(item.place_id)}>{removed ? 'Keep it' : 'Remove'}</button>}
                   </div>
                   {item.type === 'activity' && !compact && !gone && facts[item.city] && <Famous fact={facts[item.city].places[item.place_id]} idea={ideasOf(facts[item.city])[turn[item.id]]} n={turn[item.id]} />}
                   <Text className="num cost" fw={500} ta="right">{item.cost ? rupees(item.cost) : ''}</Text>

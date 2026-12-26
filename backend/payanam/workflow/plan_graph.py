@@ -8,7 +8,7 @@ from langgraph.types import interrupt
 from pydantic import ValidationError
 
 from ..agents.planning import propose, ways_out
-from ..agents.request import Brief, fill_in, questions, understand
+from ..agents.request import MODES, Brief, fill_in, questions, understand
 from ..core.models import Trip
 from ..core.overview import overview
 from ..core.places import load_places
@@ -19,7 +19,8 @@ from .repair_graph import note
 from .store import Store
 
 EDITABLE = {"origin", "destinations", "start_date", "days", "people", "children", "elderly", "budget", "likes",
-            "must_visit", "avoid", "forbidden_modes", "hotel_level", "pace", "style"}
+            "must_visit", "skip", "avoid", "forbidden_modes", "hotel_level", "pace", "style"}
+MOVES_THE_COST = {"origin", "destinations", "days", "people", "forbidden_modes", "hotel_level"}
 
 
 class PlanState(TypedDict, total=False):
@@ -45,11 +46,24 @@ class PlanState(TypedDict, total=False):
 
 def patched(brief: Brief, patch: dict, today: date) -> Brief:
     """Apply the user's edits. Unknown fields and bad values are refused."""
+    patch = dict(patch)
+    if "travel_by" in patch:  # "by train" is easier to say than "not by bus and not by flight"
+        wanted = patch.pop("travel_by")
+        if not isinstance(wanted, list) or set(wanted) - set(MODES):
+            raise ValueError("unknown kind of transport")
+        patch["forbidden_modes"] = [m for m in MODES if wanted and m not in wanted]
+    if "budget" in brief.assumptions and "budget" not in patch and MOVES_THE_COST & set(patch):
+        patch["budget"] = None  # our own guess was for another trip, so it is made again
     extra = set(patch) - EDITABLE
     if extra:
         raise ValueError(f"cannot change {', '.join(sorted(extra))}")
     keep = {k: v for k, v in brief.assumptions.items() if k not in patch}
     new = Brief.model_validate({**brief.model_dump(mode="json"), **patch, "assumptions": keep})
+    # The newest wish wins, and a city that was left out takes its places with it.
+    if "must_visit" in patch:
+        new.skip = [p for p in new.skip if p not in new.must_visit]
+    places = load_places() if new.must_visit else {}
+    new.must_visit = [p for p in new.must_visit if p not in new.skip and places[p].city in new.destinations]
     if new.start_date and new.start_date < today:
         raise ValueError("the start date is in the past")
     return new

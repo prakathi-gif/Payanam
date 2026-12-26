@@ -24,6 +24,11 @@ MAX_DAYS = 90  # a "longer trip", for example the 90 days many visas allow
 LONG_TRIP = 21  # from here on we add advice, but never refuse
 MAX_CITIES = 5
 Mode = Literal["train", "bus", "flight"]
+MODES = ["train", "bus", "flight"]
+_WORDS = {"train": r"trains?|railways?|rail", "bus": r"bus(?:es)?|by road|by car", "flight": r"flights?|planes?|aeroplanes?|by air|fly(?:ing)?"}
+_ANY = "|".join(_WORDS.values())
+_NOT = (r"(?:\b(?:no|not|avoid|without|never|dont|except)\b|n't\b)"
+        rf"(?:\s+(?:want|like|to|go|going|travel|travelling|by|through|the|a|any|in|on|take|taking|via|use|using|or|and|{_ANY}))*?\s+(?:{{}})\b")
 
 
 class Extracted(BaseModel):
@@ -61,6 +66,7 @@ class Brief(Strict):
     likes: list[str] | None = None
     must_visit: list[str] = []  # place ids
     avoid: list[str] = []  # place types
+    skip: list[str] = []  # place ids the traveller removed
     forbidden_modes: list[Mode] = []
     hotel_level: int | None = Field(default=None, ge=1, le=3)
     pace: Literal["relaxed", "packed"] | None = None
@@ -80,7 +86,7 @@ class Brief(Strict):
     def known_destinations(cls, value):
         return list(dict.fromkeys(known_city(v) for v in value))
 
-    @field_validator("must_visit")
+    @field_validator("must_visit", "skip")
     @classmethod
     def known_places(cls, value):
         if value and set(value) - set(load_places()):
@@ -148,6 +154,19 @@ def read_date(low: str, today: date) -> tuple[date | None, str]:
     return None, low
 
 
+def read_modes(text: str) -> tuple[list[str], list[str]]:
+    """The transport the traveller asked for, and the transport they refused."""
+    low = re.sub(r"\b(train|rail|railway|bus)\s+(museum|station|stand|stop)\b", " ", text.lower().replace("\u2019", "'"))
+    refused = [m for m in MODES if re.search(_NOT.format(_WORDS[m]), low)]
+    wanted = [m for m in MODES if m not in refused and re.search(rf"\b(?:{_WORDS[m]})\b", low)]
+    return wanted, refused
+
+
+def not_these(wanted: list[str], refused: list[str]) -> list[str]:
+    """Someone who asks for a train does not want a flight."""
+    return [m for m in MODES if m in refused or (wanted and m not in wanted)]
+
+
 def read_with_rules(text: str, today: date) -> Extracted:
     """The stand-in without a model. Covers plain phrasing only."""
     low = text.lower().replace(",", "")
@@ -185,7 +204,7 @@ def read_with_rules(text: str, today: date) -> Extracted:
         must_visit=[p.name for c in cities if c != origin for p in load_places(c).values()
                     if re.search(rf"\b{re.escape(p.name.lower().split(',')[0])}\b", low)],
         avoid=[k for k in words if re.search(rf"(?:no|avoid) {k}", low)],
-        forbidden_modes=[m for m in ("train", "bus", "flight") if re.search(rf"(?:no|avoid|without) {m}", low)],
+        forbidden_modes=not_these(*read_modes(text)),
         hotel_level="budget" if "cheap hotel" in low or "budget hotel" in low else
         "comfort" if "luxury" in low or "comfort" in low else None,
         pace="packed" if "packed" in low else "relaxed" if "relaxed" in low else None,
@@ -239,13 +258,16 @@ def to_brief(found: Extracted, text: str, today: date, how: str) -> Brief:
         notes.append("We have no restaurant data, so your food wish is noted but not checked")
     if found.accessibility:
         notes.append("We have no accessibility data, so please call each place before you go")
+    # The words decide. A model may miss "by train", which would break a clear wish.
+    wanted, refused = read_modes(text)
+    forbidden = not_these(wanted, refused) or [m for m in MODES if m in found.forbidden_modes and m not in wanted]
     positive = lambda n, top: n if n and 0 < n <= top else None
     return Brief(
         text=text, origin=origin, destinations=destinations, start_date=start,
         days=positive(found.days, 365), people=positive(found.people, 20),
         children=max(0, min(found.children or 0, 20)), elderly=max(0, min(found.elderly or 0, 20)),
         accessibility=found.accessibility, budget=positive(found.budget, 1e8), likes=list(found.likes) or None,
-        must_visit=list(dict.fromkeys(must)), avoid=avoid, forbidden_modes=found.forbidden_modes,
+        must_visit=list(dict.fromkeys(must)), avoid=avoid, forbidden_modes=forbidden,
         hotel_level={"budget": 1, "mid-range": 2, "comfort": 3}.get(found.hotel_level),
         pace=found.pace, food=found.food, style=read_style(text), notes=notes)
 
@@ -264,7 +286,7 @@ def next_weekend(today: date) -> date:
 
 
 def questions(brief: Brief, today: date) -> list[dict]:
-    """At most three, and only about things that change the whole plan."""
+    """Only about things that change the whole plan. Every one can be skipped, except where to go."""
     asked = []
     if not brief.destinations:
         asked.append({"field": "destinations", "text": "Where would you like to go?", "options": [
@@ -281,10 +303,17 @@ def questions(brief: Brief, today: date) -> list[dict]:
                                   {"label": "2 adults", "patch": {"people": 2}},
                                   {"label": "2 adults, 1 child", "patch": {"people": 3, "children": 1}},
                                   {"label": "2 adults, 2 elderly", "patch": {"people": 4, "elderly": 2}}]})
+    if asked and not brief.forbidden_modes:
+        asked.append({"field": "travel", "text": "How do you want to travel?", "help": "Skip this and we choose the best way.", "many": True, "options": [
+            {"label": label, "patch": {"travel_by": [m]}} for m, label in (("train", "Train"), ("bus", "Bus or car"), ("flight", "Flight"))]})
+    if asked and brief.budget is None:
+        asked.append({"field": "budget", "text": "How much do you want to spend?", "help": "Pick one and we work out the amount, or type your own.",
+                      "options": [{"label": "Low cost", "patch": {"hotel_level": 1}}, {"label": "Normal", "patch": {"hotel_level": 2}},
+                                  {"label": "Comfortable", "patch": {"hotel_level": 3}}]})
     if brief.likes is None:
         asked.append({"field": "likes", "text": "What do you like?", "options": [
             {"label": t.title(), "patch": {"likes": [t]}} for t in TYPES], "many": True})
-    return asked[:3]
+    return asked[:5]
 
 
 def fill_in(brief: Brief, today: date) -> Brief:
@@ -317,8 +346,8 @@ def fill_in(brief: Brief, today: date) -> Brief:
         guess = usual_budget(b)
         assume("budget", guess, f"Budget of ₹{guess:,}")
     said["budget_scope"] = "The budget is for everyone and includes the return trip"
-    said["transport"] = "Cheapest sensible transport" + (
-        ", without " + " or ".join(b.forbidden_modes) if b.forbidden_modes else "")
+    allowed = [{"bus": "bus or car"}.get(m, m) for m in MODES if m not in b.forbidden_modes]
+    said["transport"] = f"Travel by {' or '.join(allowed)} only" if b.forbidden_modes else "Cheapest sensible transport"
     if b.food is None:
         said["food"] = "No food restriction"
     return b
@@ -336,9 +365,13 @@ def usual_days(b: Brief) -> int:
 def usual_budget(b: Brief) -> int:
     """Estimated fares and hotels plus a quarter, or our flat guess at home."""
     if all(map(world.is_home, [b.origin, *b.destinations])):
-        return 4000 * b.people * b.days
+        return {1: 2500, 3: 6500}.get(b.hotel_level, 4000) * b.people * b.days
     route = [b.origin, *b.destinations, b.origin]
-    fares = [min((w["price_high"] / 1.5 for w in world.ways(a, z)), default=2000) for a, z in zip(route, route[1:])]
+    def fare(a, z):
+        ways = [w for w in world.ways(a, z) if w["mode"] not in b.forbidden_modes]
+        flies = any(w["mode"] == "flight" for w in ways)
+        return min((w["price_high"] / 1.5 for w in ways if not (flies and w["mode"] == "train" and w["minutes"] > 14 * 60)), default=2000)
+    fares = [fare(a, z) for a, z in zip(route, route[1:])]
     night = max(world.room_price(c, b.hotel_level)[1] for c in b.destinations)
     return math.ceil((sum(fares) * b.people + night * b.days * rooms_for(b.people)) * 1.25 / 5000) * 5000
 

@@ -179,6 +179,18 @@ main { flex: 1; }
 .famous { display: flex; align-items: center; gap: 8px; width: fit-content; margin: 0; padding: 6px 14px; border-radius: 18px; background: var(--mist); font-size: .95rem; line-height: 1.35; }
 .famous b { font-weight: 600; }
 .famous i { font-style: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.chip-icon { vertical-align: -4px; margin-right: 6px; }
+.change fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.change legend, .choices label[for=days], .choices label[for=people], .choices label[for=budget] { display: block; padding: 0; margin-bottom: 8px; font-weight: 700; }
+.choices { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 32px; margin-bottom: 20px; }
+.steps { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.more { margin-top: 16px; }
+.more summary { cursor: pointer; padding: 8px 0; font-weight: 600; color: var(--peacock); }
+.swap { min-height: 32px; margin-top: 6px; padding: 2px 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--peacock); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.swap:hover { background: var(--mist); }
+.update { position: sticky; bottom: 12px; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 16px; border-radius: 16px; background: var(--deep); color: #fff; box-shadow: 0 6px 24px rgb(6 60 75 / .35); }
+.update p { margin: 0; font-weight: 600; }
+@media (max-width: 900px) { .choices { grid-template-columns: minmax(0, 1fr); } .swap { min-height: 44px; border-radius: 22px; } }
 .one-day { scroll-margin-top: 20px; }
 .side { align-self: stretch; }
 .days { position: sticky; top: 20px; display: flex; flex-direction: column; height: min(calc(100vh - 40px), calc(var(--n) * 190px + 60px)); padding: 16px; border-radius: 16px; background: #fff; }

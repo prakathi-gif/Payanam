@@ -15,11 +15,34 @@ from ..core.verifier import Report, verify
 from ..llm.provider import LLM
 from ..tools import ToolError, call_tool
 from .base import pick
-from .request import LONG_TRIP, MAX_DAYS, STANDARD_DAYS, Brief, obvious_problem, rooms_for
+from .request import LONG_TRIP, MAX_DAYS, MODES, STANDARD_DAYS, Brief, obvious_problem, rooms_for, usual_budget
 
 PER_DAY = {"relaxed": 3, "packed": 5}
 MIN_STAY = timedelta(hours=3)
 RIDES_PER_LEG = {2: 24, 3: 14, 4: 7, 5: 5, 6: 4}  # keeps the number of whole routes small
+
+
+LONG_TRAIN = 14  # hours
+
+
+def hours(ride: dict) -> float:
+    return (datetime.fromisoformat(ride["end"]) - datetime.fromisoformat(ride["start"])).total_seconds() / 3600
+
+
+def by(modes: list[str]) -> str:
+    return " or ".join({"bus": "road"}.get(m, m) for m in modes)
+
+
+def no_transport(b: Brief) -> str:
+    """Say in plain words why no ride fits."""
+    allowed = [m for m in MODES if m not in b.forbidden_modes]
+    if b.forbidden_modes and allowed:
+        route = [b.origin, *b.destinations, b.origin]
+        for here, there in zip(route, route[1:]):
+            if not call_tool("transport", "search_transport", from_city=here, to_city=there, day=b.start_date, people=b.people, modes=allowed):
+                return f"We found no way to go from {here} to {there} by {by(allowed)}."
+        return f"{b.days} day{'s' * (b.days > 1)} is too short to go there and back by {by(allowed)}."
+    return "We found no transport that fits these dates and rules. Trips need to start tomorrow or later."
 
 
 def first_days(b: Brief) -> list[date]:
@@ -35,7 +58,7 @@ def first_days(b: Brief) -> list[date]:
 def ride_item(item_id: str, ride: dict, depends_on: list[str]) -> Item:
     if ride["source"] == "estimated":
         via = ride.get("via", [])
-        name = f"Road trip {ride['from_city']} to {ride['to_city']}" if ride["mode"] == "bus" else \
+        name = f"{'Train' if ride['mode'] == 'train' else 'Road trip'} {ride['from_city']} to {ride['to_city']}" if ride["mode"] != "flight" else \
             f"{'Flight' if via else 'Direct flight'} {ride['from_city']} to {ride['to_city']}{' via ' + ' and '.join(via) if via else ''}"
     else:
         name = f"Simulated {ride['mode']} {ride['from_city']} to {ride['to_city']}"
@@ -70,6 +93,8 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
         rides = [r for r in rides if not b.not_before or r["start"][:10] >= b.not_before.isoformat()]
         if any(r["mode"] == "flight" and r["source"] == "estimated" and not r["via"] for r in rides):
             rides = [r for r in rides if not r.get("via")]  # changing planes only makes sense without a direct flight
+        if any(r["mode"] == "flight" for r in rides):  # nobody wants two days in a train unless they ask for it
+            rides = [r for r in rides if r["mode"] != "train" or r["source"] != "estimated" or hours(r) <= LONG_TRAIN]
         most = RIDES_PER_LEG.get(len(route) - 1, 4)
         legs.append(rides if len(rides) <= most else sorted(rides, key=lambda r: r["cost"])[:most])
 
@@ -109,7 +134,7 @@ def transport_options(b: Brief) -> dict[str, tuple[list[dict], str]]:
 def place_options(b: Brief) -> dict[str, Place]:
     """Places we may use, must-visits and liked types first."""
     found = [Place.model_validate(p) for c in b.destinations for p in call_tool("itinerary", "list_places", city=c)]
-    found = [p for p in found if p.id in b.must_visit or p.type not in b.avoid]
+    found = [p for p in found if p.id not in b.skip and (p.id in b.must_visit or p.type not in b.avoid)]
     found.sort(key=lambda p: (p.id not in b.must_visit, bool(b.likes) and p.type not in b.likes))
     return {p.id: p for p in found}
 
@@ -117,7 +142,7 @@ def place_options(b: Brief) -> dict[str, Place]:
 def build(b: Brief, rides: list[dict], level: int, ranking: list[Place]) -> Trip:
     trip = Trip(request=b.text, people=b.people, likes=b.likes or [], per_day=PER_DAY[b.pace], items=[],
                 style=b.style or "balanced", weights=STYLES[b.style or "balanced"].model_copy(),
-                rules=FixedRules(budget=b.budget, must_visit=b.must_visit, forbidden_modes=b.forbidden_modes))
+                rules=FixedRules(budget=b.budget, must_visit=b.must_visit, skip=b.skip, forbidden_modes=b.forbidden_modes))
     for i, ride in enumerate(rides, 1):
         trip.items.append(ride_item(f"leg-{i}", ride, [f"leg-{i - 1}"] if i > 1 else []))
     for i, city in enumerate(b.destinations, 1):
@@ -175,9 +200,13 @@ def tips_for(b: Brief, trip: Trip) -> list[str]:
     if abroad:
         tips.append(f"Check passport and visa rules for {', '.join(abroad)}" + (
             f", and transit rules for {', '.join(stops)}" if stops else "") + ". We do not check them.")
+    modes = {i.mode for i in trip.items if i.source == "estimated" and i.mode}
+    if "train" in modes:
+        tips.append("We know that both cities have a railway station, but not which trains run. Check the train, its time and its fare on IRCTC.")
+    if "flight" in modes:
+        tips.append("The list of flight links is from 2014, so check that the route still runs.")
     return long + tips + [
-        "Flight times, fares and hotel prices are our estimates. Compare them with the airline and hotel before you decide.",
-        "The list of flight links is from 2014, so check that the route still runs.",
+        "Travel times, fares and hotel prices are our estimates. Compare them before you decide.",
         "The total covers travel, hotels and known entry fees. Food, local travel, visas and insurance are extra."]
 
 
@@ -220,7 +249,7 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
 
     routes = transport_options(b)
     if not routes:
-        return Proposal(problem="We found no transport that fits these dates and rules. Trips need to start tomorrow or later.")
+        return Proposal(problem=no_transport(b))
     ids, note = pick(llm, "transport", f"Choose return routes for {who}. Cheap, but leaving time to visit.",
                      {k: text for k, (_, text) in routes.items()})
     log("transport", note)
@@ -268,9 +297,15 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
 def ways_out(b: Brief, gap: float | None = None) -> list[dict]:
     """Changes that really lead to a valid plan. Each one is tried first."""
     ideas = []
+    for mode in [m for m in MODES if m in b.forbidden_modes] if not gap else []:
+        ideas.append((f"Go by {by([mode])} instead", {"forbidden_modes": [m for m in MODES if m != mode]}))
+    if len(b.forbidden_modes) > 1 and len(b.destinations) > 1:
+        ideas.append(("Use any transport", {"forbidden_modes": []}))
     if gap:
         more = math.ceil(gap / 100) * 100
         ideas.append((f"Add ₹{more:,.0f} to the budget", {"budget": b.budget + more}))
+        if not {"train"} & set(b.forbidden_modes) and len(b.forbidden_modes) < 2:  # slower, but often much cheaper
+            ideas.append(("Go by train", {"forbidden_modes": ["bus", "flight"]}))
     if b.days > MAX_DAYS:
         ideas += [(f"Make it {n} days", {"days": n}) for n in (MAX_DAYS, STANDARD_DAYS)]
     elif b.days > len(b.destinations):
@@ -281,8 +316,6 @@ def ways_out(b: Brief, gap: float | None = None) -> list[dict]:
         ideas.append((f"Leave out {b.destinations[-1]}", {"destinations": b.destinations[:-1]}))
     if b.hotel_level > 1:
         ideas.append(("Take a budget hotel", {"hotel_level": 1}))
-    if b.forbidden_modes:
-        ideas.append(("Allow every kind of transport", {"forbidden_modes": []}))
     if len(b.destinations) < b.days < MAX_DAYS:
         ideas.append((f"Make it {b.days + 1} days", {"days": b.days + 1}))
     ideas += [(f"Raise the budget to ₹{b.budget * m:,.0f}", {"budget": b.budget * m}) for m in (1.5, 2, 3)]
@@ -293,7 +326,16 @@ def ways_out(b: Brief, gap: float | None = None) -> list[dict]:
         places = load_places()
         changed = b.model_copy(update=patch)
         changed.must_visit = [m for m in changed.must_visit if places[m].city in changed.destinations]
-        if propose(changed, rules).trip:
-            budget_added |= "budget" in patch
+        if "forbidden_modes" in patch and "budget" in b.assumptions:
+            changed.budget = usual_budget(changed)  # our own guess was for another kind of transport
+        made = propose(changed, rules)
+        if made.budget_gap and "forbidden_modes" in patch:
+            patch = {**patch, "budget": math.ceil((changed.budget + made.budget_gap) / 500) * 500}
+            label += f", with a budget of ₹{patch['budget']:,.0f}"
+            made = propose(changed.model_copy(update=patch), rules)
+        if gap and "forbidden_modes" in patch and patch.get("budget", 0) >= b.budget + gap:
+            continue  # not cheaper, so it does not help
+        if made.trip:
+            budget_added |= "budget" in patch and "forbidden_modes" not in patch
             works.append({"label": label, "patch": {**patch, "must_visit": changed.must_visit}})
     return works

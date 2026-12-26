@@ -8,7 +8,7 @@
 
 A multi-agent travel planner that repairs a trip when something goes wrong.
 
-![Python 3.12+](https://img.shields.io/badge/Python-3.12+-0b6477?logo=python&logoColor=white) ![LangGraph agents](https://img.shields.io/badge/LangGraph-agents-0b6477) ![MCP 3 servers](https://img.shields.io/badge/MCP-3_servers-0b6477) ![React 19](https://img.shields.io/badge/React-19-0b6477?logo=react&logoColor=white) ![Tests 191 passed](https://img.shields.io/badge/Tests-191_passed-f5a524)
+![Python 3.12+](https://img.shields.io/badge/Python-3.12+-0b6477?logo=python&logoColor=white) ![LangGraph agents](https://img.shields.io/badge/LangGraph-agents-0b6477) ![MCP 3 servers](https://img.shields.io/badge/MCP-3_servers-0b6477) ![React 19](https://img.shields.io/badge/React-19-0b6477?logo=react&logoColor=white) ![Tests 210 passed](https://img.shields.io/badge/Tests-210_passed-f5a524)
 
 **[Try it live](https://payanam-h8aq.onrender.com)** | [Video](docs/demo.mp4) | [What is unique](#what-makes-payanam-different) | [How it works](#how-it-works) | [Results](#results) | [Quick start](#quick-start)
 
@@ -16,7 +16,7 @@ A multi-agent travel planner that repairs a trip when something goes wrong.
 
 Most AI planners stop once the itinerary is made. Payanam (Tamil for "journey") plans a trip between cities anywhere in the world. When a flight is cancelled, a place closes or the weather turns, its agents negotiate, and the system finds the valid fix that costs the traveller least. You always decide, and nothing is ever booked. It builds on [TripTide](#the-research-behind-it), a research paper from ACL 2026.
 
-| 87% | 0 | 5 | 191 |
+| 87% | 0 | 5 | 210 |
 |:---:|:---:|:---:|:---:|
 | of test trips fully repaired, against 27% for one model call* | linked bookings missed, against 13* | points where the system stops and asks you | automatic tests |
 
@@ -65,6 +65,7 @@ The TripTide data was not public when we built this, so we tested on our own tri
 ## Features
 
 - **Plan in plain words:** trips of 1 to 90 days, with up to 5 cities anywhere in the world.
+- **Travel your way:** say "by train" or tap Train, Bus or Flight, and change the budget with one tap. If something does not fit, you get a button that makes it work.
 - **Compare three plans:** comfortable flights, a luxury stay, or the lowest price, with real airline and hotel names to look up.
 - **Repair a trip:** cancelled or late rides, closed places and bad weather, with the old and new plan side by side.
 - **Choose what matters:** visits, hotel or time. Reject a fix to see the next best one, or preview a "what if".
@@ -140,7 +141,7 @@ The workflow really stops at these points, using LangGraph's `interrupt`, and wa
 
 | When it stops | What you decide |
 |---|---|
-| Something important is missing | Answer up to 3 questions, or let it assume and show you what it assumed |
+| Something important is missing | Answer a few simple questions, or let it assume and show you what it assumed |
 | The plan is ready | Approve it, choose another plan, or change the details |
 | Two fixes are almost equally good | Which one you prefer to give up: visits, hotel or time |
 | A fix is ready | Accept it, reject it and see the next one, change what matters most, or keep the old plan |
@@ -210,6 +211,7 @@ See the [full results](evaluation/RESULTS.md) and the [method](evaluation/README
 ## Good to know
 
 - Flight times, fares and hotel prices are **estimates**. Trains, buses and prices between the five home cities are **simulated**.
+- Trains to other Indian cities are **estimates** too. We know that both cities have a station, but not which trains run.
 - Airline and hotel names are real, but flight routes are from 2014 and may have changed.
 - Worldwide trips have been tested with plain rules only, not with the model.
 

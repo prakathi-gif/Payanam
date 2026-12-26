@@ -8,6 +8,7 @@
 | Which airports have a direct flight | Real, but from 2014, so a route may have changed |
 | Road distance and driving time | Real: OpenStreetMap data through OSRM |
 | Flight and road times, fares, hotel price ranges | Our estimates, from distance and World Bank price levels |
+| Railway stations in India | Real: OpenStreetMap. The trains between them, their times and fares are our estimates |
 | Weather | Real: Open-Meteo, live or recorded |
 | Flight status | Live code for AeroDataBox, tested only with made-up replies so far |
 | Trains, buses, flights, hotels and prices between our five home cities | Simulated |
@@ -24,7 +25,7 @@
 - Flight links are from 2014, and no free source gives timetables or real fares. Departure times are examples.
 - One travel style applies to the whole group. Different wishes inside a group are not balanced.
 - Changing planes is always given 2 hours. Mobility needs are noted, but not checked.
-- Trains outside the home cities are not covered. Visas, food, local travel and insurance are not in the total.
+- Trains are offered only inside India, between cities with a railway station within 15 km. We do not know which trains run, so times and fares are estimates from the distance. Visas, food, local travel and insurance are not in the total.
 - A city we have not saved needs the internet the first time. 24 popular cities are included. Hotel names may be missing for smaller places.
 - The evaluation covers trips between the home cities only, not worldwide trips.
 - Many opening hours and fees are unknown, so the plan warns you about them.
@@ -40,7 +41,7 @@
 - Research paper: Priyanshu Karmakar, Soumyabrata Chaudhuri, Shubhojit Mallick, Manish Gupta, Abhik Jana and Shreya Ghosh, *TripTide: A Benchmark for Adaptive Travel Planning under Disruptions*, Findings of ACL 2026. [Paper](https://aclanthology.org/2026.findings-acl.2002.pdf)
 - [Weather data by Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We select daily values and add our own "bad weather" flag.
 - [Flight data by AeroDataBox](https://aerodatabox.com/)
-- Cities: [GeoNames](https://www.geonames.org/), CC BY 4.0. Flight links and airline names: [OpenFlights](https://openflights.org/data), ODbL. Sights: [Wikidata](https://www.wikidata.org/), CC0. Hotel names and roads (through [OSRM](https://project-osrm.org/)): data from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Price levels: [World Bank](https://data.worldbank.org/), CC BY 4.0. We select and shorten this data.
+- Cities: [GeoNames](https://www.geonames.org/), CC BY 4.0. Flight links and airline names: [OpenFlights](https://openflights.org/data), ODbL. Sights: [Wikidata](https://www.wikidata.org/), CC0. Hotel names, railway stations and roads (through [OSRM](https://project-osrm.org/)): data from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Price levels: [World Bank](https://data.worldbank.org/), CC BY 4.0. We select and shorten this data.
 - Facts about places: [Wikipedia](https://en.wikipedia.org/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), one sentence each with a link to the article. We remove text in brackets.
 - Photos: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own free licence. The author, licence and link are on the Credits page of the app and stored in `data/world/photos.json` and `frontend/src/ideas.json`. We resize and crop them. The start page photo is the Pamban Bridge by IM3847, CC BY-SA 4.0. The images in the README include these photos.
 - Fonts: Catamaran and Mukta Malar, SIL Open Font License. Icons: Google Material Icons, Apache 2.0.
