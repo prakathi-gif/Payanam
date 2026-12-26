@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/logo.webp" alt="Payanam" width="460">
+<img src="docs/payanam-logo.webp" alt="Payanam" width="460">
 
 # Payanam
 
@@ -10,7 +10,7 @@ A multi-agent travel planner that repairs a trip when something goes wrong.
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-0b6477?logo=python&logoColor=white) ![LangGraph agents](https://img.shields.io/badge/LangGraph-agents-0b6477) ![MCP 3 servers](https://img.shields.io/badge/MCP-3_servers-0b6477) ![React 19](https://img.shields.io/badge/React-19-0b6477?logo=react&logoColor=white) ![Tests 229 passed](https://img.shields.io/badge/Tests-229_passed-f5a524)
 
-**[Try it live](https://payanam-h8aq.onrender.com)** | [Video](docs/demo.mp4) | [What is unique](#what-makes-payanam-different) | [How it works](#how-it-works) | [Results](#results) | [Quick start](#quick-start)
+**[Try it live](https://payanam-h8aq.onrender.com)** | [Video](docs/payanam-demo.mp4) | [What is unique](#what-makes-payanam-different) | [How it works](#how-it-works) | [Results](#results) | [Quick start](#quick-start)
 
 </div>
 
@@ -22,9 +22,9 @@ Most AI planners stop once the itinerary is made. Payanam (Tamil for "journey") 
 
 <sub>* Partial results: 15 of 17 trips under today's rules, 16 of 17 (94%) under the rules at the time. See [Results](#results).</sub>
 
-![Payanam plans a trip to Paris, then repairs it after a cancelled flight](docs/demo.gif)
+![Payanam plans a trip to Paris, then repairs it after a cancelled flight](docs/payanam-demo.gif)
 
-**[Try the live site](https://payanam-h8aq.onrender.com)** or [watch the video](docs/demo.mp4) (captions, no sound). Both run without the AI model: plain rules stand in for it. The free server sleeps when nobody uses it, so the first visit can take about a minute, and saved trips are then cleared.
+**[Try the live site](https://payanam-h8aq.onrender.com)** or [watch the video](docs/payanam-demo.mp4) (captions, no sound). Both run without the AI model: plain rules stand in for it. The free server sleeps when nobody uses it, so the first visit can take about a minute, and saved trips are then cleared.
 
 ## The research behind it
 
@@ -73,7 +73,7 @@ The TripTide data was not public when we built this, so we tested on our own tri
 - **Enjoy the trip:** a photo for each day, and something to eat, buy or know near each place.
 - **Take it with you:** download the day-by-day plan as a PDF.
 
-![A cancelled flight and the best fix](docs/screenshots/repair.png)
+![A cancelled flight and the best fix](docs/screenshots/best-fix.png)
 
 ## Quick start
 
