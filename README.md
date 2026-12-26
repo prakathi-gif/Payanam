@@ -10,7 +10,7 @@ A multi-agent travel planner that repairs a trip when something goes wrong.
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-0b6477?logo=python&logoColor=white) ![LangGraph agents](https://img.shields.io/badge/LangGraph-agents-0b6477) ![MCP 3 servers](https://img.shields.io/badge/MCP-3_servers-0b6477) ![React 19](https://img.shields.io/badge/React-19-0b6477?logo=react&logoColor=white) ![Tests 191 passed](https://img.shields.io/badge/Tests-191_passed-f5a524)
 
-[Demo](docs/demo.mp4) | [What is unique](#what-makes-payanam-different) | [How it works](#how-it-works) | [Results](#results) | [Quick start](#quick-start)
+**[Try it live](https://payanam-h8aq.onrender.com)** | [Video](docs/demo.mp4) | [What is unique](#what-makes-payanam-different) | [How it works](#how-it-works) | [Results](#results) | [Quick start](#quick-start)
 
 </div>
 
@@ -24,7 +24,7 @@ Most AI planners stop once the itinerary is made. Payanam (Tamil for "journey") 
 
 ![Payanam plans a trip to Paris, then repairs it after a cancelled flight](docs/demo.gif)
 
-[Watch the video](docs/demo.mp4) (captions, no sound). It was recorded in replay mode, without the AI model.
+**[Try the live site](https://payanam-h8aq.onrender.com)** or [watch the video](docs/demo.mp4) (captions, no sound). Both run without the AI model: plain rules stand in for it. The free server sleeps when nobody uses it, so the first visit can take about a minute, and saved trips are then cleared.
 
 ## The research behind it
 
