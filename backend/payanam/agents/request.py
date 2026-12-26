@@ -198,7 +198,7 @@ def read_with_rules(text: str, today: date) -> Extracted:
     return Extracted(
         origin=origin, destinations=[c for c in cities if c != origin], start_date=start,
         days=length, people=number(r"(\d+)\s*(?:people|persons|adults|of us|friends)"),
-        children=number(r"(\d+)\s*(?:child|kid)"), elderly=number(r"(\d+)\s*(?:elderly|senior)"),
+        children=number(r"(\d+)\s*(?:child|kid)"), elderly=number(r"(\d+)\s*(?:elder|senior)"),
         accessibility="wheelchair" if "wheelchair" in low else None, budget=budget,
         likes=[k for k, v in words.items() if re.search(v, re.sub(r"(?:no|avoid) \w+", "", low))],
         must_visit=[p.name for c in cities if c != origin for p in load_places(c).values()
@@ -261,15 +261,26 @@ def to_brief(found: Extracted, text: str, today: date, how: str) -> Brief:
     # The words decide. A model may miss "by train", which would break a clear wish.
     wanted, refused = read_modes(text)
     forbidden = not_these(wanted, refused) or [m for m in MODES if m in found.forbidden_modes and m not in wanted]
+    people, children, elderly = count_people(found, text)
     positive = lambda n, top: n if n and 0 < n <= top else None
     return Brief(
         text=text, origin=origin, destinations=destinations, start_date=start,
-        days=positive(found.days, 365), people=positive(found.people, 20),
-        children=max(0, min(found.children or 0, 20)), elderly=max(0, min(found.elderly or 0, 20)),
+        days=positive(found.days, 365), people=positive(people, 20), children=children, elderly=elderly,
         accessibility=found.accessibility, budget=positive(found.budget, 1e8), likes=list(found.likes) or None,
         must_visit=list(dict.fromkeys(must)), avoid=avoid, forbidden_modes=forbidden,
         hotel_level={"budget": 1, "mid-range": 2, "comfort": 3}.get(found.hotel_level),
         pace=found.pace, food=found.food, style=read_style(text), notes=notes)
+
+
+def count_people(found: Extracted, text: str) -> tuple[int | None, int, int]:
+    """Everyone, children and elders. "2 adults and 2 kids" is 4 people."""
+    children, elderly = (max(0, min(n or 0, 19)) for n in (found.children, found.elderly))
+    low = text.lower()
+    family = re.search(r"\bfamily of (\d+)", low)
+    adults = re.search(r"(\d+)\s*adults?\b", low)
+    everyone = re.search(r"(\d+)\s*(?:people|persons|of us|friends)\b", low)
+    people = int(family[1]) if family else int(everyone[1]) if everyone else int(adults[1]) + children + elderly if adults else found.people
+    return (max(people, children + elderly + (not elderly)) if people else None), children, elderly
 
 
 def read_style(text: str) -> str | None:
@@ -292,17 +303,9 @@ def questions(brief: Brief, today: date) -> list[dict]:
         asked.append({"field": "destinations", "text": "Where would you like to go?", "options": [
             {"label": c, "patch": {"destinations": [c]}} for c in [*IDEAS, *CITIES] if c != brief.origin], "any_city": True})
     if brief.start_date is None or brief.days is None:
-        first = brief.start_date or next_weekend(today)
-        lengths = [brief.days] if brief.days else [1, 2, 3] if all(map(world.is_home, brief.destinations)) else [3, 5, 7]
-        asked.append({"field": "dates", "text": "When do you start, and for how many days?", "options": [
-            {"label": f"{d:%a %d %b}, {n} day{'s' * (n > 1)}", "patch": {"start_date": d.isoformat(), "days": n}}
-            for d in ([first] if brief.start_date else [first, first + timedelta(days=7)]) for n in lengths]})
+        asked.append({"field": "dates", "text": "When is your trip?", "options": []})
     if brief.people is None:
-        asked.append({"field": "people", "text": "How many people, and are there children or elderly travellers?",
-                      "options": [{"label": "1 adult", "patch": {"people": 1}},
-                                  {"label": "2 adults", "patch": {"people": 2}},
-                                  {"label": "2 adults, 1 child", "patch": {"people": 3, "children": 1}},
-                                  {"label": "2 adults, 2 elderly", "patch": {"people": 4, "elderly": 2}}]})
+        asked.append({"field": "people", "text": "Who is travelling?", "options": []})
     if asked and not brief.forbidden_modes:
         asked.append({"field": "travel", "text": "How do you want to travel?", "help": "Skip this and we choose the best way.", "many": True, "options": [
             {"label": label, "patch": {"travel_by": [m]}} for m, label in (("train", "Train"), ("bus", "Bus or car"), ("flight", "Flight"))]})
@@ -329,7 +332,8 @@ def fill_in(brief: Brief, today: date) -> Brief:
     usual = usual_days(b)
     assume("days", usual, f"{usual} days")
     assume("start_date", next_weekend(today), f"Starting {next_weekend(today):%a %d %b %Y}")
-    assume("people", 2, "2 people")
+    party = min(20, 2 + b.children + b.elderly)
+    assume("people", party, f"{party} people")
     if b.origin is None:
         home = AIRPORTS.get(setting("DEFAULT_ORIGIN_IATA").upper(), "Chennai")
         home = next(c for c in [home, *CITIES] if c not in b.destinations)

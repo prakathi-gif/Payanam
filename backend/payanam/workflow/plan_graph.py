@@ -54,6 +54,8 @@ def patched(brief: Brief, patch: dict, today: date) -> Brief:
         patch["forbidden_modes"] = [m for m in MODES if wanted and m not in wanted]
     if "budget" in brief.assumptions and "budget" not in patch and MOVES_THE_COST & set(patch):
         patch["budget"] = None  # our own guess was for another trip, so it is made again
+    if "style" in brief.assumptions and "style" not in patch and {"children", "elderly"} & set(patch):
+        patch["style"] = None  # children or elders joined or left, so our guess is made again
     extra = set(patch) - EDITABLE
     if extra:
         raise ValueError(f"cannot change {', '.join(sorted(extra))}")

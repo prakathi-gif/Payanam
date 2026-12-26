@@ -1,17 +1,14 @@
-import { Alert, Autocomplete, Button, Chip, Container, Group, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text, TextInput } from '@mantine/core'
+import { Alert, Autocomplete, Button, Chip, Container, Group, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { api, dayName, go, rupees, useLoad, useRun } from './api.js'
 import { firstChoice, LookUp, PlanCards } from './Plans.jsx'
 import KeepNote from './KeepNote.jsx'
 import { Budget, Card, Days, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
 import { Flying, Hero, Icon, usePhotos } from './photos.jsx'
-import TripDays, { LongTrip } from './TripDays.jsx'
+import TripDates, { datesOk } from './TripDates.jsx'
 
 const RIDES = [['train', 'Train'], ['bus', 'Bus or car'], ['flight', 'Flight']]
 const TYPES = ['temple', 'museum', 'nature', 'history', 'shopping', 'food', 'landmark']
-
-// The local date, because toISOString would give yesterday before 5:30 am in India.
-const today = () => new Date().toLocaleDateString('en-CA')
 
 export default function PlanPage({ id }) {
   const { run, error, reload } = useRun(id)
@@ -72,8 +69,11 @@ function Questions({ questions, state, reply, sending }) {
   const [picked, setPicked] = useState({})
   const [typed, setTyped] = useState('')
   const [money, setMoney] = useState('')
-  const [own, setOwn] = useState({ start_date: '', days: state.brief.days ?? '', people: '', sure: false })
+  const { children, elderly } = state.brief
+  const [dates, setDates] = useState({ start_date: state.brief.start_date ?? '', days: state.brief.days ?? '' })
+  const [who, setWho] = useState({ people: 2 + children + elderly, children, elderly })
   const cities = useLoad('/cities')
+  const asks = (field) => questions.some((q) => q.field === field)
   const answer = () => {
     const patch = {}
     for (const q of questions) {
@@ -83,12 +83,12 @@ function Questions({ questions, state, reply, sending }) {
       }
     }
     if (typed.trim()) patch.destinations = [typed.trim()]
-    if (own.start_date) { patch.start_date = own.start_date; delete patch.days }
-    if (own.days && (own.start_date || own.sure)) patch.days = own.days
+    if (asks('dates') && dates.start_date) Object.assign(patch, dates)
+    if (asks('people')) Object.assign(patch, who)
     if (money) { patch.budget = money; delete patch.hotel_level }
-    if (own.people) { patch.people = own.people; delete patch.children; delete patch.elderly }
     reply({ patch })
   }
+  const unready = (asks('dates') && dates.start_date && !datesOk(dates.start_date, dates.days)) || (asks('people') && !peopleOk(who))
   const needsPlace = questions.some((q) => q.field === 'destinations') && !picked.destinations && !typed.trim()
   return (
     <Stack>
@@ -99,21 +99,12 @@ function Questions({ questions, state, reply, sending }) {
             {q.help && <Text size="sm" mb="sm" c="#3c5564">{q.help}</Text>}
             <Chip.Group multiple={!!q.many} value={picked[q.field] ?? (q.many ? [] : null)} onChange={(v) => {
               setPicked({ ...picked, [q.field]: v })
-              if (q.field === 'dates') setOwn({ ...own, start_date: '', sure: false })
-              if (q.field === 'people') setOwn({ ...own, people: '' })
               if (q.field === 'budget') setMoney('')
             }}>
               <Group gap="xs">{q.options.map((o) => <Chip key={o.label} value={o.label} size="md">{o.patch.travel_by && <Icon name={o.patch.travel_by[0]} size={18} className="chip-icon" />}{o.label}</Chip>)}</Group>
             </Chip.Group>
-            {q.field === 'dates' && (
-              <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xl" mt="lg">
-                <TextInput type="date" label="Or choose your own first day" min={today()} value={own.start_date}
-                  onChange={(e) => { setOwn({ ...own, start_date: e.currentTarget.value }); setPicked({ ...picked, dates: null }) }} />
-                <TripDays start={own.start_date} days={own.days} onChange={(v) => { setOwn({ ...own, days: v, sure: true }); setPicked({ ...picked, dates: null }) }} />
-              </SimpleGrid>
-            )}
-            {q.field === 'people' && <NumberInput mt="md" maw={220} label="Or type the number of people" min={1} max={20} allowDecimal={false} value={own.people}
-              onChange={(v) => { setOwn({ ...own, people: v }); setPicked({ ...picked, people: null }) }} />}
+            {q.field === 'dates' && <TripDates start={dates.start_date} days={dates.days} onChange={(v) => setDates({ ...dates, ...v })} />}
+            {q.field === 'people' && <People {...who} onChange={setWho} />}
             {q.field === 'budget' && <NumberInput mt="md" maw={280} label="Or type the total for everyone, in rupees" prefix="₹" thousandSeparator="," thousandsGroupStyle="lakh" min={1} step={1000} allowDecimal={false} value={money}
               onChange={(v) => { setMoney(v); setPicked({ ...picked, budget: null }) }} />}
             {q.any_city && <Autocomplete mt="md" label="Or type any city or country" data={cities.data ?? []} limit={8} value={typed} onChange={setTyped} />}
@@ -122,7 +113,7 @@ function Questions({ questions, state, reply, sending }) {
       ))}
       <Text size="sm">We assume anything you skip, and show you what we assumed.</Text>
       <Group>
-        <Button size="md" color="marigold.5" autoContrast onClick={answer} loading={sending} disabled={needsPlace}>Make my plan</Button>
+        <Button size="md" color="marigold.5" autoContrast onClick={answer} loading={sending} disabled={needsPlace || unready}>Make my plan</Button>
         <Button size="md" variant="default" onClick={() => reply({ just_plan: true })} disabled={sending || needsPlace}>Just plan it for me</Button>
       </Group>
     </Stack>
@@ -173,16 +164,16 @@ function Review({ state, edit, reply, sending, photos, plans, plan, setPicked })
 
 const HOTELS = [['1', 'Budget'], ['2', 'Mid-range'], ['3', 'Luxury']]
 const PACES = [['relaxed', 'Relaxed'], ['packed', 'Packed']]
-const NAMES = { travel_by: 'travel', hotel_level: 'hotel', days: 'days', people: 'people', budget: 'budget', likes: 'what you like', pace: 'speed',
+const NAMES = { travel_by: 'travel', hotel_level: 'hotel', days: 'days', people: 'people', children: 'children', elderly: 'elders', adults: 'at least one adult or elder', budget: 'budget', likes: 'what you like', pace: 'speed',
   origin: 'starting city', destinations: 'cities', start_date: 'first day', style: 'travel style', must_visit: 'must-see places', skip: 'removed places' }
-const NEEDED = ['days', 'people', 'budget', 'origin', 'destinations', 'start_date']
+const NEEDED = ['days', 'budget', 'origin', 'destinations', 'start_date']
 const same = (a, b) => JSON.stringify([a].flat().toSorted()) === JSON.stringify([b].flat().toSorted())
 
 // Every change waits here until "Update my plan". A new plan starts with no changes.
 function useEdit(brief) {
   const key = JSON.stringify(brief)
   const [box, setBox] = useState({})
-  const changes = box.key === key ? box.changes : {}
+  const changes = (box.key === key && box.changes) || {}
   const banned = brief?.forbidden_modes ?? []
   const now = brief && { ...brief, likes: brief.likes ?? [], skip: brief.skip ?? [], travel_by: banned.length ? RIDES.map(([m]) => m).filter((m) => !banned.includes(m)) : [] }
   const get = (field) => (field in changes ? changes[field] : now[field])
@@ -193,7 +184,10 @@ function useEdit(brief) {
   }
   const flip = (field, item) => set(field, get(field).includes(item) ? get(field).filter((x) => x !== item) : [...get(field), item])
   const changed = Object.keys(changes)
-  return { get, set, flip, changes, changed, clear: () => setBox({}), missing: NEEDED.filter((f) => f in changes && !(Array.isArray(changes[f]) ? changes[f].length : changes[f])) }
+  // Fields that belong together, such as people and children, change in one go.
+  const setMany = (values) => setBox({ key, changes: Object.fromEntries(Object.entries({ ...changes, ...values }).filter(([f, v]) => !same(v, now[f]))) })
+  return { get, set, setMany, flip, changes, changed, clear: () => setBox({}), missing: NEEDED.filter((f) => f in changes && !(Array.isArray(changes[f]) ? changes[f].length : changes[f]))
+    .concat(now && !peopleOk({ people: get('people'), children: get('children'), elderly: get('elderly') }) ? ['adults'] : []) }
 }
 
 function Pick({ label, field, options, edit }) {
@@ -207,19 +201,34 @@ function Pick({ label, field, options, edit }) {
   )
 }
 
-function Stepper({ label, field, edit, step = 1, max, money, children }) {
-  const value = edit.get(field)
+function Stepper({ label, id, value, onChange, step = 1, min = 1, max, money, children }) {
   const words = money ? rupees(step) : step
   return (
     <div>
-      <label htmlFor={field}>{label}</label>
+      <label htmlFor={id}>{label}</label>
       <Group gap="xs" wrap="nowrap">
-        <Button variant="default" size="md" px="md" aria-label={`${label}: ${words} less`} disabled={!(value > step)} onClick={() => edit.set(field, value - step)}>−</Button>
-        <NumberInput id={field} size="md" w={money ? 140 : 72} hideControls min={1} max={max} allowDecimal={false} value={value ?? ''} onChange={(v) => edit.set(field, v)}
+        <Button variant="default" size="md" px="md" aria-label={`${label}: ${words} less`} disabled={!(value - step >= min)} onClick={() => onChange(value - step)}>−</Button>
+        <NumberInput id={id} size="md" w={money ? 140 : 72} hideControls min={min} max={max} clampBehavior={money ? 'blur' : 'strict'} allowDecimal={false} allowNegative={false} allowLeadingZeros={false} value={value ?? ''} onFocus={(e) => e.currentTarget.select()} onChange={onChange}
           {...(money ? { prefix: '₹', thousandSeparator: ',', thousandsGroupStyle: 'lakh' } : { styles: { input: { textAlign: 'center' } } })} />
-        <Button variant="default" size="md" px="md" aria-label={`${label}: ${words} more`} disabled={value >= max} onClick={() => edit.set(field, (value || 0) + step)}>+</Button>
+        <Button variant="default" size="md" px="md" aria-label={`${label}: ${words} more`} disabled={value >= max} onClick={() => onChange((value || 0) + step)}>+</Button>
       </Group>
       {children}
+    </div>
+  )
+}
+
+const MOST_PEOPLE = 20
+const peopleOk = ({ people, children }) => people - children >= 1 && people <= MOST_PEOPLE
+
+// Adults, children and elders each have a box. We add them up.
+function People({ people, children, elderly, onChange }) {
+  const count = { adults: people - children - elderly, children, elderly }
+  const change = (kind) => (v) => { const c = { ...count, [kind]: Number(v) || 0 }; onChange({ people: c.adults + c.children + c.elderly, children: c.children, elderly: c.elderly }) }
+  const box = (kind, label) => <Stepper id={kind} label={label} min={0} max={MOST_PEOPLE - people + count[kind]} value={count[kind]} onChange={change(kind)} />
+  return (
+    <div>
+      <div className="steps">{box('adults', 'Adults')}{box('children', 'Children')}{box('elderly', 'Elders')}</div>
+      <Text mt="xs" fw={600} role="status">{peopleOk({ people, children }) ? `Total: ${people} ${people === 1 ? 'person' : 'people'}` : 'Add at least one adult or elder.'}</Text>
     </div>
   )
 }
@@ -246,20 +255,17 @@ function ChangeTrip({ brief, edit, total }) {
           </Group>
         </fieldset>
         <Pick label="Hotel" field="hotel_level" options={HOTELS} edit={edit} />
-        <div className="steps">
-          <Stepper label="Days" field="days" max={90} edit={edit} />
-          <Stepper label="People" field="people" max={20} edit={edit} />
-        </div>
-        <Stepper label="Budget for everyone" field="budget" money step={brief.budget >= 50000 ? 5000 : 1000} edit={edit}>
+        <TripDates start={edit.get('start_date')} days={edit.get('days')} onChange={edit.setMany} />
+        <Stepper label="Budget for everyone" id="budget" money step={brief.budget >= 50000 ? 5000 : 1000} value={edit.get('budget')} onChange={(v) => edit.set('budget', v)}>
           {total > 0 && <Text size="sm" mt={4} className="num">This plan costs {rupees(total)}</Text>}
         </Stepper>
-        <fieldset>
+        <People people={edit.get('people')} children={edit.get('children')} elderly={edit.get('elderly')} onChange={edit.setMany} />
+        <Pick label="Speed" field="pace" options={PACES} edit={edit} />
+        <fieldset className="wide">
           <legend>You like</legend>
           <Group gap="xs">{TYPES.map((t) => <Chip key={t} size="md" checked={edit.get('likes').includes(t)} onChange={() => edit.flip('likes', t)}>{t[0].toUpperCase() + t.slice(1)}</Chip>)}</Group>
         </fieldset>
-        <Pick label="Speed" field="pace" options={PACES} edit={edit} />
       </div>
-      <LongTrip days={edit.get('days')} />
       {removed.length > 0 && (
         <fieldset>
           <legend>Places you removed</legend>
@@ -267,12 +273,11 @@ function ChangeTrip({ brief, edit, total }) {
         </fieldset>
       )}
       <details className="more">
-        <summary>Change cities, first day or must-see places</summary>
+        <summary>Change cities or must-see places</summary>
         <SimpleGrid cols={{ base: 1, sm: 2 }}>
           <Autocomplete label="Start from" data={cities.data ?? []} limit={8} value={edit.get('origin') ?? ''} onChange={(v) => edit.set('origin', v)} />
           <TagsInput label="Visit" description="Any city in the world. Press Enter after each one." data={cities.data ?? []} limit={8} maxTags={5} acceptValueOnBlur
             value={edit.get('destinations')} onChange={(v) => edit.set('destinations', v)} />
-          <TextInput label="First day" type="date" min={today()} value={edit.get('start_date') ?? ''} onChange={(e) => edit.set('start_date', e.currentTarget.value)} />
           <MultiSelect label="Must visit" searchable data={options} value={edit.get('must_visit').filter((m) => options.some((o) => o.value === m))} onChange={(v) => edit.set('must_visit', v)} />
           <Select label="If something goes wrong, protect" value={edit.get('style')} onChange={(v) => edit.set('style', v)} allowDeselect={false}
             data={[{ value: 'balanced', label: 'A bit of everything' }, { value: 'business', label: 'Arriving on time' }, { value: 'budget', label: 'The sights' }, { value: 'family', label: 'A good hotel, no late nights' }]} />

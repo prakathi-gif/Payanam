@@ -181,9 +181,11 @@ main { flex: 1; }
 .famous i { font-style: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .chip-icon { vertical-align: -4px; margin-right: 6px; }
 .change fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-.change legend, .choices label[for=days], .choices label[for=people], .choices label[for=budget] { display: block; padding: 0; margin-bottom: 8px; font-weight: 700; }
+.change legend, .change .steps label, .choices label[for=budget], .choices .mantine-TextInput-label, .steps label { display: block; padding: 0; margin-bottom: 8px; font-weight: 700; }
 .choices { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 32px; margin-bottom: 20px; }
-.steps { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.steps { display: flex; flex-wrap: wrap; gap: 16px 18px; }
+.choices .wide { grid-column: 1 / -1; }
+.page input[type=date] { cursor: pointer; }
 .more { margin-top: 16px; }
 .more summary { cursor: pointer; padding: 8px 0; font-weight: 600; color: var(--peacock); }
 .swap { min-height: 32px; margin-top: 6px; padding: 2px 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--peacock); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }

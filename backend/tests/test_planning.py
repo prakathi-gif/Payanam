@@ -218,7 +218,8 @@ def test_removing_every_place_is_explained():
     b = fill_in(brief("Coimbatore to Madurai for 2 days, 2 people"), TODAY)
     everything = [p.id for p in load_places("Madurai").values()]
     made = propose(b.model_copy(update={"skip": everything}), RULES)
-    assert made.trip is None and made.problem
+    assert made.trip is None and "removed every place" in made.problem
+    assert "Put back the places you removed" in [c["label"] for c in ways_out(b.model_copy(update={"skip": everything}))]
 
 
 def test_a_repair_never_brings_back_a_removed_place(tmp_path):
@@ -232,7 +233,9 @@ def test_a_repair_never_brings_back_a_removed_place(tmp_path):
     svc.reply(run, {"action": "approve"})
     visit = next(i for i in svc.store.trip(run).items if i.type == "activity")
     fix = svc.new_repair(run, make_disruption(svc.store.trip(run), "place_closed", visit.id))
-    for option in svc.view(fix)["state"]["options"]:
+    found = svc.view(fix)["state"]["valid"]
+    assert found
+    for option in found:
         assert first not in {i["place_id"] for i in option["trip"]["items"]}
 
 
@@ -242,3 +245,23 @@ def test_leaving_out_a_city_drops_its_must_visit_places():
     place = next(iter(load_places("Rameswaram")))
     b = patched(b, {"must_visit": [place]}, TODAY)
     assert patched(b, {"destinations": ["Madurai"]}, TODAY).must_visit == []
+
+
+@pytest.mark.parametrize("said, who", [
+    ("2 adults and 2 kids", (4, 2, 0)), ("2 adults, 1 child, 2 elders", (5, 1, 2)), ("4 people, 1 child", (4, 1, 0)),
+    ("family of 4 with 2 children", (4, 2, 0)), ("2 people", (2, 0, 0)), ("1 adult", (1, 0, 0))])
+def test_children_and_elders_are_counted(said, who):
+    b = brief(f"Chennai to Madurai for 2 days, {said}")
+    assert (b.people, b.children, b.elderly) == who
+
+
+def test_only_children_named_means_two_adults_come_too():
+    b = brief("Chennai to Madurai with 2 kids")
+    assert b.people is None and fill_in(b, TODAY).people == 4
+
+
+def test_our_guess_of_the_style_follows_the_travellers():
+    from payanam.workflow.plan_graph import patched
+    b = fill_in(brief("Chennai to Madurai for 2 days, 2 people"), TODAY)
+    assert b.style == "balanced"
+    assert fill_in(patched(b, {"people": 3, "children": 1}, TODAY), TODAY).style == "family"

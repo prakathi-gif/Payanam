@@ -244,6 +244,8 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
         return Proposal(can_change=False, problem="We could not look up places for this city just now. "
                         "Check your internet connection and try again in a minute.")
     empty = [c for c in b.destinations if all(p.city != c for p in places.values())]
+    if empty and any(load_places()[p].city in empty for p in b.skip):
+        return Proposal(problem=f"You removed every place we know in {' and '.join(empty)}. Put some back to continue.")
     if empty:
         return Proposal(can_change=False, problem=f"We found no known sights in {' and '.join(empty)}. Please choose a bigger city nearby.")
 
@@ -296,7 +298,7 @@ def propose(b: Brief, llm: LLM, log: Callable[[str, str], None] = lambda agent, 
 
 def ways_out(b: Brief, gap: float | None = None) -> list[dict]:
     """Changes that really lead to a valid plan. Each one is tried first."""
-    ideas = []
+    ideas = [("Put back the places you removed", {"skip": []})] if b.skip and not gap else []
     for mode in [m for m in MODES if m in b.forbidden_modes] if not gap else []:
         ideas.append((f"Go by {by([mode])} instead", {"forbidden_modes": [m for m in MODES if m != mode]}))
     if len(b.forbidden_modes) > 1 and len(b.destinations) > 1:
