@@ -6,6 +6,12 @@ Payanam (Tamil for "journey") plans trips of 1 to 3 days in South India from a p
 
 > **Demo GIF:** not recorded yet. Follow [docs/DEMO.md](docs/DEMO.md) and put the file at `docs/demo.gif`.
 
+New here? The [project guide](project-guide/README.md) explains the agents in simple words.
+
+![A cancelled train and the best fix](docs/screenshots/5-repair.png)
+
+[More screenshots](docs/screenshots/README.md)
+
 ## The problem
 
 Most AI planners stop once the itinerary is made. One cancelled train can break the hotel check-in, the visits and the budget, and the traveller has to fix it all by hand.
