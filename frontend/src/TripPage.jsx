@@ -1,13 +1,16 @@
-import { Accordion, Alert, Button, Checkbox, Container, Group, List, Modal, NumberInput, Select, Stack, Tabs, Text, Textarea } from '@mantine/core'
+import { Alert, Button, Checkbox, Container, Group, List, Modal, NumberInput, Select, Stack, Tabs, Text, Textarea } from '@mantine/core'
 import { useState } from 'react'
 import { api, dayName, go, rupees, useLoad } from './api.js'
+import { LookUp, PlanCards } from './Plans.jsx'
 import KeepNote from './KeepNote.jsx'
 import { Budget, Card, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
 import { citiesOf, Hero, usePhotos } from './photos.jsx'
 
 export default function TripPage({ id }) {
   const { data, error, reload } = useLoad(`/trips/${id}`)
-  const risk = useLoad(`/trips/${id}/risk`)
+  const [picked, setPicked] = useState(null)
+  const [saving, setSaving] = useState(false)
+  const [failed, setFailed] = useState(null)
   const [open, setOpen] = useState(false)
   const [check, setCheck] = useState({})
 
@@ -17,6 +20,15 @@ export default function TripPage({ id }) {
   if (!data) return <><Hero title="Your trip" back={{ label: 'Back to start' }} /><Container size="lg" className="page low">{error ? <Problem onRetry={reload}>{error}</Problem> : <Loading label="Loading your trip" />}</Container></>
   const { trip } = data
   const first = trip.items.reduce((a, i) => (i.start < a ? i.start : a), trip.items[0].start)
+
+  const plan = data.plans?.find((p) => p.id === (picked ?? trip.plan))
+  const other = plan && plan.id !== trip.plan
+  const shown = plan?.trip ?? trip
+  const usePlan = async () => {
+    setSaving(true); setFailed(null)
+    try { await api(`/trips/${id}/plan`, { plan: plan.id, version: trip.version }); setPicked(null); await reload() } catch (e) { setFailed(e.message) }
+    setSaving(false)
+  }
 
   const checkNow = async () => {
     setCheck({ busy: true })
@@ -40,20 +52,26 @@ export default function TripPage({ id }) {
         {check.error && <Problem onRetry={checkNow}>{check.error}</Problem>}
         {check.result && <CheckResult result={check.result} start={start} />}
       </div>
-      <Tabs className="tabs" variant="pills" radius="md" defaultValue="plan" keepMounted={false}>
-        <Tabs.List mb="md"><Tabs.Tab value="plan">Plan</Tabs.Tab><Tabs.Tab value="risk">Weak points</Tabs.Tab><Tabs.Tab value="history">History</Tabs.Tab></Tabs.List>
-        <Tabs.Panel value="plan">
-          <div className="split">
-            <Stack><KeepNote check={data.check} tips={trip.tips} /><Glance overview={data.overview} /><Card><Timeline items={trip.items} free={data.overview?.free_days} photos={photos.places} /></Card></Stack>
-            <Stack>
-              <Card className="panel tint"><Budget total={data.total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
-              <Ways ways={trip.ways} /><Trust trust={data.trust} />
-            </Stack>
-          </div>
-        </Tabs.Panel>
-        <Tabs.Panel value="risk"><Risk {...risk} /></Tabs.Panel>
-        <Tabs.Panel value="history"><History trip={trip} /></Tabs.Panel>
-      </Tabs>
+      <PlanCards plans={data.plans} value={plan?.id} onChange={setPicked} saved={trip.plan} />
+      {other && (
+        <Group className="switch">
+          <Text>You are looking at another plan. Your saved trip has not changed.</Text>
+          <Button color="marigold.5" autoContrast onClick={usePlan} loading={saving}>Use this plan instead</Button>
+        </Group>
+      )}
+      {failed && <Problem>{failed}</Problem>}
+      <div className="split">
+        <Stack>
+          <KeepNote check={data.check} tips={trip.tips} />
+          <LookUp names={plan?.names} />
+          <Glance overview={data.overview} />
+          <Card><Timeline items={shown.items} free={data.overview?.free_days} photos={photos.places} /></Card>
+        </Stack>
+        <Stack>
+          <Card className="panel tint"><Budget total={plan?.total ?? data.total} budget={trip.rules.budget} reserve={shown.reserve} /></Card>
+          <Ways ways={trip.ways} /><Trust trust={plan?.trust ?? data.trust} />
+        </Stack>
+      </div>
       <Trigger opened={open} close={() => setOpen(false)} trip={trip} start={start} />
     </Stack>
     </Container>
@@ -131,35 +149,5 @@ function Trigger({ opened, close, trip, start }) {
         {error && <Problem>{error}</Problem>}
       </Stack>
     </Modal>
-  )
-}
-
-function Risk({ data, error, reload }) {
-  if (error) return <Problem onRetry={reload}>{error}</Problem>
-  if (!data) return <Loading label="Working out the weak points" />
-  const percent = (x) => (x < 0.01 ? 'under 1%' : `${Math.round(100 * x)}%`)
-  return (
-    <Card title="Where this trip could break">
-      <Text>In {percent(data.chance_of_trouble)} of {data.runs.toLocaleString('en-IN')} simulated trips, at least one thing went wrong.</Text>
-      <List my="sm">{data.weak_points.map((w) => <List.Item key={w.item_id}>{w.name}: {percent(w.chance)}</List.Item>)}</List>
-      <Text size="sm" c="#3c5564">Delay figures: {data.assumptions.toLowerCase()}. Use this to compare parts of the trip, not as a forecast.</Text>
-    </Card>
-  )
-}
-
-function History({ trip }) {
-  if (!trip.history.length) return <Card><Text c="#3c5564">This is the first version. Each repair you accept is listed here.</Text></Card>
-  return (
-    <Stack>
-      <Text>You are on version {trip.version}.</Text>
-      <Accordion variant="separated" styles={{ item: { background: '#fff' } }}>
-        {[...trip.history].reverse().map((h) => (
-          <Accordion.Item key={h.version} value={String(h.version)}>
-            <Accordion.Control>Version {h.version}, {rupees(h.items.reduce((s, i) => s + i.cost, 0))}. Replaced because: {h.reason}</Accordion.Control>
-            <Accordion.Panel><Timeline items={h.items} compact /></Accordion.Panel>
-          </Accordion.Item>
-        ))}
-      </Accordion>
-    </Stack>
   )
 }

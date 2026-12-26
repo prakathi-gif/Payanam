@@ -22,9 +22,9 @@ Taken in replay mode, with simulated trains, hotels and prices, and without the 
 
 ![5. A train is cancelled: the best fix, old and new plan](5-repair.png)
 
-## 6. History of every change
+## 6. Choose between plans, with names to look up
 
-![6. History of every change](6-history.png)
+![6. Choose between plans](6-plans.png)
 
 ## 7. On a phone
 

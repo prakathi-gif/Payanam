@@ -1,0 +1,2142 @@
+{
+"Coimbatore": {
+"0": [
+{
+"name": "TTDC Hotel Tamil Nadu Coimbatore",
+"stars": null
+},
+{
+"name": "Hotel CAG Pride",
+"stars": null
+},
+{
+"name": "Ibis",
+"stars": null
+},
+{
+"name": "Taj Vivanta",
+"stars": null
+},
+{
+"name": "OYO Homes Race Course",
+"stars": null
+},
+{
+"name": "O By Tamara Coimbatore",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Deja Vu",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Hotel Alankar",
+"stars": 3
+},
+{
+"name": "Hotel City Tower",
+"stars": 3
+},
+{
+"name": "Heritage Inn",
+"stars": 3
+}
+],
+"3": []
+},
+"Madurai": {
+"0": [
+{
+"name": "Hotel Senthil Residency",
+"stars": null
+},
+{
+"name": "Hotel Rathna Residency",
+"stars": null
+},
+{
+"name": "Hotel Royal Court",
+"stars": null
+},
+{
+"name": "Hotel Sree Devi",
+"stars": null
+},
+{
+"name": "Regency Madurai by GRT Hotels",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Hotel Lakeview",
+"stars": 2
+},
+{
+"name": "Arathi hotel",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Hotel Lotus",
+"stars": 3
+},
+{
+"name": "Weshtern Park",
+"stars": 3
+},
+{
+"name": "JC Residency Hotel",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "The Gateway Hotel Pasumalai",
+"stars": 5
+}
+]
+},
+"Rameswaram": {
+"0": [
+{
+"name": "Gujrat Bhawan",
+"stars": null
+},
+{
+"name": "HOTEL VEL RESIDENCY",
+"stars": null
+}
+],
+"1": [],
+"2": [],
+"3": []
+},
+"Chennai": {
+"0": [
+{
+"name": "Taj Connemara",
+"stars": null
+},
+{
+"name": "Taj Coromandel",
+"stars": null
+},
+{
+"name": "Hotel Savera",
+"stars": null
+},
+{
+"name": "Chola Sheraton",
+"stars": null
+},
+{
+"name": "Accord Metropolitan",
+"stars": null
+},
+{
+"name": "Residency Towers",
+"stars": null
+}
+],
+"1": [],
+"2": [
+{
+"name": "Vestin Park",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "GRT Grand Days",
+"stars": 5
+}
+]
+},
+"Kochi": {
+"0": [
+{
+"name": "No 18 Hotel",
+"stars": null
+},
+{
+"name": "Hotel Taj Gateway",
+"stars": null
+},
+{
+"name": "Abad Atrium Hotel",
+"stars": null
+},
+{
+"name": "Hotel Abad Plaza",
+"stars": null
+},
+{
+"name": "The Dunes Cochin",
+"stars": null
+},
+{
+"name": "Green Dreams",
+"stars": null
+}
+],
+"1": [],
+"2": [
+{
+"name": "Tower House Hotel",
+"stars": 3
+},
+{
+"name": "Grand Hotel",
+"stars": 3
+},
+{
+"name": "South Gate Residency",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Le Méridien",
+"stars": 5
+},
+{
+"name": "Crowne Plaza Kochi",
+"stars": 5
+},
+{
+"name": "Vivanta Ernakulam",
+"stars": 5
+},
+{
+"name": "Old Harbour Hotel",
+"stars": 4
+},
+{
+"name": "Cochin Seaport Hotel",
+"stars": 4
+},
+{
+"name": "Eighth Bastion",
+"stars": 4
+}
+]
+},
+"Agra": {
+"0": [
+{
+"name": "Daawat",
+"stars": null
+},
+{
+"name": "Hotel Sidhartha",
+"stars": null
+},
+{
+"name": "Howard Park Plaza",
+"stars": null
+},
+{
+"name": "Hotel Seven Hills Tower",
+"stars": null
+},
+{
+"name": "Hotel Taj Plaza",
+"stars": null
+},
+{
+"name": "Aman Homestay, A Boutique Hotel",
+"stars": null
+}
+],
+"1": [],
+"2": [],
+"3": [
+{
+"name": "DoubleTree by Hilton Hotel Agra",
+"stars": 5
+},
+{
+"name": "TajView",
+"stars": 5
+},
+{
+"name": "The Oberoi Amarvilas",
+"stars": 5
+},
+{
+"name": "ITC Mughal",
+"stars": 5
+},
+{
+"name": "Courtyard by Marriott Agra",
+"stars": 5
+}
+]
+},
+"Amsterdam": {
+"0": [
+{
+"name": "Die Port van Cleve",
+"stars": null
+},
+{
+"name": "The Hoxton",
+"stars": null
+},
+{
+"name": "Park Plaza Victoria Hotel",
+"stars": null
+},
+{
+"name": "Tivoli Doelen Amsterdam",
+"stars": null
+},
+{
+"name": "Krisotel Amsterdam",
+"stars": null
+},
+{
+"name": "Backstage Hotel",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Hotel Mozart",
+"stars": 2
+},
+{
+"name": "Hotel Armada",
+"stars": 2
+},
+{
+"name": "Townhouse Hotel",
+"stars": 2
+},
+{
+"name": "Hotel de Munck",
+"stars": 2
+},
+{
+"name": "Di-Ann City Centre Hotel",
+"stars": 2
+},
+{
+"name": "Sharm Hotel",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Linden",
+"stars": 3
+},
+{
+"name": "Quentin Hotel",
+"stars": 3
+},
+{
+"name": "Bastion Hotel Amsterdam Noord",
+"stars": 3
+},
+{
+"name": "Bastion Hotel Amsterdam Amstel",
+"stars": 3
+},
+{
+"name": "Avenue Hotel",
+"stars": 3
+},
+{
+"name": "Hotel CC",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Hotel Twenty Seven",
+"stars": 5
+},
+{
+"name": "Anantara Grand Hotel Krasnapolsky",
+"stars": 5
+},
+{
+"name": "Pulitzer",
+"stars": 5
+},
+{
+"name": "The Dylan",
+"stars": 5
+},
+{
+"name": "Hotel de l'Europe",
+"stars": 5
+},
+{
+"name": "Andaz Amsterdam Prinsengracht, by Hyatt",
+"stars": 5
+}
+]
+},
+"Bangkok": {
+"0": [
+{
+"name": "Lebua at State Tower",
+"stars": null
+},
+{
+"name": "Pullman Bangkok Hotel G",
+"stars": null
+},
+{
+"name": "Grande Centre Point Ratchadamri",
+"stars": null
+},
+{
+"name": "W Hotel Bangkok",
+"stars": null
+},
+{
+"name": "Centara Grand",
+"stars": null
+},
+{
+"name": "Montien Hotel Surawong Bangkok",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Baan Glang Soi",
+"stars": 2
+},
+{
+"name": "Studio Nana",
+"stars": 2
+},
+{
+"name": "Bangkok Inn",
+"stars": 1
+},
+{
+"name": "Miami Hotel",
+"stars": 2
+},
+{
+"name": "Florida Hotel",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Nine Design Place Hotel",
+"stars": 3
+},
+{
+"name": "Hotel Ibis Bangkok Siam",
+"stars": 3
+},
+{
+"name": "Top High Airport Link Hotel",
+"stars": 3
+},
+{
+"name": "Bed by City",
+"stars": 3
+},
+{
+"name": "Easy Planet Bangkok Surawong",
+"stars": 3
+},
+{
+"name": "Amber Boutique Silom",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Millennium Hilton Bangkok",
+"stars": 5
+},
+{
+"name": "The Okura Prestige Bangkok Hotel",
+"stars": 5
+},
+{
+"name": "Conrad Bangkok",
+"stars": 5
+},
+{
+"name": "Conrad Bangkok Residences",
+"stars": 5
+},
+{
+"name": "Pathumwan Princess Hotel",
+"stars": 5
+},
+{
+"name": "Waldorf Astoria Bangkok",
+"stars": 5
+}
+]
+},
+"Barcelona": {
+"0": [
+{
+"name": "Cram",
+"stars": null
+},
+{
+"name": "The Corner",
+"stars": null
+},
+{
+"name": "Olivia Balmes Hotel",
+"stars": null
+},
+{
+"name": "Hotel Royal Passeig de Gracia",
+"stars": null
+},
+{
+"name": "Renaissance Barcelona Hotel",
+"stars": null
+},
+{
+"name": "Almanac",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Petit Palace Junior",
+"stars": 2
+},
+{
+"name": "Via Augusta",
+"stars": 2
+},
+{
+"name": "chic&basic Lemon Hotel",
+"stars": 2
+},
+{
+"name": "Hotel Pelayo Barcelona",
+"stars": 1
+},
+{
+"name": "Hotel Ginebra",
+"stars": 1
+},
+{
+"name": "Hostal la Palmera",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Room Mate Emma Hotel",
+"stars": 3
+},
+{
+"name": "Petit Palace Aston",
+"stars": 3
+},
+{
+"name": "Catalonia Portal de l'Àngel",
+"stars": 3
+},
+{
+"name": "H10 racó del pi",
+"stars": 3
+},
+{
+"name": "Hotel ILUNION Auditori",
+"stars": 3
+},
+{
+"name": "Park Hotel Barcelona",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Monument Hotel",
+"stars": 5
+},
+{
+"name": "Hotel Ohla Eixample",
+"stars": 5
+},
+{
+"name": "Majestic Hotel & Spa",
+"stars": 5
+},
+{
+"name": "Mandarin Oriental",
+"stars": 5
+},
+{
+"name": "BLESS Barcelona",
+"stars": 5
+},
+{
+"name": "El Palauet Barcelona",
+"stars": 5
+}
+]
+},
+"Bengaluru": {
+"0": [
+{
+"name": "Ramanashree Richmond",
+"stars": null
+},
+{
+"name": "The Ritz-Carlton",
+"stars": null
+},
+{
+"name": "Oxford Inn",
+"stars": null
+},
+{
+"name": "Radisson Blu Hotel, Atria",
+"stars": null
+},
+{
+"name": "Ivory Tower",
+"stars": null
+},
+{
+"name": "Ashraya International",
+"stars": null
+}
+],
+"1": [],
+"2": [
+{
+"name": "Nalapad's Hotel Bangalore International",
+"stars": 3
+},
+{
+"name": "Minla Hotel",
+"stars": 3
+},
+{
+"name": "Woodlands",
+"stars": 3
+},
+{
+"name": "Rosewood International Hotel",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Conrad Bengaluru",
+"stars": 5
+},
+{
+"name": "Taj West End",
+"stars": 5
+},
+{
+"name": "The Lalit Ashok",
+"stars": 5
+},
+{
+"name": "The Park Bangalore",
+"stars": 5
+},
+{
+"name": "Taj MG Road",
+"stars": 5
+},
+{
+"name": "The Paul",
+"stars": 5
+}
+]
+},
+"Colombo": {
+"0": [
+{
+"name": "Galle Face Hotel",
+"stars": null
+},
+{
+"name": "Cinnamon Grand Colombo",
+"stars": null
+},
+{
+"name": "Grand Oriental Hotel",
+"stars": null
+},
+{
+"name": "City Beds - The Regent",
+"stars": null
+},
+{
+"name": "The Steuart",
+"stars": null
+},
+{
+"name": "Galadari Hotel",
+"stars": null
+}
+],
+"1": [],
+"2": [],
+"3": [
+{
+"name": "Hilton Colombo",
+"stars": 5
+},
+{
+"name": "The Kingsbury",
+"stars": 5
+},
+{
+"name": "Shangri-La Hotel Colombo",
+"stars": 5
+},
+{
+"name": "Hilton Colombo Residences",
+"stars": 5
+},
+{
+"name": "ITC Ratnadipa Colombo",
+"stars": 5
+},
+{
+"name": "Grand Hyatt Colombo",
+"stars": 5
+}
+]
+},
+"Denpasar": {
+"0": [
+{
+"name": "Prime Plaza Hotel Sanur - Bali",
+"stars": null
+},
+{
+"name": "Bunk Bed Hotel Denpasar Bali",
+"stars": null
+},
+{
+"name": "Hotel Puri Kedaton",
+"stars": null
+},
+{
+"name": "Hotel Neo Denpasar",
+"stars": null
+},
+{
+"name": "Golden Tulip Essential Denpasar",
+"stars": null
+},
+{
+"name": "Cityzen Renon",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Amaris",
+"stars": 2
+},
+{
+"name": "Hotel Gatsu Indah",
+"stars": 1
+},
+{
+"name": "Puri Dalem",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Hotel Sanur Agung",
+"stars": 3
+},
+{
+"name": "Hotel Patrisia",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Ivory Resort Seminyak",
+"stars": 4
+}
+]
+},
+"Hyderabad": {
+"0": [
+{
+"name": "Hotel Aflah",
+"stars": null
+},
+{
+"name": "Taj Deccan",
+"stars": null
+},
+{
+"name": "Park Continental Hotel",
+"stars": null
+},
+{
+"name": "Meredian Orchid",
+"stars": null
+},
+{
+"name": "Hotel Golkonda",
+"stars": null
+},
+{
+"name": "Hotel Alekhya Residency",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Royal Plaza Hotel",
+"stars": 1
+}
+],
+"2": [
+{
+"name": "OYO Imax Inn",
+"stars": 3
+},
+{
+"name": "Hotel Royal Plaza",
+"stars": 3
+},
+{
+"name": "Fortune Select Manohar",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Taj Krishna",
+"stars": 5
+}
+]
+},
+"Istanbul": {
+"0": [
+{
+"name": "Hotel New House",
+"stars": null
+},
+{
+"name": "Paris hotel",
+"stars": null
+},
+{
+"name": "OBA HOTEL",
+"stars": null
+},
+{
+"name": "Hotel Arcadia Blue",
+"stars": null
+},
+{
+"name": "Hotel Sapphire",
+"stars": null
+},
+{
+"name": "Sultan’s Inn",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Prestige",
+"stars": 2
+},
+{
+"name": "Avrasya Queen Hotel",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Angel's Home Hotel",
+"stars": 3
+},
+{
+"name": "Hampton by Hilton Istanbul Merter",
+"stars": 3
+},
+{
+"name": "My Dora Hotel",
+"stars": 3
+},
+{
+"name": "Santa Sophia",
+"stars": 3
+},
+{
+"name": "Lalinn Hotel",
+"stars": 3
+},
+{
+"name": "ALL INN",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "DoubleTree by Hilton Hotel Istanbul - Old Town",
+"stars": 5
+},
+{
+"name": "Sura Design Hotel and Suites",
+"stars": 5
+},
+{
+"name": "Sura Hagia Sophia Hotel and Spa",
+"stars": 5
+},
+{
+"name": "Hagia Sofia Mansions Istanbul, Curio Collection by Hilton",
+"stars": 5
+},
+{
+"name": "DoubleTree by Hilton Istanbul Topkapi",
+"stars": 5
+},
+{
+"name": "Sheraton Istanbul City Center",
+"stars": 5
+}
+]
+},
+"Jaipur": {
+"0": [
+{
+"name": "Bissau Palace Hotel",
+"stars": null
+},
+{
+"name": "Pearl Palace Heritage",
+"stars": null
+},
+{
+"name": "Nibana Palace - A Heritage Hotel",
+"stars": null
+},
+{
+"name": "Dev Mahal",
+"stars": null
+},
+{
+"name": "Chitra Katha",
+"stars": null
+},
+{
+"name": "Hotel Kalyan",
+"stars": null
+}
+],
+"1": [],
+"2": [
+{
+"name": "Dera Rawatsar - Heritage Hotel",
+"stars": 3
+},
+{
+"name": "Royal view , JAIPUR",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Hilton Jaipur",
+"stars": 5
+},
+{
+"name": "Trident Hotel , Jaipur",
+"stars": 5
+},
+{
+"name": "Shahpura House",
+"stars": 5
+},
+{
+"name": "Hotel Ruby",
+"stars": 4
+}
+]
+},
+"Kolkata": {
+"0": [
+{
+"name": "The Samilton Hotel",
+"stars": null
+},
+{
+"name": "JW Marriott Kolkata",
+"stars": null
+},
+{
+"name": "ITC Royal Bengal",
+"stars": null
+},
+{
+"name": "Raajkutir Kolkata",
+"stars": null
+},
+{
+"name": "The Oberoi Grand",
+"stars": null
+},
+{
+"name": "The Peerless Inn",
+"stars": null
+}
+],
+"1": [
+{
+"name": "GALLERY INN",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Roland Hotel",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Taj Bengal",
+"stars": 5
+},
+{
+"name": "Taj Vivanta",
+"stars": 5
+}
+]
+},
+"Kuala Lumpur": {
+"0": [
+{
+"name": "The Federal Kuala Lumpur",
+"stars": null
+},
+{
+"name": "Metro Hotel @ KL Sentral",
+"stars": null
+},
+{
+"name": "Nu Hotel",
+"stars": null
+},
+{
+"name": "My Hotel @ KL Sentral",
+"stars": null
+},
+{
+"name": "Lavana",
+"stars": null
+},
+{
+"name": "Ascott Sentral",
+"stars": null
+}
+],
+"1": [
+{
+"name": "My Hotel @ Brickfields",
+"stars": 1
+},
+{
+"name": "Double M",
+"stars": 2
+},
+{
+"name": "Signature Hotel",
+"stars": 2
+},
+{
+"name": "Yu Hotel Chinatown (YuYan Café & Hotel)",
+"stars": 2
+},
+{
+"name": "Signature International @ Pudu",
+"stars": 2
+},
+{
+"name": "Canary",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Scott",
+"stars": 3
+},
+{
+"name": "Summer View",
+"stars": 3
+},
+{
+"name": "Hotel Sentral",
+"stars": 3
+},
+{
+"name": "Travelodge City Centre",
+"stars": 3
+},
+{
+"name": "Alaxis",
+"stars": 3
+},
+{
+"name": "Vivids",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Hilton Kuala Lumpur",
+"stars": 5
+},
+{
+"name": "Renaissance Kuala Lumpur Hotel",
+"stars": 5
+},
+{
+"name": "Grand Hyatt",
+"stars": 5
+},
+{
+"name": "Four Seasons Place Kuala Lumpur",
+"stars": 5
+},
+{
+"name": "DoubleTree by Hilton Hotel Kuala Lumpur",
+"stars": 5
+},
+{
+"name": "Hilton Petaling Jaya",
+"stars": 5
+}
+]
+},
+"Kyoto": {
+"0": [
+{
+"name": "Brighton Hotel Kyoto",
+"stars": null
+},
+{
+"name": "Kyoto garden Palace",
+"stars": null
+},
+{
+"name": "RAKURO Kyoto by THE SHARE HOTELS",
+"stars": null
+},
+{
+"name": "Hotel The Mitsui Kyoto",
+"stars": null
+},
+{
+"name": "Tomoya Residence Hotel Kyōto Nijō Takakura",
+"stars": null
+},
+{
+"name": "Nishiyama Ryokan",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Hotel Excellence Kyoto Station Hachijo",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Hotel Vista Premio Kyoto Kawaramachi St.",
+"stars": 3
+},
+{
+"name": "Hilton Garden Inn Kyoto Shijo Karasuma",
+"stars": 3
+},
+{
+"name": "The Prince Kyoto Takaragaike",
+"stars": 3
+},
+{
+"name": "insomnia KYOTO OIKE",
+"stars": 3
+},
+{
+"name": "Homm Stay Nagi Sanjo Kyoto",
+"stars": 3
+},
+{
+"name": "Kyoto Kawaramachi Sanjo",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "The Ritz Carlton Kyoto",
+"stars": 5
+},
+{
+"name": "Hotel Okura Kyoto",
+"stars": 5
+},
+{
+"name": "Hilton Kyoto",
+"stars": 5
+},
+{
+"name": "The Celestine Hotel Gion",
+"stars": 5
+},
+{
+"name": "Hotel Granvia Kyoto",
+"stars": 5
+},
+{
+"name": "Mitsui Garden Hotel Kyoto Sanjo Premier",
+"stars": 5
+}
+]
+},
+"London": {
+"0": [
+{
+"name": "St Martins Lane Hotel",
+"stars": null
+},
+{
+"name": "The Royal Horseguards Hotel, London",
+"stars": null
+},
+{
+"name": "The Hoxton",
+"stars": null
+},
+{
+"name": "Park Plaza County Hall London",
+"stars": null
+},
+{
+"name": "NYX Hotel London Holborn",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Boston Court Hotel",
+"stars": 2
+},
+{
+"name": "Paramount Hotel",
+"stars": 2
+},
+{
+"name": "23 Matheson Road",
+"stars": 2
+},
+{
+"name": "Celtic Hotel",
+"stars": 2
+},
+{
+"name": "Marble Arch Inn",
+"stars": 2
+},
+{
+"name": "Haven Hotel",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Imperial Hotel",
+"stars": 3
+},
+{
+"name": "Hampton by Hilton London Waterloo",
+"stars": 3
+},
+{
+"name": "OYO London 24 Sussex",
+"stars": 3
+},
+{
+"name": "OYO Amsterdam Hotel",
+"stars": 3
+},
+{
+"name": "Hotel Shepherds Bush",
+"stars": 3
+},
+{
+"name": "OYO Sino Hotel",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Great Scotland Yard Hotel",
+"stars": 5
+},
+{
+"name": "The Trafalgar St. James London, Curio Collection by Hilton",
+"stars": 5
+},
+{
+"name": "Ham Yard Hotel",
+"stars": 5
+},
+{
+"name": "The Ritz London",
+"stars": 5
+},
+{
+"name": "Conrad London St. James",
+"stars": 5
+},
+{
+"name": "Courthouse Hotel",
+"stars": 5
+}
+]
+},
+"Mumbai": {
+"0": [
+{
+"name": "ibis Mumbai BKC",
+"stars": null
+},
+{
+"name": "Sofitel",
+"stars": null
+},
+{
+"name": "Naaz Executive Hotel",
+"stars": null
+},
+{
+"name": "Hotel Bahri Residency",
+"stars": null
+},
+{
+"name": "Waterstones Hotel",
+"stars": null
+},
+{
+"name": "T24 Retro",
+"stars": null
+}
+],
+"1": [],
+"2": [
+{
+"name": "Rodas - An Ecotel Hotel",
+"stars": 3
+},
+{
+"name": "Royal Inn",
+"stars": 3
+},
+{
+"name": "Nirvana Residences",
+"stars": 3
+},
+{
+"name": "Atlantic",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Taj Santacruz Mumbai",
+"stars": 5
+},
+{
+"name": "Hilton Mumbai International Airport",
+"stars": 5
+},
+{
+"name": "JW Marriott Mumbai Sahar",
+"stars": 5
+},
+{
+"name": "Meluha",
+"stars": 5
+}
+]
+},
+"New Delhi": {
+"0": [
+{
+"name": "Hotel City Star",
+"stars": null
+},
+{
+"name": "Wood Castle Hotel",
+"stars": null
+},
+{
+"name": "Hotel North Avenue - by Spree",
+"stars": null
+},
+{
+"name": "The Taj Mahal Hotel",
+"stars": null
+},
+{
+"name": "Glow Inn",
+"stars": null
+},
+{
+"name": "Haveli Dharampura",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Smyle Inn",
+"stars": 1
+}
+],
+"2": [
+{
+"name": "Hotel Ambica Palace",
+"stars": 3
+},
+{
+"name": "HOTEL PALACE HEIGHTS",
+"stars": 3
+},
+{
+"name": "The Prime Balaji Deluxe",
+"stars": 3
+},
+{
+"name": "Hotel Sun International",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "The Leela Palace Kempinski",
+"stars": 5
+},
+{
+"name": "Le Méridien",
+"stars": 5
+},
+{
+"name": "Shangri-La Hotel",
+"stars": 5
+},
+{
+"name": "The Connaught",
+"stars": 5
+},
+{
+"name": "Radisson Blu Marina Hotel",
+"stars": 4
+},
+{
+"name": "Hotel Shandon",
+"stars": 4
+}
+]
+},
+"New York City": {
+"0": [
+{
+"name": "SoHo Grand Hotel",
+"stars": null
+},
+{
+"name": "Mercer Hotel",
+"stars": null
+},
+{
+"name": "The Westin Jersey City Newport",
+"stars": null
+},
+{
+"name": "Hilton",
+"stars": null
+},
+{
+"name": "The GEM Hotel Chelsea",
+"stars": null
+},
+{
+"name": "Hotel Giraffe",
+"stars": null
+}
+],
+"1": [],
+"2": [],
+"3": []
+},
+"Panjim": {
+"0": [
+{
+"name": "Hilton Goa Resort",
+"stars": null
+},
+{
+"name": "Treehouse Neptune",
+"stars": null
+},
+{
+"name": "Paradise Inn",
+"stars": null
+},
+{
+"name": "Goa Marriott Resort and Spa",
+"stars": null
+},
+{
+"name": "Hotel Shaurya",
+"stars": null
+},
+{
+"name": "The Chances Resort & Casino",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Lui Beach Resort",
+"stars": 2
+},
+{
+"name": "Serenity by the Sea Beach Resort",
+"stars": 2
+},
+{
+"name": "Valentine's Retreat",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Santana Beach Resort",
+"stars": 3
+},
+{
+"name": "The Beachwalk Resort by Acron",
+"stars": 3
+},
+{
+"name": "O Pescador Resort",
+"stars": 3
+},
+{
+"name": "Aldeia Santa Rita",
+"stars": 3
+},
+{
+"name": "ZiP By Spree Hotels Hyde",
+"stars": 3
+},
+{
+"name": "Phoenix Park Inn Resort",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "DoubleTree by Hilton Goa - Panaji",
+"stars": 5
+},
+{
+"name": "Taj Holiday Village",
+"stars": 5
+},
+{
+"name": "Taj Fort Aguada Resort & Spa",
+"stars": 5
+},
+{
+"name": "Grand Hyatt",
+"stars": 5
+},
+{
+"name": "Whispering Palms Beach Resort",
+"stars": 4
+},
+{
+"name": "Hotel SinQ Privé",
+"stars": 4
+}
+]
+},
+"Paris": {
+"0": [
+{
+"name": "Les Bains Paris",
+"stars": null
+},
+{
+"name": "Villa Beaumarchais",
+"stars": null
+},
+{
+"name": "Hôtel Regina",
+"stars": null
+},
+{
+"name": "Hôtel LULU",
+"stars": null
+},
+{
+"name": "Renaissance Paris Vendôme Hotel",
+"stars": null
+},
+{
+"name": "Crowne Plaza",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Villa des Princes",
+"stars": 2
+},
+{
+"name": "Adèle & Jules",
+"stars": 2
+},
+{
+"name": "Hôtel Chopin",
+"stars": 2
+},
+{
+"name": "Liberty",
+"stars": 1
+},
+{
+"name": "Modern Hotel",
+"stars": 2
+},
+{
+"name": "Hôtel Langlois",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Vendôme Saint-Germain",
+"stars": 3
+},
+{
+"name": "Dauphine St. Germain",
+"stars": 3
+},
+{
+"name": "Odéon Hotel",
+"stars": 3
+},
+{
+"name": "Hôtel des Grands Hommes",
+"stars": 3
+},
+{
+"name": "Hôtel Caron",
+"stars": 3
+},
+{
+"name": "Crayon",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Hôtel d'Aubusson",
+"stars": 5
+},
+{
+"name": "Esprit Saint-Germain",
+"stars": 5
+},
+{
+"name": "L'Hôtel",
+"stars": 5
+},
+{
+"name": "SO/ Paris Hôtel",
+"stars": 5
+},
+{
+"name": "Sinner",
+"stars": 5
+},
+{
+"name": "La Clef Louvre",
+"stars": 5
+}
+]
+},
+"Rome": {
+"0": [
+{
+"name": "Boscolo Exedra",
+"stars": null
+},
+{
+"name": "Residenza San Paolo VI",
+"stars": null
+},
+{
+"name": "Colonna Suite del Corso",
+"stars": null
+},
+{
+"name": "DVE Suite Rome",
+"stars": null
+},
+{
+"name": "Margherita 88 B&B",
+"stars": null
+},
+{
+"name": "Hotel Filippo Roma",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Hotel Pisa",
+"stars": 1
+},
+{
+"name": "Hotel Taormina",
+"stars": 2
+},
+{
+"name": "Hotel Charter",
+"stars": 2
+},
+{
+"name": "Hotel Chicago",
+"stars": 2
+},
+{
+"name": "Hotel Ferrari",
+"stars": 2
+},
+{
+"name": "Hotel Teti",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Infinito",
+"stars": 3
+},
+{
+"name": "Hotel España",
+"stars": 3
+},
+{
+"name": "Balilla",
+"stars": 3
+},
+{
+"name": "Hotel Tempio di Pallade",
+"stars": 3
+},
+{
+"name": "Hotel Parker",
+"stars": 3
+},
+{
+"name": "Orazia",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Hyatt Regency Rome Central",
+"stars": 5
+},
+{
+"name": "Baglioni Hotel Regina",
+"stars": 5
+},
+{
+"name": "Thompson Hotel",
+"stars": 5
+},
+{
+"name": "Hotel d'Inghilterra Roma",
+"stars": 5
+},
+{
+"name": "Rome Cavalieri, A Waldorf Astoria Hotel",
+"stars": 5
+},
+{
+"name": "Hotel La Griffe",
+"stars": 5
+}
+]
+},
+"Singapore": {
+"0": [
+{
+"name": "Hotel Clover (The Arts)",
+"stars": null
+},
+{
+"name": "Grand Park City Hall",
+"stars": null
+},
+{
+"name": "Amoy Hotel",
+"stars": null
+},
+{
+"name": "Rendezvous Hotel Singapore",
+"stars": null
+},
+{
+"name": "The Scarlet Hotel",
+"stars": null
+},
+{
+"name": "Lloyd's Inn",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Ibis Budget Singapore Ametrine",
+"stars": 2
+},
+{
+"name": "K Hotel 12",
+"stars": 2
+},
+{
+"name": "Lex",
+"stars": 1
+},
+{
+"name": "La Mode (Sophia)",
+"stars": 1
+},
+{
+"name": "Sing Hoe",
+"stars": 1
+},
+{
+"name": "Vintage Inn",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "Rest Bugis",
+"stars": 3
+},
+{
+"name": "HI Hotel Bugis",
+"stars": 3
+},
+{
+"name": "ibis Singapore Novena",
+"stars": 3
+},
+{
+"name": "Aloft",
+"stars": 3
+},
+{
+"name": "Evergreen Residences",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "The Fullerton Hotel",
+"stars": 5
+},
+{
+"name": "PARKROYAL COLLECTION Pickering, Singapore",
+"stars": 5
+},
+{
+"name": "Raffles Hotel",
+"stars": 5
+},
+{
+"name": "Mandarin Oriental Singapore",
+"stars": 5
+},
+{
+"name": "Conrad Singapore Marina Bay",
+"stars": 5
+},
+{
+"name": "The Ritz-Carlton, Millenia Singapore",
+"stars": 5
+}
+]
+},
+"Sydney": {
+"0": [
+{
+"name": "Grace Hotel",
+"stars": null
+},
+{
+"name": "The Russell Boutique Hotel",
+"stars": null
+},
+{
+"name": "Crown Sydney Hotel Resort",
+"stars": null
+},
+{
+"name": "The Langham Sydney",
+"stars": null
+},
+{
+"name": "Holiday Inn Old Sydney",
+"stars": null
+},
+{
+"name": "Park Hyatt Sydney",
+"stars": null
+}
+],
+"1": [],
+"2": [
+{
+"name": "Yehs Hotel Sydney QVB",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Hilton Sydney",
+"stars": 5
+},
+{
+"name": "Four Seasons Hotel",
+"stars": 5
+},
+{
+"name": "Harbour Rocks Hotel",
+"stars": 5
+},
+{
+"name": "InterContinental Sydney Double Bay",
+"stars": 5
+},
+{
+"name": "SKYE Suites",
+"stars": 5
+},
+{
+"name": "West Hotel Sydney, Curio Collection by Hilton",
+"stars": 4
+}
+]
+},
+"Tokyo": {
+"0": [
+{
+"name": "Hyatt Regency Tokyo",
+"stars": null
+},
+{
+"name": "Keio Plaza Hotel",
+"stars": null
+},
+{
+"name": "Century Southern Tower Hotel",
+"stars": null
+},
+{
+"name": "Citadines Central Shinjuku Tokyo",
+"stars": null
+},
+{
+"name": "Nippon Seinenkan Hotel",
+"stars": null
+},
+{
+"name": "The Millennials Shibuya",
+"stars": null
+}
+],
+"1": [],
+"2": [
+{
+"name": "Asia Center of Japan",
+"stars": 3
+},
+{
+"name": "Tokyu Stay Shibuya Shin-Minamiguchi",
+"stars": 3
+},
+{
+"name": "Sotetsu Fresa Inn Shimbashi-Hibiyaguchi",
+"stars": 3
+},
+{
+"name": "Hotel Musse Ginza Meitetsu",
+"stars": 3
+},
+{
+"name": "APA Hotel Higashi Shinjuku Kabukicho Tower",
+"stars": 3
+},
+{
+"name": "Hotel Tosei Cocone Kanda",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Park Hyatt Tokyo",
+"stars": 5
+},
+{
+"name": "Hotel New Otani Tokyo",
+"stars": 5
+},
+{
+"name": "The Prince Park Tower Tokyo",
+"stars": 5
+},
+{
+"name": "Aman Tokyo",
+"stars": 5
+},
+{
+"name": "Conrad Tokyo",
+"stars": 5
+},
+{
+"name": "Chinsan-zo",
+"stars": 5
+}
+]
+},
+"Dubai": {
+"0": [
+{
+"name": "Meydan Hotel",
+"stars": null
+},
+{
+"name": "Metropolitan Hotel Dubai",
+"stars": null
+},
+{
+"name": "Ivory Grand Hotel Apartments",
+"stars": null
+},
+{
+"name": "Sheraton Dubai Mall of the Emirates Hotel",
+"stars": null
+},
+{
+"name": "Holiday Inn Dubai - Al Barsha",
+"stars": null
+},
+{
+"name": "Anantara Downtown Dubai",
+"stars": null
+}
+],
+"1": [
+{
+"name": "Holiday Inn Express Dubai Airport",
+"stars": 2
+},
+{
+"name": "IBIS Hotel Dubai Deira City Centre",
+"stars": 2
+}
+],
+"2": [
+{
+"name": "ibis Styles Dragon Mart Dubai",
+"stars": 3
+},
+{
+"name": "ibis Styles Dubai Jumeira",
+"stars": 3
+},
+{
+"name": "Hotel Premier Inn Dubai International Airport",
+"stars": 3
+},
+{
+"name": "ibis Styles Dubai Airport",
+"stars": 3
+},
+{
+"name": "Hampton by Hilton Dubai Al Seef",
+"stars": 3
+},
+{
+"name": "Hampton By Hilton Dubai Al Barsha",
+"stars": 3
+}
+],
+"3": [
+{
+"name": "Elite Byblos Hotel",
+"stars": 5
+},
+{
+"name": "Al Habtoor Palace, Preferred Hotels & Resorts",
+"stars": 5
+},
+{
+"name": "Hilton Dubai Al Habtoor City",
+"stars": 5
+},
+{
+"name": "JW Marriott Marquis Hotel",
+"stars": 5
+},
+{
+"name": "V Hotel Dubai, Curio Collection by Hilton",
+"stars": 5
+},
+{
+"name": "Jumeirah Beach Hotel",
+"stars": 5
+}
+]
+}
+}

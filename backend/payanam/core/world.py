@@ -37,7 +37,7 @@ BEFORE_FLIGHT = 150  # minutes to reach the airport and check in
 AFTER_FLIGHT = 75
 CHANGE_OF_PLANE = 120
 HOTEL_BASE = {1: 1200, 2: 3000, 3: 7000}  # our guess for a room and night in India
-LEVELS = {1: "Budget", 2: "Mid-range", 3: "Comfort"}
+LEVELS = {1: "Budget", 2: "Mid-range", 3: "Luxury"}
 INDIA_PRICES = 0.229  # World Bank price level, in the same scale as countries.json
 
 

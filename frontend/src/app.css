@@ -59,7 +59,6 @@ main { flex: 1; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
 .panel { border: 0; border-radius: 16px; }
 .panel.tint { background: var(--deep); color: #fff; }
-.tabs [role='tablist'] { width: fit-content; max-width: 100%; padding: 5px; background: #fff; border-radius: 14px; }
 
 .day { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; }
 .day i { display: grid; place-items: center; flex: none; min-width: 64px; height: 32px; border-radius: 8px; background: var(--marigold); color: var(--ink); font: 750 1rem/1 var(--display); }
@@ -68,6 +67,10 @@ main { flex: 1; }
 .stop { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; align-items: center; }
 .stop + .stop { border-top: 1px solid var(--line); }
 .stop .name { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+.when { margin: 2px 0; font: 700 1.25rem/1.3 var(--display); color: var(--peacock); }
+.compact .when { font-size: 1.1rem; }
+.compact .pass .end strong { font-size: 1.4rem; }
+.compact .pass .end b { font-size: 1.3rem; }
 .tile { position: relative; display: grid; place-items: center; width: 116px; height: 86px; border-radius: 10px; overflow: hidden; background: #d2e9ee; color: var(--peacock); }
 .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tile.hotel { background: #ffecc7; color: #8c5503; }
@@ -83,12 +86,12 @@ main { flex: 1; }
 .stop.pass { padding: 0; }
 .pass .main { padding: 14px 18px 16px; }
 .pass .name { font-weight: 600; }
-.pass .route { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
-.pass .code { font: 800 2.3rem/1.1 var(--display); }
-.pass .code.long { font-size: 1.35rem; }
-.pass .code small { display: block; font: 500 .95rem/1.3 'Mukta Malar', sans-serif; }
-.pass .code:last-child { text-align: right; }
-.pass .line { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 40px; color: var(--marigold); font-size: .9rem; }
+.pass .route { display: flex; align-items: flex-start; gap: 12px; margin: 6px 0 8px; }
+.pass .end strong { display: block; font: 800 1.75rem/1.15 var(--display); }
+.pass .end span { display: block; margin-top: 4px; font-size: 1.05rem; line-height: 1.3; }
+.pass .end b { font: 750 1.5rem/1.2 var(--display); }
+.pass .end:last-child { text-align: right; }
+.pass .line { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 36px; min-height: 2rem; color: var(--marigold); }
 .pass .line::before, .pass .line::after { content: ''; flex: 1; border-top: 2px dashed rgb(255 255 255 / .55); }
 .pass .line svg { transform: rotate(90deg); flex: none; }
 .pass .line svg.flat { transform: none; }
@@ -96,7 +99,7 @@ main { flex: 1; }
 .pass .stub::before, .pass .stub::after { content: ''; position: absolute; left: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--notch, #fff); }
 .pass .stub::before { top: -9px; }
 .pass .stub::after { bottom: -9px; }
-.pass .stub b { font: 750 1.25rem/1.1 var(--display); }
+.pass .stub b { font: 750 1.35rem/1.1 var(--display); text-align: center; }
 .pass.gone { background: #4d6470; }
 .pass.hit { background: var(--kumkum); }
 .pass.changed { box-shadow: 0 0 0 4px var(--marigold); }
@@ -135,7 +138,7 @@ main { flex: 1; }
   .pass .stub { flex-flow: row wrap; align-items: center; justify-content: space-between; border-left: 0; border-top: 2px dashed rgb(255 255 255 / .55); padding: 10px 18px; }
   .pass .stub::before, .pass .stub::after { top: -10px; bottom: auto; left: -9px; }
   .pass .stub::after { left: auto; right: -9px; }
-  .pass .code { font-size: 1.9rem; }
+  .pass .end strong { font-size: 1.4rem; }
   .offer { grid-template-columns: minmax(0, 1fr) auto; }
   .offer .what { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -175,3 +178,26 @@ main { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .bell { animation: none; } }
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 14px; padding: 0 18px 0 12px; border-radius: 22px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; }
 .back:hover { background: var(--marigold); }
+.plans { min-width: 0; margin: 0; padding: 24px; border: 0; border-radius: 16px; background: #fff; }
+.plans legend { float: left; width: 100%; margin-bottom: 14px; padding: 0; font: 800 1.5rem/1.2 var(--display); }
+.plan-row { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 2px solid var(--line); border-radius: 14px; cursor: pointer; }
+.plan:hover { border-color: var(--peacock); }
+.plan.on { border-color: var(--deep); background: var(--deep); color: #fff; }
+.plan:focus-within { outline: 3px solid var(--marigold); outline-offset: 2px; }
+.plan input { position: absolute; right: 16px; top: 18px; width: 20px; height: 20px; margin: 0; accent-color: var(--marigold); }
+.plan-top { display: flex; gap: 10px; align-items: center; }
+.plan-top em { padding: 0 10px; border-radius: 12px; background: var(--marigold); color: var(--ink); font-style: normal; font-size: .85rem; font-weight: 600; }
+.plan strong { font: 800 1.3rem/1.2 var(--display); margin-bottom: 4px; }
+.plan-line { display: flex; align-items: center; gap: 8px; }
+.plan-line svg { flex: none; color: var(--peacock); }
+.plan.on .plan-line svg { color: var(--marigold); }
+.plan-price { margin-top: 8px; font: 800 1.7rem/1.1 var(--display); }
+.plan-small { font-size: .88rem; line-height: 1.4; }
+.plan-over { padding: 8px 10px; border-radius: 8px; background: #fde9e7; color: #7d1610; font-size: .9rem; line-height: 1.4; }
+.switch { padding: 14px 18px; border-radius: 14px; background: #fff; justify-content: space-between; }
+.lookup { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px 28px; }
+.lookup h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: 750 1.1rem/1.3 var(--display); }
+.lookup h3 svg { flex: none; color: var(--peacock); }
+.lookup p { margin: 0 0 6px; line-height: 1.45; }
+@media (max-width: 560px) { .plans { padding: 18px; } }

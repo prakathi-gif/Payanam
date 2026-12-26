@@ -69,6 +69,29 @@ def main() -> None:
     _save("airports.json", airports)
     _save("routes.json", {a: {b: len(x) for b, x in to.items() if b in airports}
                           for a, to in routes.items() if a in airports})
+    _save("airlines.json", airline_names(airports))
+
+
+# In the 2014 list, but they have stopped flying or merged. From our own knowledge, so others may remain.
+CLOSED = {"Jet Airways", "JetLite", "Air Berlin", "Alitalia", "Kingfisher Airlines", "Monarch Airlines", "Germanwings", "Adria Airways", "Niki",
+          "US Airways", "AirTran Airways", "bmi", "Malév", "Meridiana", "SilkAir", "Tiger Airways", "Thomas Cook Airlines", "Virgin America",
+          "Go Air", "Dragonair, Hong Kong Dragon Airlines", "Flybe", "Transaero Airlines", "AeroSvit Airlines", "Spanair", "Continental Airlines",
+          "Air India Regional", "Estonian Air", "Cyprus Airways", "Darwin Airline", "Czech Airlines", "WOW air", "Air One", "Blue Panorama Airlines"}
+SHORTER = {"IndiGo Airlines": "IndiGo", "Air India Limited": "Air India", "Spicejet": "SpiceJet", "Thai Airways International": "Thai Airways",
+           "Virgin Atlantic Airways": "Virgin Atlantic", "Iberia Airlines": "Iberia", "Vueling Airlines": "Vueling", "Eva Air": "EVA Air",
+           "Formosa Airlines": "Vueling"}  # Vueling now uses the code of a closed airline
+
+
+def airline_names(airports) -> dict:
+    """Airlines on each link, by OpenFlights id, because two-letter codes are used again."""
+    names = {r[0]: SHORTER.get(r[1], r[1]) for r in csv.reader(io.StringIO(_get(FLIGHTS + "airlines.dat").decode("utf-8")), escapechar="\\")
+             if r[7] == "Y" and r[1] not in CLOSED}
+    links, used = defaultdict(lambda: defaultdict(set)), set()
+    for r in csv.reader(io.StringIO(_get(FLIGHTS + "routes.dat").decode("utf-8"))):
+        if r[6] != "Y" and r[7] == "0" and r[1] in names and r[2] in airports and r[4] in airports:
+            links[r[2]][r[4]].add(r[1])
+            used.add(r[1])
+    return {"names": {i: names[i] for i in sorted(used)}, "links": {a: {b: " ".join(sorted(x)) for b, x in to.items()} for a, to in links.items()}}
 
 
 if __name__ == "__main__":

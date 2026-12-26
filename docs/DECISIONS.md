@@ -27,7 +27,7 @@
 - **The server has no login,** so it listens only on this computer.
 
 ## Sprint 5: results and finish
-- **The risk score uses our own delay assumptions,** because we found no source to cite. The interface says so.
+- **The risk score uses our own delay assumptions,** because we found no source to cite. It is no longer shown in the interface.
 - **Telegram uses the same web API as the browser,** answers only one chat, and no agent can use it.
 - **Worldwide trips use open data with labelled estimates.** We found no free source of real timetables, fares or room prices. Routes come from OpenFlights (2014), fares from distance, and hotel ranges from World Bank price levels.
 - **A direct flight always comes first.** Routes with changes are planned only without one, but they stay available as repairs when a flight is cancelled.
@@ -45,3 +45,10 @@
 - **Trips are 1 to 30 days on the slider, and up to 90 with "Longer than 30 days".** Above 21 days we add advice about visas, rest and money, but never refuse.
 - **A long trip is planned and checked as a whole, then shown route first and week by week.** The budget and the hotel nights can only be checked on the complete trip, and planning all of it takes seconds because Python does it.
 - **Travel days are counted apart from full days to explore.** A stay with more days than known sights gets free days, and we never invent sights to fill them.
+- **Every trip has two main plans and a cheapest one.** Business class with a normal hotel, or normal tickets with a luxury hotel and good restaurants. Only seats, hotel level and food differ, so the days and visits stay the same.
+- **Better seats and food are our own assumptions.** Business class is 3.5 times a normal flight and first class 2.5 times a normal train. Food is shown as extra and is not in the total.
+- **Choosing a plan above the budget raises the budget,** by the amount shown on its card, with 10% to spare for repairs.
+- **Names are real, prices are typical.** Hotel names come from OpenStreetMap and airlines from OpenFlights (2014). Airlines we know have closed were removed by hand. No free source gives the price of one hotel or flight, so we show a range and never a price per name.
+- **Weak points and History left the interface.** The choice of plans took their place. The versions are still saved, because repairs need them.
+- **A hotel can only be cancelled when no night is left there.** The Verifier used to allow a cheaper repair without a bed. The evaluation runs on the older code, which still has this gap.
+- **A fix that only adds pointless changes to a better one is hidden,** so "Reject, show another" gives a really different idea.

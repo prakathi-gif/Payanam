@@ -15,7 +15,10 @@ from ..agents.disruption import make_disruption
 from ..config import ROOT, mode
 from ..core.models import STYLES, Disruption, Trip, Weights
 from ..core import world
+from ..core.changes import accept
+from ..core.names import hotels_for
 from ..core.overview import overview
+from ..core.plans import choose, compare
 from ..core.photos import credits, photos_of
 from ..core.places import load_places
 from ..core.trust import to_check, trust
@@ -23,6 +26,7 @@ from ..llm.provider import LLM
 from ..pdf import trip_pdf
 from ..risk import risk
 from ..tools import ToolError, call_tool
+from ..workflow.store import StaleTrip
 from ..workflow.service import NotWaiting, Service
 
 
@@ -52,6 +56,12 @@ class PlanReply(BaseModel):
     just_plan: bool = False
     action: Literal["approve", "edit"] = "edit"
     patch: dict[str, Any] = {}
+    plan: Literal["seats", "stay", "saver"] | None = None
+
+
+class PlanChoice(BaseModel):
+    plan: Literal["seats", "stay", "saver"]
+    version: int  # the version the traveller was looking at
 
 
 class Trigger(BaseModel):
@@ -107,6 +117,13 @@ def photos(city: Annotated[list[str], Query(max_length=12)]):
     found = {name: photos_of(name) for name in dict.fromkeys(city)}
     return {"covers": {n: f["cover"] for n, f in found.items() if f["cover"]},
             "places": {i: p for f in found.values() for i, p in f["places"].items()}}
+
+
+@app.get("/api/hotels")
+def hotels(city: str, level: int = Query(ge=1, le=3)):
+    """Real hotel names, apart from the plan, because the lookup of a new city can be slow."""
+    known = world.find(city)
+    return hotels_for(known.name, level, look=True) if known else []
 
 
 @app.get("/api/photo-credits")
@@ -173,7 +190,21 @@ def trips(svc: Svc):
 def get_trip(trip_id: str, svc: Svc):
     trip = _trip(svc, trip_id)
     return {"id": trip_id, "trip": trip.model_dump(mode="json"), "total": trip.total,
-            "trust": trust(trip, load_places()), "overview": overview(trip), "check": to_check(trip, load_places())}
+            "trust": trust(trip, load_places()), "overview": overview(trip), "check": to_check(trip, load_places()),
+            "plans": compare(trip)}
+
+
+@app.post("/api/trips/{trip_id}/plan")
+def change_plan(trip_id: str, body: PlanChoice, svc: Svc):
+    """Switch a saved trip to another plan. The old one stays in the history."""
+    trip = _trip(svc, trip_id)
+    if trip.version != body.version:
+        raise HTTPException(409, "Your trip has changed. Please open it again before you choose.")
+    try:
+        svc.store.save_trip(trip_id, accept(trip, choose(trip, body.plan), "You chose another plan"), replaces=trip.version)
+    except StaleTrip:
+        raise HTTPException(409, "Your trip has changed. Please open it again before you choose.") from None
+    return {"id": trip_id}
 
 
 @app.get("/api/trips/{trip_id}/pdf")

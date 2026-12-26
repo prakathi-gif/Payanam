@@ -48,6 +48,7 @@ def verify(trip: Trip, places: dict[str, Place]) -> Report:
     _fixed_rules(trip, fail)
     _disruptions(trip, fail)
     _dependencies(trip, fail)
+    _nights(trip, fail)
     _schedule(trip, fail)
     _opening_hours(trip, places, fail, report)
     return report
@@ -102,6 +103,22 @@ def _dependencies(trip, fail):
                     fail("hotel_night", f"no hotel for the night of {first_night(parent.end):%d %b}", item)
             elif parent.end > item.start:
                 fail("dependency", f"{item.id} starts before {parent_id} ends", item)
+
+
+def _nights(trip, fail):
+    """A hotel may only be dropped when nobody sleeps in that city any more."""
+    for hotel in trip.items:
+        if hotel.type != "hotel" or hotel.status != "dropped" or not hotel.depends_on:
+            continue
+        ride = next((i for i in trip.items if i.id == hotel.depends_on[0]), None)
+        if ride is None or not ride.active:
+            continue
+        night = first_night(ride.end) if hotel.source == "estimated" else ride.end.date()
+        leaving = [i.start.date() for i in trip.items
+                   if i.type == "transport" and i.active and i.from_city == hotel.city and i.start >= ride.end]
+        if night < min([hotel.end.date(), *leaving]) and not any(
+                h.type == "hotel" and h.active and h.city == hotel.city and h.start.date() <= night < h.end.date() for h in trip.items):
+            fail("hotel_night", f"no hotel for the night of {night:%d %b}", hotel)
 
 
 def _schedule(trip, fail):

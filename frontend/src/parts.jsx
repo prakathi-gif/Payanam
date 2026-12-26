@@ -44,7 +44,7 @@ export function Budget({ total, budget, reserve }) {
   )
 }
 
-const hours = (m) => `${Math.floor(m / 60)} h ${m % 60} min`
+const hours = (m) => [[Math.floor(m / 60), 'hour'], [m % 60, 'minute']].filter(([n]) => n).map(([n, w]) => plural(n, w)).join(' ')
 
 export function Ways({ ways }) {
   if (!ways?.length) return null
@@ -58,10 +58,10 @@ export function Ways({ ways }) {
             {options.some((o) => o.mode === 'flight') && !options.some((o) => o.mode === 'flight' && !o.via.length) && <Text size="sm" mb={4}>We know no direct flight, so these change planes.</Text>}
             <Stack gap={6}>
               {options.map((o) => (
-                <Group key={o.mode + o.airports.join()} justify="space-between" gap="xs">
-                  <Text size="sm"><Text span fw={600}>{o.mode === 'bus' ? 'By road' : o.via.length ? `Via ${o.via.join(' and ')}` : 'Direct flight'}</Text>{o.airports.length > 0 && ` (${o.airports.join(' to ')})`}, about {hours(o.minutes)}</Text>
+                <div key={o.mode + o.airports.join()}>
+                  <Text size="sm"><Text span fw={600}>{o.mode === 'bus' ? 'By road' : o.via.length ? `Via ${o.via.join(' and ')}` : 'Direct flight'}</Text><Text span display="block" size="md" className="num">About {hours(o.minutes)}</Text></Text>
                   <Text size="sm" className="num">{rupees(o.price_low)} to {rupees(o.price_high)}</Text>
-                </Group>
+                </div>
               ))}
             </Stack>
           </div>
@@ -92,7 +92,7 @@ export function Trust({ trust }) {
 const GONE = { dropped: 'Skipped', missed: 'Missed', cancelled: 'Cancelled', at_risk: 'At risk', delayed: 'Late' }
 
 function describe(item) {
-  if (item.type === 'hotel') return `check out by ${clock(item.end)} on ${shortDay(item.end)}${item.price_note ? `. ${item.price_note}` : ''}`
+  if (item.type === 'hotel') return `Check out by ${clock(item.end)} on ${shortDay(item.end)}${item.price_note ? `. ${item.price_note}` : ''}`
   return item.city
 }
 
@@ -112,27 +112,23 @@ function Marks({ item, changed, hit, linked }) {
 }
 
 function Pass({ item, look, marks }) {
-  const codes = item.airports ?? []
   const nextDay = item.end.slice(0, 10) !== item.start.slice(0, 10)
-  const end = (code, city) => <div className={`code ${code ? '' : 'long'}`}>{code ? <>{code}<small>{city}</small></> : city}</div>
-  const stops = codes.slice(1, -1)
+  const end = (city, time, word) => <div className="end"><strong>{city}</strong><span className="num"><b>{clock(time)}</b> {word}</span></div>
   return (
     <li className={`stop pass ${look}`}>
       <div className="main">
         <div className="name">{item.name}</div>
         <div className="route">
-          {end(codes[0], item.from_city)}
-          <div className="line"><Icon name={item.mode} className={PASS_LINE[item.mode]} />{stops.length > 0 && <span>{stops.join(', ')}</span>}</div>
-          {end(codes.at(-1), item.city)}
+          {end(item.from_city, item.start, 'leave')}
+          <div className="line"><Icon name={item.mode} className={PASS_LINE[item.mode]} /></div>
+          {end(item.city, item.end, nextDay ? `arrive, ${shortDay(item.end)}` : 'arrive')}
         </div>
+        {item.via?.length > 0 && <Text size="sm" fw={600}>Change planes in {item.via.join(' and ')}</Text>}
+        {item.cabin && <Text size="sm" fw={600}>{item.cabin}</Text>}
         {item.source === 'estimated' && <Text size="sm">Door to door. Example times, local to each city</Text>}
         {marks}
       </div>
-      <div className="stub">
-        <span className="num"><b>{clock(item.start)}</b> leave</span>
-        <span className="num"><b>{clock(item.end)}</b> arrive{nextDay && <><br />{shortDay(item.end)}</>}</span>
-        {item.cost > 0 && <span className="num cost">{rupees(item.cost)}</span>}
-      </div>
+      {item.cost > 0 && <div className="stub"><b className="num cost">{rupees(item.cost)}</b></div>}
     </li>
   )
 }
@@ -178,7 +174,8 @@ export function Timeline({ items, changed = [], hit = [], linked = [], free = []
                   <div className={`tile ${item.type}`}><Icon name={item.type === 'hotel' ? 'hotel' : 'place'} size={28} /><Photo photo={photos[item.place_id]} /></div>
                   <div>
                     <div className="name">{item.name}</div>
-                    <Text size="sm" className="num">{item.type === 'hotel' ? `Check in at ${clock(shown(item))}` : `${clock(item.start)} to ${clock(item.end)}`}, {describe(item)}</Text>
+                    <div className="when num">{item.type === 'hotel' ? `Check in at ${clock(shown(item))}` : `${clock(item.start)} to ${clock(item.end)}`}</div>
+                    <Text size="sm" className="num">{describe(item)}</Text>
                     {marks}
                   </div>
                   <Text className="num cost" fw={500} ta="right">{item.cost ? rupees(item.cost) : ''}</Text>

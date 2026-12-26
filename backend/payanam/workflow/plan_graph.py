@@ -12,6 +12,7 @@ from ..agents.request import Brief, fill_in, questions, understand
 from ..core.models import Trip
 from ..core.overview import overview
 from ..core.places import load_places
+from ..core.plans import choose, compare
 from ..core.trust import to_check, trust
 from ..llm.provider import LLM
 from .repair_graph import note
@@ -31,6 +32,7 @@ class PlanState(TypedDict, total=False):
     trust: dict | None
     overview: dict | None
     check: dict | None
+    plans: list[dict]
     problem: str | None
     choices: list[dict]
     warnings: list[str]
@@ -95,14 +97,20 @@ class Planner:
         if made.trip:
             log.append(note("verifier", "The plan passed every check."))
             return {**out, "trip": made.trip.model_dump(mode="json"), "trust": trust(made.trip, load_places()),
-                    "overview": overview(made.trip), "check": to_check(made.trip, load_places(), made.warnings), "warnings": made.warnings, "problem": None,
+                    "overview": overview(made.trip), "plans": compare(made.trip), "check": to_check(made.trip, load_places(), made.warnings), "warnings": made.warnings, "problem": None,
                     "choices": [], "status": "approving"}
         return {**out, "trip": None, "problem": made.problem, "choices": ways_out(brief, made.budget_gap) if made.can_change else [], "warnings": [], "status": "impossible"}
 
     def approve(self, state: PlanState) -> dict:
         reply = interrupt({"type": "approve_plan"})
         if reply.get("action") == "approve":
-            return {"status": "accepted"}
+            out = {"status": "accepted"}
+            if reply.get("plan"):
+                try:
+                    out["trip"] = choose(Trip.model_validate(state["trip"]), reply["plan"]).model_dump(mode="json")
+                except ValueError as error:
+                    return {"status": "approving", "error": str(error)}
+            return out
         return self._edit(state, reply.get("patch", {}), "approving")
 
     def impossible(self, state: PlanState) -> dict:

@@ -14,6 +14,7 @@ from ..core.coordinator import MAX_ROUNDS, Candidate, choose, diagnose, feedback
 from ..core.graph import affected_items
 from ..core.models import AGENT_FOR, STYLES, Disruption, Item, Offer, Problem, Trip, Weights
 from ..core.places import load_places
+from ..core.plans import fare_in
 from ..llm.provider import LLM, QuotaReached
 from ..tools import call_tool
 from ..tracing import observe
@@ -80,7 +81,12 @@ class Repair:
     def _choose(self, state):
         before, damaged, offers, catalogue = self._load(state)
         valid, rejected = choose(before, damaged, offers, catalogue, self._places())
-        return [c for c in valid if c.offer_ids not in state.get("refused", [])], rejected
+        kept = []  # best first, so a plainer version of the same fix is already in here
+        for c in valid:
+            ids = set(c.offer_ids)
+            if not any(set(k.offer_ids) < ids and k.cost <= c.cost and k.loss.total <= c.loss.total for k in kept):
+                kept.append(c)
+        return [c for c in kept if c.offer_ids not in state.get("refused", [])], rejected
 
     # -- nodes ------------------------------------------------------------
     def begin(self, state: State) -> dict:
@@ -199,7 +205,7 @@ class Repair:
                               day=item.start.date(), people=before.people)
             fact = next((r for r in rides if r["service_id"] == item.service_id.split("/")[0]), None)
             if fact and (datetime.fromisoformat(fact["start"]), datetime.fromisoformat(fact["end"])) == (item.start, item.end) \
-                    and fact["cost"] == item.price:
+                    and fare_in(item.mode, fact["cost"], before.cabin) == item.price:
                 continue
             if state["rechecks"] >= 1:
                 return {"status": "ask_user", "log": [note("supervisor", f"{item.id} is still wrong after a second look.")]}

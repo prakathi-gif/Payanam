@@ -7,6 +7,7 @@ from fpdf import FPDF
 
 from .core.models import Item, Trip
 from .core.overview import overview
+from .core.plans import describe, look_up
 
 GREY, GREEN, BLACK = (95, 95, 95), (11, 114, 101), (25, 25, 25)
 
@@ -74,8 +75,6 @@ def _stop(pdf: FPDF, item: Item, start):
     pdf.multi_cell(pdf.epw - 60, 5, _safe(item.name), new_x="LMARGIN", new_y="NEXT", align="L")
     if item.type == "transport":
         about = "Example times, door to door, in local time" if item.source == "estimated" else "Simulated service"
-        if item.airports:
-            about = f"{' > '.join(item.airports)}. {about}"
         if item.end.date() != item.start.date():
             about += f". Arrives {item.end:%a %d %b}"
     elif item.type == "hotel":
@@ -101,6 +100,10 @@ def trip_pdf(trip: Trip) -> bytes:
              (("Travel", "transport"), ("Hotels", "hotel"), ("Entry fees we know", "activity"))]
     _line(pdf, ". ".join(f"{name}: {money(cost)}" for name, cost in split if cost) + ".")
 
+    plan = describe(trip)
+    low, high = plan["food_cost"]
+    _line(pdf, f"{plan['seats']}, {plan['stay'].lower()}, {plan['food'].lower()}. Food is extra: about {money(low)} to {money(high)} for everyone.")
+
     glance = overview(trip)
     if glance["stops"]:
         _heading(pdf, "Your route")
@@ -115,19 +118,33 @@ def trip_pdf(trip: Trip) -> bytes:
         for item in stops:
             _stop(pdf, item, trip.shown_start(item))
 
+    names = look_up(trip)
+    if names["flights"] or names["hotels"]:
+        _heading(pdf, "Flights and hotels to look up")
+        for f in names["flights"]:
+            _line(pdf, f"{f['name']} ({f['seat']}): {money(f['low'])} to {money(f['high'])} a person", bold=True, height=6)
+            for leg in f["links"]:
+                if leg["airlines"]:
+                    _line(pdf, f"{leg['from']} to {leg['to']}: {', '.join(leg['airlines'])}", indent=4)
+        for h in names["hotels"]:
+            cost = money(h["low"]) if h["low"] == h["high"] else f"{money(h['low'])} to {money(h['high'])}"
+            _line(pdf, f"{h['level']} hotel in {h['city']}: {cost} a room a night", bold=True, height=6)
+            if h["names"]:
+                _line(pdf, ", ".join(n["name"] + (f" ({n['stars']} stars)" if n["stars"] else "") for n in h["names"]), indent=4)
+        _line(pdf, "Real names, but typical prices. Airlines are from a 2014 list. We did not check seats, rooms or each hotel's own price.", 9, colour=GREY)
+
     if trip.ways:
         _heading(pdf, "Ways to get there")
         for (a, b), ways in groupby(trip.ways, key=lambda w: (w.from_city, w.to_city)):
             _line(pdf, f"{a} to {b}", bold=True, height=6)
             for w in ways:
                 how = "By road" if w.mode == "bus" else f"Flight via {' and '.join(w.via)}" if w.via else "Direct flight"
-                codes = f" ({' > '.join(w.airports)})" if w.airports else ""
-                _line(pdf, f"{how}{codes}: about {_hours(w.minutes)}, {money(w.price_low)} to {money(w.price_high)} a person one way", indent=4)
+                _line(pdf, f"{how}: about {_hours(w.minutes)}, {money(w.price_low)} to {money(w.price_high)} a person one way", indent=4)
             pdf.ln(1)
     _heading(pdf, "Before you go")
     for tip in trip.tips or ["Trains, buses, hotels and prices in this plan are simulated."]:
         _line(pdf, f"- {tip}")
     _line(pdf, "- Check that each place is open, and its hours and entry fee.", gap=2)
     _line(pdf, "Sources: places from Wikidata (CC0) and official pages. Cities from GeoNames (CC BY 4.0). Flight links from "
-               "OpenFlights (ODbL). Roads from OpenStreetMap contributors (ODbL). Price levels from the World Bank (CC BY 4.0).", 8, colour=GREY, height=4)
+               "OpenFlights (ODbL). Roads and hotel names from OpenStreetMap contributors (ODbL). Price levels from the World Bank (CC BY 4.0).", 8, colour=GREY, height=4)
     return bytes(pdf.output())

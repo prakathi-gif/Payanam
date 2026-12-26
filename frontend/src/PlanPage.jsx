@@ -1,6 +1,7 @@
 import { Alert, Autocomplete, Button, Chip, Container, Group, List, MultiSelect, NumberInput, Select, SimpleGrid, Stack, TagsInput, Text, TextInput } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { api, dayName, go, useLoad, useRun } from './api.js'
+import { firstChoice, LookUp, PlanCards } from './Plans.jsx'
 import KeepNote from './KeepNote.jsx'
 import { Budget, Card, Glance, Loading, Problem, Timeline, Trust, Ways } from './parts.jsx'
 import { Flying, Hero, usePhotos } from './photos.jsx'
@@ -15,6 +16,7 @@ export default function PlanPage({ id }) {
   const { run, error, reload } = useRun(id)
   const [failed, setFailed] = useState(null)
   const [sending, setSending] = useState(false)
+  const [picked, setPicked] = useState(null)
 
   const state = run?.state
   const cities = state?.brief?.destinations ?? []
@@ -31,7 +33,9 @@ export default function PlanPage({ id }) {
   const waiting = run.waiting_for?.type
   // The sentence is put back in the box, so a wrong word can be corrected.
   const keepText = () => { const text = state.brief?.text || state.text; if (text) localStorage.setItem('draft', text) }
-  const props = { state, reply, sending, photos }
+  const plans = state.plans ?? []
+  const plan = plans.find((p) => p.id === picked) ?? plans.find((p) => p.id === firstChoice(plans))
+  const props = { state, reply, sending, photos, plans, plan, setPicked }
   const title = { questions: 'A few quick questions', impossible: 'This trip does not fit yet', approve_plan: `Your plan for ${cities.join(' and ')}` }[waiting]
     ?? (cities.length ? cities.join(' and ') : 'Your trip')
   return (
@@ -41,7 +45,7 @@ export default function PlanPage({ id }) {
       {waiting === 'impossible' && <p>{state.problem}</p>}
       {waiting === 'approve_plan' && <>
         <p>{dayName(state.brief.start_date)}, {state.brief.days} {state.brief.days === 1 ? 'day' : 'days'}, {state.brief.people} {state.brief.people === 1 ? 'person' : 'people'}</p>
-        <Group mt="lg"><Button size="md" color="marigold.5" autoContrast onClick={() => reply({ action: 'approve' })} loading={sending}>Approve this plan</Button></Group>
+        <Group mt="lg"><Button size="md" color="marigold.5" autoContrast onClick={() => reply({ action: 'approve', plan: plan?.id })} loading={sending}>Approve this plan</Button></Group>
       </>}
     </Hero>
     <Container size="lg" className="page">
@@ -129,12 +133,15 @@ function Impossible({ choices, state, reply, sending }) {
   )
 }
 
-function Review({ state, reply, sending, photos }) {
-  const { trip, brief } = state
+function Review({ state, reply, sending, photos, plans, plan, setPicked }) {
+  const { brief } = state
+  const trip = plan?.trip ?? state.trip
   const total = trip.items.reduce((s, i) => s + i.cost, 0)
   return (
     <Stack>
       <KeepNote key={JSON.stringify(state.check)} check={state.check} tips={trip.tips} popup />
+      <PlanCards plans={plans} value={plan?.id} onChange={setPicked} />
+      <LookUp names={plan?.names} />
       <Card title="What we assumed">
         <List size="sm" mb="md">{Object.entries(brief.assumptions).map(([k, v]) => <List.Item key={k}>{v}</List.Item>)}</List>
         <Details state={state} reply={reply} sending={sending} />
@@ -145,7 +152,7 @@ function Review({ state, reply, sending, photos }) {
         <Stack>
           <Card className="panel tint"><Budget total={total} budget={trip.rules.budget} reserve={trip.reserve} /></Card>
           <Ways ways={trip.ways} />
-          <Trust trust={state.trust} />
+          <Trust trust={plan?.trust ?? state.trust} />
         </Stack>
       </div>
     </Stack>
@@ -182,7 +189,7 @@ function DetailsForm({ brief, reply, sending, close }) {
           <TextInput label="First day" type="date" value={b.start_date ?? ''} onChange={(e) => set('start_date')(e.currentTarget.value)} required />
           <NumberInput label="People" min={1} max={20} value={b.people} onChange={set('people')} required />
           <NumberInput label="Budget for everyone" prefix="₹" thousandSeparator="," min={1} value={b.budget} onChange={set('budget')} required />
-          <Select label="Hotel" data={[{ value: '1', label: 'Budget' }, { value: '2', label: 'Mid-range' }, { value: '3', label: 'Comfort' }]}
+          <Select label="Hotel" data={[{ value: '1', label: 'Budget' }, { value: '2', label: 'Mid-range' }, { value: '3', label: 'Luxury' }]}
             value={String(b.hotel_level)} onChange={(v) => set('hotel_level')(Number(v))} allowDeselect={false} />
           <Select label="Pace" data={[{ value: 'relaxed', label: 'Relaxed' }, { value: 'packed', label: 'Packed' }]} value={b.pace} onChange={set('pace')} allowDeselect={false} />
           <Select label="Travel style" description="Decides what we protect first if something goes wrong." value={b.style} onChange={set('style')} allowDeselect={false}

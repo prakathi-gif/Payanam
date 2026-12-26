@@ -4,6 +4,7 @@ from datetime import datetime, time, timedelta
 from ..core.changes import apply_offers
 from ..core.models import Change, Item, Offer, Problem, Trip
 from ..core.places import Place
+from ..core.plans import fare_in, seat
 from ..core.scheduler import find_slot, make_activity
 from ..core.verifier import travel_minutes
 from ..core.world import first_night, is_home, local_time
@@ -34,17 +35,17 @@ def transport_fixes(before: Trip, damaged: Trip) -> Found:
     # The cancelled departure itself is out, but the same service may run on another day.
     rides = [r for r in rides if datetime.fromisoformat(r["start"]) >= earliest
              and not (r["service_id"] == old.service_id and r["start"][:10] == old.start.date().isoformat())]
-    rides.sort(key=lambda r: abs((datetime.fromisoformat(r["end"]) - old.end).total_seconds()) / 3600 * 100 + r["cost"])
+    rides.sort(key=lambda r: abs((datetime.fromisoformat(r["end"]) - old.end).total_seconds()) / 3600 * 100 + fare_in(r["mode"], r["cost"], before.cabin))
     for ride in rides[:6]:
         when = f"{ride['start'][8:10]}-{ride['start'][11:16]}"
         option_id = f"{ride['service_id']}@{when}"
-        new = ride_item(old.id, ride, [])
+        new = seat(ride_item(old.id, ride, []), before.cabin)
         if ride["service_id"] == old.service_id:  # say plainly that it is another departure
             new.service_id += f"/{ride['start'][:10]}"
         options[option_id] = new
         change = Change(item_id=old.id, action="replace", option_id=option_id)
         late = (new.end - old.end).total_seconds() / 3600
-        text = f"{new.mode.title()}{' via ' + ' and '.join(new.via) if new.via else ''} {new.start:%d %b %H:%M} to {new.end:%d %b %H:%M}, ₹{new.cost:,.0f}"
+        text = f"{new.mode.title()}{' via ' + ' and '.join(new.via) if new.via else ''}{', ' + new.cabin.lower() + ',' if new.cabin else ''} {new.start:%d %b %H:%M} to {new.end:%d %b %H:%M}, ₹{new.cost:,.0f}"
         offers[option_id] = Offer(agent="transport", offer_id=option_id, description=text, source=new.source,
                                   changes=[change], cost_delta=new.cost - old.cost, arrival_delay_hours=max(0, late))
         missed = _missed(damaged, new)

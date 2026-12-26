@@ -71,13 +71,13 @@ export default function RepairPage({ id }) {
       )}
 
       {waiting?.type === 'approve_repair' && option && (
-        <Card title={!state.shown ? 'Best fix' : state.refused?.length ? `Next best fix (option ${state.shown + 1} of ${state.valid.length})` : 'The fix you chose'}>
+        <Card title={!state.shown ? (state.refused?.length ? 'Next best fix' : 'Best fix') : state.refused?.length ? `Next best fix (option ${state.shown + 1} of ${state.valid.length})` : 'The fix you chose'}>
           <Stack>
             <Stack gap={4}>
               {option.offers.filter((o) => o.changes.length).map((o) => <Text key={o.offer_id} fw={600} size="lg">{o.description}</Text>)}
               {!option.offers.some((o) => o.changes.length) && <Text fw={600}>Keep the plan as it is. Everything still fits.</Text>}
             </Stack>
-            <Text>{why(option, state.shown === 0)}</Text>
+            <Text>{why(option, !state.shown && !state.refused?.length)}</Text>
             <Text className="num">New total {rupees(option.cost)} ({signed(option.cost_delta)})</Text>
             {option.warnings.filter((w) => w.startsWith('Uses')).map((w) => <Text key={w} size="sm" c="orange.9">{w}</Text>)}
             <Group>

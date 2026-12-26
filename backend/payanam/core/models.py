@@ -43,6 +43,8 @@ class Item(Strict):
     from_city: str | None = None
     mode: Literal["train", "bus", "flight"] | None = None
     service_id: str | None = None
+    cabin: str | None = None  # "Business class", when it is not a normal seat
+    normal_cost: float | None = None  # what the normal seats would cost
     # hotel
     level: int | None = None
     latest_checkin: datetime | None = None
@@ -166,6 +168,10 @@ class Trip(Strict):
     history: list[HistoryEntry] = []
     ways: list[WayThere] = []  # what we compared for each journey
     tips: list[str] = []  # things to check before leaving
+    plan: Literal["seats", "stay", "saver"] = "saver"  # which plan the traveller chose, see core/plans.py
+    cabin: Literal["economy", "business"] = "economy"
+    food: Literal["simple", "good"] = "simple"
+    base_level: int | None = None  # the hotel level of the lowest-price plan
 
     @model_validator(mode="after")
     def unique_ids(self):
